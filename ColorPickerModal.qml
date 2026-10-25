@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "lib/ClipboardHistory.js" as ClipboardHistory
 import "lib/ColorStudio.js" as ColorStudio
@@ -11,7 +12,7 @@ Rectangle {
   id: root
   visible: false
   anchors.fill: parent
-  color: Util.alpha(Color.background || "#000000", 0.75)
+  color: Util.alpha(Commons.Color.background || "#000000", 0.75)
   radius: Style.cornerRadius
   z: 100
 
@@ -31,9 +32,9 @@ Rectangle {
   readonly property var currentTints: ColorStudio.generateTints(root.currentHex, 10)
   readonly property var currentShades: ColorStudio.generateShades(root.currentHex, 10)
 
-  readonly property color bgCol: Color.popups.background || Color.background || "#1e1e2e"
-  readonly property color fgCol: Color.popups.text || Color.text || "#cdd6f4"
-  readonly property color borderCol: Color.popups.border || Color.border || "#313244"
+  readonly property color bgCol: Commons.Color.popups.background || Commons.Color.background || "#1e1e2e"
+  readonly property color fgCol: Commons.Color.popups.text || Commons.Color.text || "#cdd6f4"
+  readonly property color borderCol: Commons.Color.popups.border || Commons.Color.border || "#313244"
   readonly property string fontFamily: Style.font.family
 
   readonly property var vibrantPalette: [
@@ -192,11 +193,11 @@ Rectangle {
 
           Rectangle {
             width: Style.space(26); height: Style.space(26); radius: Style.space(6)
-            color: Util.alpha(Color.accent, 0.15)
-            border.width: 1; border.color: Util.alpha(Color.accent, 0.4)
+            color: Util.alpha(Commons.Color.accent, 0.15)
+            border.width: 1; border.color: Util.alpha(Commons.Color.accent, 0.4)
             Text {
               text: "󰏘"
-              color: Color.accent
+              color: Commons.Color.accent
               font.family: root.fontFamily
               font.pixelSize: Style.space(14)
               anchors.centerIn: parent
@@ -228,14 +229,14 @@ Rectangle {
           anchors.right: parent.right
           anchors.verticalCenter: parent.verticalCenter
           width: Style.space(26); height: Style.space(26); radius: Style.space(6)
-          color: closeMouse.containsMouse ? Util.alpha(Color.urgent, 0.2) : Util.alpha(root.fgCol, 0.08)
+          color: closeMouse.containsMouse ? Util.alpha(Commons.Color.urgent, 0.2) : Util.alpha(root.fgCol, 0.08)
           border.width: 1
-          border.color: closeMouse.containsMouse ? Color.urgent : Util.alpha(root.fgCol, 0.12)
+          border.color: closeMouse.containsMouse ? Commons.Color.urgent : Util.alpha(root.fgCol, 0.12)
           Behavior on color { ColorAnimation { duration: 120 } }
 
           Text {
             text: "✕"
-            color: closeMouse.containsMouse ? Color.urgent : root.fgCol
+            color: closeMouse.containsMouse ? Commons.Color.urgent : root.fgCol
             font.family: root.fontFamily
             font.pixelSize: Style.space(11)
             anchors.centerIn: parent
@@ -371,11 +372,11 @@ Rectangle {
                   // Copy hex button
                   Rectangle {
                     width: Style.space(18); height: Style.space(18); radius: Style.space(4)
-                    color: copyHexMouse.containsMouse ? Util.alpha(Color.accent, 0.2) : "transparent"
+                    color: copyHexMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : "transparent"
                     anchors.verticalCenter: parent.verticalCenter
                     Text {
                       text: "󰅍"
-                      color: copyHexMouse.containsMouse ? Color.accent : Util.alpha(root.fgCol, 0.5)
+                      color: copyHexMouse.containsMouse ? Commons.Color.accent : Util.alpha(root.fgCol, 0.5)
                       font.family: root.fontFamily
                       font.pixelSize: Style.space(10)
                       anchors.centerIn: parent
@@ -393,7 +394,7 @@ Rectangle {
 
                 Text {
                   text: ColorStudio.findNearestColorName(root.currentHex)
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.family: root.fontFamily
                   font.pixelSize: Style.space(9)
                   font.bold: true
@@ -421,9 +422,9 @@ Rectangle {
                 height: Style.space(38)
                 radius: Style.space(6)
                 anchors.verticalCenter: parent.verticalCenter
-                color: dropperMouse.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(root.fgCol, 0.08)
+                color: dropperMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(root.fgCol, 0.08)
                 border.width: 1
-                border.color: dropperMouse.containsMouse ? Color.accent : Util.alpha(root.fgCol, 0.18)
+                border.color: dropperMouse.containsMouse ? Commons.Color.accent : Util.alpha(root.fgCol, 0.18)
                 Behavior on color { ColorAnimation { duration: 120 } }
 
                 Row {
@@ -431,14 +432,14 @@ Rectangle {
                   spacing: Style.space(5)
                   Text {
                     text: "󰃉"
-                    color: dropperMouse.containsMouse ? Color.accent : root.fgCol
+                    color: dropperMouse.containsMouse ? Commons.Color.accent : root.fgCol
                     font.family: root.fontFamily
                     font.pixelSize: Style.space(13)
                     anchors.verticalCenter: parent.verticalCenter
                   }
                   Text {
                     text: "Pick Screen"
-                    color: dropperMouse.containsMouse ? Color.accent : root.fgCol
+                    color: dropperMouse.containsMouse ? Commons.Color.accent : root.fgCol
                     font.family: root.fontFamily
                     font.pixelSize: Style.font.caption
                     font.bold: true
@@ -729,11 +730,11 @@ Rectangle {
                 Rectangle {
                   anchors.right: parent.right
                   width: Style.space(68); height: Style.space(14); radius: Style.space(3)
-                  color: Util.alpha(Color.accent, 0.18)
-                  border.width: 1; border.color: Util.alpha(Color.accent, 0.35)
+                  color: Util.alpha(Commons.Color.accent, 0.18)
+                  border.width: 1; border.color: Util.alpha(Commons.Color.accent, 0.35)
                   Text {
                     text: root.detectedFormat
-                    color: Color.accent
+                    color: Commons.Color.accent
                     font.family: "monospace"
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -749,7 +750,7 @@ Rectangle {
                 radius: Style.space(6)
                 color: Util.alpha(root.fgCol, 0.06)
                 border.width: 1
-                border.color: inputField.activeFocus ? Color.accent : Util.alpha(root.fgCol, 0.15)
+                border.color: inputField.activeFocus ? Commons.Color.accent : Util.alpha(root.fgCol, 0.15)
 
                 TextInput {
                   id: inputField
@@ -809,13 +810,13 @@ Rectangle {
                     width: (parent.width - Style.space(24)) / 5
                     height: Style.space(22)
                     radius: Style.space(4)
-                    color: chipMouse.containsMouse ? Util.alpha(Color.accent, 0.2) : Util.alpha(root.fgCol, 0.05)
+                    color: chipMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : Util.alpha(root.fgCol, 0.05)
                     border.width: 1
-                    border.color: chipMouse.containsMouse ? Color.accent : Util.alpha(root.fgCol, 0.12)
+                    border.color: chipMouse.containsMouse ? Commons.Color.accent : Util.alpha(root.fgCol, 0.12)
 
                     Text {
                       text: modelData.label
-                      color: chipMouse.containsMouse ? Color.accent : Util.alpha(root.fgCol, 0.8)
+                      color: chipMouse.containsMouse ? Commons.Color.accent : Util.alpha(root.fgCol, 0.8)
                       font.family: root.fontFamily
                       font.pixelSize: Style.space(8)
                       font.bold: true
@@ -902,7 +903,7 @@ Rectangle {
                     radius: Style.space(4)
                     color: modelData
                     border.width: root.currentHex.toUpperCase() === modelData.toUpperCase() ? 2 : 1
-                    border.color: root.currentHex.toUpperCase() === modelData.toUpperCase() ? Color.accent : Util.alpha(root.fgCol, 0.25)
+                    border.color: root.currentHex.toUpperCase() === modelData.toUpperCase() ? Commons.Color.accent : Util.alpha(root.fgCol, 0.25)
 
                     MouseArea {
                       id: neutMouse
@@ -981,7 +982,7 @@ Rectangle {
                     radius: Style.space(3)
                     color: modelData
                     border.width: root.currentHex.toUpperCase() === modelData.toUpperCase() ? 2 : 1
-                    border.color: root.currentHex.toUpperCase() === modelData.toUpperCase() ? Color.accent : Util.alpha(root.fgCol, 0.2)
+                    border.color: root.currentHex.toUpperCase() === modelData.toUpperCase() ? Commons.Color.accent : Util.alpha(root.fgCol, 0.2)
 
                     MouseArea {
                       id: tintMouse
@@ -1007,7 +1008,7 @@ Rectangle {
                     radius: Style.space(3)
                     color: modelData
                     border.width: root.currentHex.toUpperCase() === modelData.toUpperCase() ? 2 : 1
-                    border.color: root.currentHex.toUpperCase() === modelData.toUpperCase() ? Color.accent : Util.alpha(root.fgCol, 0.2)
+                    border.color: root.currentHex.toUpperCase() === modelData.toUpperCase() ? Commons.Color.accent : Util.alpha(root.fgCol, 0.2)
 
                     MouseArea {
                       id: shadeMouse
@@ -1061,7 +1062,7 @@ Rectangle {
           Text {
             visible: root.copyStatusText !== ""
             text: root.copyStatusText
-            color: Color.accent
+            color: Commons.Color.accent
             font.family: root.fontFamily
             font.pixelSize: Style.space(9)
             font.bold: true
@@ -1091,7 +1092,7 @@ Rectangle {
 
           Rectangle {
             width: Style.space(100); height: Style.space(30); radius: Style.space(6)
-            color: applyMouse.containsMouse ? Qt.lighter(Color.accent, 1.1) : Color.accent
+            color: applyMouse.containsMouse ? Qt.lighter(Commons.Color.accent, 1.1) : Commons.Color.accent
             Behavior on color { ColorAnimation { duration: 120 } }
             Row {
               anchors.centerIn: parent

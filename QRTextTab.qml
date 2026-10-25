@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 RowLayout {
@@ -20,7 +21,7 @@ RowLayout {
                   id: textSidebar
                   Layout.preferredWidth: Style.space(122)
                   Layout.fillHeight: true
-                  color: Util.alpha(Color.popups.text || Color.text, 0.02)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02)
                   border.width: 0
 
                   // Vertical divider border line on the right
@@ -29,7 +30,7 @@ RowLayout {
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
                     width: 1
-                    color: Util.alpha(Color.popups.border || Color.border, 0.25)
+                    color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
                   }
 
                   ColumnLayout {
@@ -43,7 +44,7 @@ RowLayout {
                     // Sidebar Section Title
                     Text {
                       text: "PAYLOAD TYPE"
-                      color: Util.alpha(Color.popups.text || Color.text, 0.45)
+                      color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
                       font.family: Style.font.fixedFamily || "monospace"
                       font.pixelSize: Style.space(6.5)
                       font.bold: true
@@ -72,19 +73,19 @@ RowLayout {
                         Layout.preferredHeight: Style.space(20)
                         radius: 0
                         color: root.payloadType === payChip.modelData.id
-                               ? Util.alpha(Color.accent, 0.16)
-                               : (payTypeM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.07) : "transparent")
+                               ? Util.alpha(Commons.Color.accent, 0.16)
+                               : (payTypeM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.07) : "transparent")
                         border.width: 1
                         border.color: root.payloadType === payChip.modelData.id
-                                      ? Util.alpha(Color.accent, 0.6)
-                                      : (payTypeM.containsMouse ? Util.alpha(Color.popups.border || Color.border, 0.2) : "transparent")
+                                      ? Util.alpha(Commons.Color.accent, 0.6)
+                                      : (payTypeM.containsMouse ? Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.2) : "transparent")
 
                         // Active Indicator Bar on Left Edge
                         Rectangle {
                           width: Style.space(2.5)
                           height: parent.height
                           anchors.left: parent.left
-                          color: Color.accent
+                          color: Commons.Color.accent
                           visible: root.payloadType === payChip.modelData.id
                         }
 
@@ -96,7 +97,7 @@ RowLayout {
 
                           Text {
                             text: payChip.modelData.icon
-                            color: root.payloadType === payChip.modelData.id ? Color.accent : (Color.popups.text || Color.text)
+                            color: root.payloadType === payChip.modelData.id ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
                             font.family: Style.font.menuFamily
                             font.pixelSize: Style.space(7.5)
                             Layout.alignment: Qt.AlignVCenter
@@ -104,7 +105,7 @@ RowLayout {
 
                           Text {
                             text: payChip.modelData.label
-                            color: root.payloadType === payChip.modelData.id ? Color.accent : (Color.popups.text || Color.text)
+                            color: root.payloadType === payChip.modelData.id ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
                             font.family: Style.font.menuFamily
                             font.pixelSize: Style.space(6.8)
                             font.bold: root.payloadType === payChip.modelData.id
@@ -133,7 +134,7 @@ RowLayout {
                     Rectangle {
                       Layout.fillWidth: true
                       height: 1
-                      color: Util.alpha(Color.popups.border || Color.border, 0.2)
+                      color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.2)
                     }
 
                     // Bottom Action 1: Paste from Clipboard
@@ -141,23 +142,23 @@ RowLayout {
                       Layout.fillWidth: true
                       Layout.preferredHeight: Style.space(22)
                       radius: 0
-                      color: pasteBtnMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(Color.popups.text || Color.text, 0.05)
+                      color: pasteBtnMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
                       border.width: 1
-                      border.color: pasteBtnMouse.containsMouse ? Color.accent : Util.alpha(Color.popups.border || Color.border, 0.25)
+                      border.color: pasteBtnMouse.containsMouse ? Commons.Color.accent : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
 
                       Row {
                         anchors.centerIn: parent
                         spacing: Style.space(4)
                         Text {
                           text: "󰅌"
-                          color: pasteBtnMouse.containsMouse ? Color.accent : (Color.popups.text || Color.text)
+                          color: pasteBtnMouse.containsMouse ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
                           font.family: Style.font.menuFamily
                           font.pixelSize: Style.space(7)
                           anchors.verticalCenter: parent.verticalCenter
                         }
                         Text {
                           text: "Paste Clipboard"
-                          color: pasteBtnMouse.containsMouse ? Color.accent : (Color.popups.text || Color.text)
+                          color: pasteBtnMouse.containsMouse ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
                           font.family: Style.font.menuFamily
                           font.pixelSize: Style.space(6.5)
                           font.bold: true
@@ -180,17 +181,17 @@ RowLayout {
                       Layout.fillWidth: true
                       Layout.preferredHeight: Style.space(22)
                       radius: 0
-                      color: clearBtnMouse.containsMouse ? Util.alpha("#EF4444", 0.2) : Util.alpha(Color.popups.text || Color.text, 0.04)
+                      color: clearBtnMouse.containsMouse ? Util.alpha("#EF4444", 0.2) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
                       border.width: 1
-                      border.color: clearBtnMouse.containsMouse ? "#EF4444" : Util.alpha(Color.popups.border || Color.border, 0.25)
+                      border.color: clearBtnMouse.containsMouse ? "#EF4444" : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
 
                       Row {
                         anchors.centerIn: parent
                         spacing: Style.space(3)
-                        Text { text: "✕"; color: clearBtnMouse.containsMouse ? "#EF4444" : (Color.popups.text || Color.text); font.pixelSize: Style.space(6.5); anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: "✕"; color: clearBtnMouse.containsMouse ? "#EF4444" : (Commons.Color.popups.text || Commons.Color.text); font.pixelSize: Style.space(6.5); anchors.verticalCenter: parent.verticalCenter }
                         Text {
                           text: "Clear Fields"
-                          color: clearBtnMouse.containsMouse ? "#EF4444" : (Color.popups.text || Color.text)
+                          color: clearBtnMouse.containsMouse ? "#EF4444" : (Commons.Color.popups.text || Commons.Color.text)
                           font.family: Style.font.menuFamily
                           font.pixelSize: Style.space(6.5)
                           font.bold: true
@@ -264,8 +265,8 @@ RowLayout {
                         anchors.fill: parent
                         text: root.textToEncode
                         placeholderText: "Type, paste, or edit any link, snippet, or text here to generate QR code live..."
-                        placeholderTextColor: Util.alpha(Color.popups.text || Color.text, 0.35)
-                        color: Color.popups.text || Color.text
+                        placeholderTextColor: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35)
+                        color: Commons.Color.popups.text || Commons.Color.text
                         font.family: Style.font.fixedFamily || "monospace"
                         font.pixelSize: Style.space(9)
                         wrapMode: Text.WrapAnywhere
@@ -305,7 +306,7 @@ RowLayout {
 
                       Text {
                         text: "Network SSID:"
-                        color: Util.alpha(Color.popups.text || Color.text, 0.75)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.75)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(7.5)
                         font.bold: true
@@ -316,14 +317,14 @@ RowLayout {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Style.space(24)
                         radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.05)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.4)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
 
                         TextInput {
                           anchors.fill: parent
                           anchors.leftMargin: Style.space(6); anchors.rightMargin: Style.space(6)
                           text: root.wifiSsid
-                          color: Color.popups.text || Color.text
+                          color: Commons.Color.popups.text || Commons.Color.text
                           font.family: Style.font.menuFamily
                           font.pixelSize: Style.space(7.5)
                           verticalAlignment: TextInput.AlignVCenter
@@ -348,14 +349,14 @@ RowLayout {
                           Layout.preferredHeight: Style.space(24)
                           Layout.preferredWidth: wifiSecTxt.implicitWidth + Style.space(10)
                           radius: 0
-                          color: root.wifiEnc === secPill.modelData.id ? Color.accent : (wSecM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.1) : Util.alpha(Color.popups.text || Color.text, 0.04))
-                          border.width: 1; border.color: root.wifiEnc === secPill.modelData.id ? Color.accent : Util.alpha(Color.popups.border || Color.border, 0.3)
+                          color: root.wifiEnc === secPill.modelData.id ? Commons.Color.accent : (wSecM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04))
+                          border.width: 1; border.color: root.wifiEnc === secPill.modelData.id ? Commons.Color.accent : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
                           Text {
                             id: wifiSecTxt
                             anchors.centerIn: parent
                             text: secPill.modelData.label
-                            color: root.wifiEnc === secPill.modelData.id ? "#ffffff" : (Color.popups.text || Color.text)
+                            color: root.wifiEnc === secPill.modelData.id ? "#ffffff" : (Commons.Color.popups.text || Commons.Color.text)
                             font.family: Style.font.menuFamily
                             font.pixelSize: Style.space(7)
                             font.bold: root.wifiEnc === secPill.modelData.id
@@ -376,14 +377,14 @@ RowLayout {
                         Layout.preferredHeight: Style.space(24)
                         Layout.preferredWidth: wifiHidTxt.implicitWidth + Style.space(10)
                         radius: 0
-                        color: root.wifiHidden ? Color.accent : (wHidM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.1) : Util.alpha(Color.popups.text || Color.text, 0.04))
-                        border.width: 1; border.color: root.wifiHidden ? Color.accent : Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: root.wifiHidden ? Commons.Color.accent : (wHidM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04))
+                        border.width: 1; border.color: root.wifiHidden ? Commons.Color.accent : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
                         Text {
                           id: wifiHidTxt
                           anchors.centerIn: parent
                           text: root.wifiHidden ? "󰘔 Hidden" : "󰘔 Broadcast"
-                          color: root.wifiHidden ? "#ffffff" : (Color.popups.text || Color.text)
+                          color: root.wifiHidden ? "#ffffff" : (Commons.Color.popups.text || Commons.Color.text)
                           font.family: Style.font.menuFamily
                           font.pixelSize: Style.space(7)
                           font.bold: root.wifiHidden
@@ -407,7 +408,7 @@ RowLayout {
 
                       Text {
                         text: "Password:"
-                        color: Util.alpha(Color.popups.text || Color.text, 0.75)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.75)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(7.5)
                         font.bold: true
@@ -418,15 +419,15 @@ RowLayout {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Style.space(24)
                         radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.05)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.4)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
 
                         TextInput {
                           anchors.fill: parent
                           anchors.leftMargin: Style.space(6); anchors.rightMargin: Style.space(6)
                           text: root.wifiPassword
                           echoMode: root.wifiShowPass ? TextInput.Normal : TextInput.Password
-                          color: Color.popups.text || Color.text
+                          color: Commons.Color.popups.text || Commons.Color.text
                           font.family: Style.font.fixedFamily || "monospace"
                           font.pixelSize: Style.space(7.5)
                           verticalAlignment: TextInput.AlignVCenter
@@ -441,13 +442,13 @@ RowLayout {
                         Layout.preferredHeight: Style.space(24)
                         Layout.preferredWidth: Style.space(28)
                         radius: 0
-                        color: wEyeM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: wEyeM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
                         Text {
                           anchors.centerIn: parent
                           text: root.wifiShowPass ? "󰈈" : "󰈉"
-                          color: Color.popups.text || Color.text
+                          color: Commons.Color.popups.text || Commons.Color.text
                           font.pixelSize: Style.space(8.5)
                         }
                         MouseArea {
@@ -474,13 +475,13 @@ RowLayout {
                         Layout.preferredHeight: Style.space(24)
                         Layout.preferredWidth: Style.space(60)
                         radius: 0
-                        color: protoM.containsMouse ? Util.alpha(Color.accent, 0.2) : Util.alpha(Color.accent, 0.1)
-                        border.width: 1; border.color: Color.accent
+                        color: protoM.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : Util.alpha(Commons.Color.accent, 0.1)
+                        border.width: 1; border.color: Commons.Color.accent
 
                         Text {
                           anchors.centerIn: parent
                           text: root.urlProtocol
-                          color: Color.accent
+                          color: Commons.Color.accent
                           font.family: Style.font.menuFamily
                           font.pixelSize: Style.space(7.5)
                           font.bold: true
@@ -500,14 +501,14 @@ RowLayout {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Style.space(24)
                         radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.05)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.4)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
 
                         TextInput {
                           anchors.fill: parent
                           anchors.leftMargin: Style.space(6); anchors.rightMargin: Style.space(6)
                           text: root.urlHost
-                          color: Color.popups.text || Color.text
+                          color: Commons.Color.popups.text || Commons.Color.text
                           font.family: Style.font.fixedFamily || "monospace"
                           font.pixelSize: Style.space(7.5)
                           verticalAlignment: TextInput.AlignVCenter
@@ -520,7 +521,7 @@ RowLayout {
                           visible: !root.urlHost
                           anchors.fill: parent; anchors.leftMargin: Style.space(6)
                           text: "example.com/landing-page"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35)
                           font.family: Style.font.fixedFamily || "monospace"
                           font.pixelSize: Style.space(7.5)
                           verticalAlignment: Text.AlignVCenter
@@ -535,7 +536,7 @@ RowLayout {
 
                       Text {
                         text: "UTM Tags:"
-                        color: Util.alpha(Color.popups.text || Color.text, 0.65)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.65)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(7)
                         Layout.preferredWidth: Style.space(60)
@@ -545,13 +546,13 @@ RowLayout {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Style.space(22)
                         radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.urlUtmSource
-                          color: Color.popups.text || Color.text
+                          color: Commons.Color.popups.text || Commons.Color.text
                           font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.urlUtmSource = text; root.updatePayloadText() }
@@ -560,7 +561,7 @@ RowLayout {
                           visible: !root.urlUtmSource
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Source (e.g. qr)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.3)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.3)
                           font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
@@ -570,13 +571,13 @@ RowLayout {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Style.space(22)
                         radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.urlUtmMedium
-                          color: Color.popups.text || Color.text
+                          color: Commons.Color.popups.text || Commons.Color.text
                           font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.urlUtmMedium = text; root.updatePayloadText() }
@@ -585,7 +586,7 @@ RowLayout {
                           visible: !root.urlUtmMedium
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Medium (e.g. print)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.3)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.3)
                           font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
@@ -595,13 +596,13 @@ RowLayout {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Style.space(22)
                         radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.urlUtmCampaign
-                          color: Color.popups.text || Color.text
+                          color: Commons.Color.popups.text || Commons.Color.text
                           font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.urlUtmCampaign = text; root.updatePayloadText() }
@@ -610,7 +611,7 @@ RowLayout {
                           visible: !root.urlUtmCampaign
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Campaign (e.g. promo)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.3)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.3)
                           font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
@@ -630,12 +631,12 @@ RowLayout {
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.vcardFirstName
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.vcardFirstName = text; root.updatePayloadText() }
                         }
@@ -643,19 +644,19 @@ RowLayout {
                           visible: !root.vcardFirstName
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "First Name"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.vcardLastName
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.vcardLastName = text; root.updatePayloadText() }
                         }
@@ -663,19 +664,19 @@ RowLayout {
                           visible: !root.vcardLastName
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Last Name"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.vcardPhone
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.vcardPhone = text; root.updatePayloadText() }
                         }
@@ -683,7 +684,7 @@ RowLayout {
                           visible: !root.vcardPhone
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Phone Number"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
@@ -695,12 +696,12 @@ RowLayout {
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.vcardEmail
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.vcardEmail = text; root.updatePayloadText() }
                         }
@@ -708,19 +709,19 @@ RowLayout {
                           visible: !root.vcardEmail
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Email"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.vcardOrg
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.vcardOrg = text; root.updatePayloadText() }
                         }
@@ -728,19 +729,19 @@ RowLayout {
                           visible: !root.vcardOrg
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Organization"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.vcardTitle
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.vcardTitle = text; root.updatePayloadText() }
                         }
@@ -748,7 +749,7 @@ RowLayout {
                           visible: !root.vcardTitle
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Job Title"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
@@ -760,12 +761,12 @@ RowLayout {
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.vcardUrl
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.vcardUrl = text; root.updatePayloadText() }
                         }
@@ -773,7 +774,7 @@ RowLayout {
                           visible: !root.vcardUrl
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Website URL (https://...)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
@@ -792,12 +793,12 @@ RowLayout {
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.emailTo
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.emailTo = text; root.updatePayloadText() }
                         }
@@ -805,19 +806,19 @@ RowLayout {
                           visible: !root.emailTo
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "To: user@example.com"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.emailSubject
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.emailSubject = text; root.updatePayloadText() }
                         }
@@ -825,7 +826,7 @@ RowLayout {
                           visible: !root.emailSubject
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Subject line"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
@@ -833,12 +834,12 @@ RowLayout {
 
                     Rectangle {
                       Layout.fillWidth: true; Layout.preferredHeight: Style.space(38); radius: 0
-                      color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                      border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                      color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                      border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                       TextArea {
                         anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                         text: root.emailBody
-                        color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                        color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                         wrapMode: Text.WrapAnywhere
                         background: null
                         onTextChanged: {
@@ -852,7 +853,7 @@ RowLayout {
                         visible: !root.emailBody
                         anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.topMargin: Style.space(4)
                         text: "Pre-filled Email Body message..."
-                        color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                       }
                     }
                   }
@@ -869,12 +870,12 @@ RowLayout {
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.smsPhone
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.smsPhone = text; root.updatePayloadText() }
                         }
@@ -882,7 +883,7 @@ RowLayout {
                           visible: !root.smsPhone
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Phone Number (+1...)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
@@ -890,12 +891,12 @@ RowLayout {
 
                     Rectangle {
                       Layout.fillWidth: true; Layout.preferredHeight: Style.space(38); radius: 0
-                      color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                      border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                      color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                      border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                       TextArea {
                         anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                         text: root.smsMessage
-                        color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                        color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                         wrapMode: Text.WrapAnywhere
                         background: null
                         onTextChanged: {
@@ -909,7 +910,7 @@ RowLayout {
                         visible: !root.smsMessage
                         anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.topMargin: Style.space(4)
                         text: "Pre-filled SMS text message..."
-                        color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                       }
                     }
                   }
@@ -926,12 +927,12 @@ RowLayout {
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.geoLat
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.geoLat = text; root.updatePayloadText() }
                         }
@@ -939,19 +940,19 @@ RowLayout {
                           visible: !root.geoLat
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Latitude (e.g. 37.7749)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.geoLon
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.geoLon = text; root.updatePayloadText() }
                         }
@@ -959,7 +960,7 @@ RowLayout {
                           visible: !root.geoLon
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Longitude (e.g. -122.4194)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
@@ -967,12 +968,12 @@ RowLayout {
 
                     Rectangle {
                       Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                      color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                      border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                      color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                      border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                       TextInput {
                         anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                         text: root.geoQuery
-                        color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                        color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                         verticalAlignment: TextInput.AlignVCenter
                         onTextEdited: { root.geoQuery = text; root.updatePayloadText() }
                       }
@@ -980,7 +981,7 @@ RowLayout {
                         visible: !root.geoQuery
                         anchors.fill: parent; anchors.leftMargin: Style.space(4)
                         text: "Location Query / Place Name (optional, e.g. San Francisco)"
-                        color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                         verticalAlignment: Text.AlignVCenter
                       }
                     }
@@ -991,7 +992,7 @@ RowLayout {
 
                       Text {
                         text: "Quick:"
-                        color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(6.5)
                         font.bold: true
@@ -1011,14 +1012,14 @@ RowLayout {
                           Layout.preferredHeight: Style.space(18)
                           Layout.preferredWidth: geoChipTxt.implicitWidth + Style.space(8)
                           radius: 0
-                          color: geoChipM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.04)
-                          border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.25)
+                          color: geoChipM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                          border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
 
                           Text {
                             id: geoChipTxt
                             anchors.centerIn: parent
                             text: geoChip.modelData.name
-                            color: (root.geoLat === geoChip.modelData.lat && root.geoLon === geoChip.modelData.lon) ? Color.accent : (Color.popups.text || Color.text)
+                            color: (root.geoLat === geoChip.modelData.lat && root.geoLon === geoChip.modelData.lon) ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
                             font.family: Style.font.menuFamily
                             font.pixelSize: Style.space(6.5)
                             font.bold: (root.geoLat === geoChip.modelData.lat && root.geoLon === geoChip.modelData.lon)
@@ -1052,12 +1053,12 @@ RowLayout {
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.eventTitle
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.eventTitle = text; root.updatePayloadText() }
                         }
@@ -1065,19 +1066,19 @@ RowLayout {
                           visible: !root.eventTitle
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Event Title (e.g. Omarchy Meetup)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.eventLocation
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.eventLocation = text; root.updatePayloadText() }
                         }
@@ -1085,7 +1086,7 @@ RowLayout {
                           visible: !root.eventLocation
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Location / Room (e.g. Discord / Room 404)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
@@ -1097,12 +1098,12 @@ RowLayout {
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.eventStart
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.eventStart = text; root.updatePayloadText() }
                         }
@@ -1110,19 +1111,19 @@ RowLayout {
                           visible: !root.eventStart
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "Start (YYYY-MM-DD HH:MM)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
 
                       Rectangle {
                         Layout.fillWidth: true; Layout.preferredHeight: Style.space(22); radius: 0
-                        color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                        border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                        border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                         TextInput {
                           anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                           text: root.eventEnd
-                          color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: TextInput.AlignVCenter
                           onTextEdited: { root.eventEnd = text; root.updatePayloadText() }
                         }
@@ -1130,7 +1131,7 @@ RowLayout {
                           visible: !root.eventEnd
                           anchors.fill: parent; anchors.leftMargin: Style.space(4)
                           text: "End (YYYY-MM-DD HH:MM)"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                           verticalAlignment: Text.AlignVCenter
                         }
                       }
@@ -1138,12 +1139,12 @@ RowLayout {
 
                     Rectangle {
                       Layout.fillWidth: true; Layout.preferredHeight: Style.space(38); radius: 0
-                      color: Util.alpha(Color.popups.text || Color.text, 0.04)
-                      border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                      color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
+                      border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
                       TextArea {
                         anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.rightMargin: Style.space(4)
                         text: root.eventDescription
-                        color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                        color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                         wrapMode: Text.WrapAnywhere
                         background: null
                         onTextChanged: {
@@ -1157,7 +1158,7 @@ RowLayout {
                         visible: !root.eventDescription
                         anchors.fill: parent; anchors.leftMargin: Style.space(4); anchors.topMargin: Style.space(4)
                         text: "Event notes & agenda description..."
-                        color: Util.alpha(Color.popups.text || Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35); font.family: Style.font.menuFamily; font.pixelSize: Style.space(7)
                       }
                     }
                   }

@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "lib/ClipboardHistory.js" as ClipboardHistory
 import "lib/SnippetLibrary.js" as SnippetLib
@@ -14,7 +15,7 @@ Rectangle {
   id: root
   visible: false
   anchors.fill: parent
-  color: Util.alpha(Color.popups.background || Color.background || "#1e1e2e", 0.98)
+  color: Util.alpha(Commons.Color.popups.background || Commons.Color.background || "#1e1e2e", 0.98)
   radius: Style.cornerRadius
   z: 105
   clip: true
@@ -37,7 +38,7 @@ Rectangle {
   signal requestOpenVariablePrompt(string title, string tpl, bool autoPaste)
 
   // Appearance & Fonts
-  property color fg: Color.popups.text || Color.text || "#cdd6f4"
+  property color fg: Commons.Color.popups.text || Commons.Color.text || "#cdd6f4"
   property string fontFamily: Style.fontFamily
 
   // State & Section
@@ -364,9 +365,9 @@ Rectangle {
 
             Rectangle {
               width: Style.space(32); height: Style.space(32); radius: Style.space(8)
-              color: Util.alpha(Color.accent, 0.15)
-              border.width: 1; border.color: Util.alpha(Color.accent, 0.3)
-              Text { text: "󰒓"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.heading; anchors.centerIn: parent }
+              color: Util.alpha(Commons.Color.accent, 0.15)
+              border.width: 1; border.color: Util.alpha(Commons.Color.accent, 0.3)
+              Text { text: "󰒓"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.heading; anchors.centerIn: parent }
             }
 
             Column {
@@ -382,8 +383,8 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             width: Style.space(30); height: Style.space(30); radius: Style.space(6)
             color: closeHdrMouse.containsMouse ? Util.alpha(root.fg, 0.15) : Util.alpha(root.fg, 0.08)
-            border.width: 1; border.color: closeHdrMouse.containsMouse ? Color.accent : Util.alpha(root.fg, 0.12)
-            Text { text: "✕"; color: closeHdrMouse.containsMouse ? Color.accent : root.fg; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+            border.width: 1; border.color: closeHdrMouse.containsMouse ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
+            Text { text: "✕"; color: closeHdrMouse.containsMouse ? Commons.Color.accent : root.fg; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
             MouseArea {
               id: closeHdrMouse
               anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -426,7 +427,7 @@ Rectangle {
                 width: (parent.width - Style.space(12)) / 7
                 height: parent.height
                 radius: Style.space(6)
-                color: root.settingsActiveSection === modelData.id ? Color.accent : (tabMouse.containsMouse ? Util.alpha(root.fg, 0.06) : "transparent")
+                color: root.settingsActiveSection === modelData.id ? Commons.Color.accent : (tabMouse.containsMouse ? Util.alpha(root.fg, 0.06) : "transparent")
 
                 Row {
                   anchors.centerIn: parent
@@ -513,7 +514,7 @@ Rectangle {
 
                     Rectangle {
                       width: Style.space(26); height: Style.space(26); radius: Style.space(6)
-                      color: Util.alpha(Color.accent, 0.15)
+                      color: Util.alpha(Commons.Color.accent, 0.15)
                       anchors.verticalCenter: parent.verticalCenter
                       Text { text: "📋"; font.pixelSize: Style.space(11); anchors.centerIn: parent }
                     }
@@ -545,15 +546,15 @@ Rectangle {
                       height: Style.space(22)
                       width: retStatTxt.implicitWidth + Style.space(12)
                       radius: Style.space(11)
-                      color: Util.alpha(Color.accent, 0.12)
+                      color: Util.alpha(Commons.Color.accent, 0.12)
                       border.width: 1
-                      border.color: Util.alpha(Color.accent, 0.3)
+                      border.color: Util.alpha(Commons.Color.accent, 0.3)
                       anchors.verticalCenter: parent.verticalCenter
 
                       Text {
                         id: retStatTxt
                         text: (root.history ? root.history.length : 0) + " Clips"
-                        color: Color.accent
+                        color: Commons.Color.accent
                         font.family: root.fontFamily
                         font.pixelSize: Style.space(8)
                         font.bold: true
@@ -582,8 +583,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰅍"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰅍"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -612,9 +613,9 @@ Rectangle {
                           width: maxClipTxt.implicitWidth + Style.space(14)
                           radius: Style.space(5)
                           property bool isSelected: root.settingsMaxClips === modelData.val
-                          color: isSelected ? Color.accent : (mMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
+                          color: isSelected ? Commons.Color.accent : (mMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
                           border.width: 1
-                          border.color: isSelected ? Color.accent : Util.alpha(root.fg, 0.1)
+                          border.color: isSelected ? Commons.Color.accent : Util.alpha(root.fg, 0.1)
 
                           Text {
                             id: maxClipTxt
@@ -661,8 +662,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰔚"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰔚"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -690,9 +691,9 @@ Rectangle {
                           width: pruneTxt.implicitWidth + Style.space(14)
                           radius: Style.space(5)
                           property bool isSelected: root.settingsRetainDays === modelData.days
-                          color: isSelected ? Color.accent : (pMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
+                          color: isSelected ? Commons.Color.accent : (pMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
                           border.width: 1
-                          border.color: isSelected ? Color.accent : Util.alpha(root.fg, 0.1)
+                          border.color: isSelected ? Commons.Color.accent : Util.alpha(root.fg, 0.1)
 
                           Text {
                             id: pruneTxt
@@ -728,15 +729,15 @@ Rectangle {
                         height: Style.space(30)
                         width: cleanBtnTxt.implicitWidth + Style.space(20)
                         radius: Style.space(5)
-                        color: Util.alpha(Color.accent, 0.15)
+                        color: Util.alpha(Commons.Color.accent, 0.15)
                         border.width: 1
-                        border.color: Color.accent
+                        border.color: Commons.Color.accent
 
                         Row {
                           id: cleanBtnTxt
                           anchors.centerIn: parent; spacing: Style.space(5)
-                          Text { text: "󰃢"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.verticalCenter: parent.verticalCenter }
-                          Text { text: "Apply Retention Clean Now"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(9); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
+                          Text { text: "󰃢"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.verticalCenter: parent.verticalCenter }
+                          Text { text: "Apply Retention Clean Now"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(9); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
                         }
 
                         MouseArea {
@@ -775,8 +776,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰏘"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰏘"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -805,9 +806,9 @@ Rectangle {
                           width: palTxt.implicitWidth + Style.space(14)
                           radius: Style.space(5)
                           property bool isSelected: root.settingsImagePaletteLimit === modelData.limit
-                          color: isSelected ? Color.accent : (palMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
+                          color: isSelected ? Commons.Color.accent : (palMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
                           border.width: 1
-                          border.color: isSelected ? Color.accent : Util.alpha(root.fg, 0.1)
+                          border.color: isSelected ? Commons.Color.accent : Util.alpha(root.fg, 0.1)
 
                           Text {
                             id: palTxt
@@ -866,9 +867,9 @@ Rectangle {
 
                         Rectangle {
                           width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                          color: Util.alpha(Color.accent, 0.12)
+                          color: Util.alpha(Commons.Color.accent, 0.12)
                           anchors.verticalCenter: parent.verticalCenter
-                          Text { text: "󰇙"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                          Text { text: "󰇙"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                         }
 
                         Column {
@@ -887,9 +888,9 @@ Rectangle {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         width: Style.space(42); height: Style.space(22); radius: Style.space(11)
-                        color: root.settingsClipActionsOnHover ? Color.accent : Util.alpha(root.fg, 0.16)
+                        color: root.settingsClipActionsOnHover ? Commons.Color.accent : Util.alpha(root.fg, 0.16)
                         border.width: 1
-                        border.color: root.settingsClipActionsOnHover ? Color.accent : Util.alpha(root.fg, 0.12)
+                        border.color: root.settingsClipActionsOnHover ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
                         Behavior on color { ColorAnimation { duration: 160 } }
 
                         Rectangle {
@@ -927,9 +928,9 @@ Rectangle {
                           width: visChipRow.implicitWidth + Style.space(14)
                           radius: Style.space(5)
                           property bool isSelected: root.settingsClipActionsOnHover === modelData.hoverOnly
-                          color: isSelected ? Color.accent : (visMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
+                          color: isSelected ? Commons.Color.accent : (visMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
                           border.width: 1
-                          border.color: isSelected ? Color.accent : Util.alpha(root.fg, 0.1)
+                          border.color: isSelected ? Commons.Color.accent : Util.alpha(root.fg, 0.1)
 
                           Row {
                             id: visChipRow
@@ -938,7 +939,7 @@ Rectangle {
 
                             Text {
                               text: parent.parent.modelData.icon
-                              color: parent.parent.isSelected ? "#FFFFFF" : Color.accent
+                              color: parent.parent.isSelected ? "#FFFFFF" : Commons.Color.accent
                               font.family: root.fontFamily
                               font.pixelSize: Style.space(8.5)
                               anchors.verticalCenter: parent.verticalCenter
@@ -998,8 +999,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰑖"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰑖"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -1020,8 +1021,8 @@ Rectangle {
 
                         Rectangle {
                           width: Style.space(22); height: Style.space(22); radius: Style.space(4)
-                          color: Util.alpha(Color.accent, 0.1)
-                          Text { text: "󰑖"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8.5); anchors.centerIn: parent }
+                          color: Util.alpha(Commons.Color.accent, 0.1)
+                          Text { text: "󰑖"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8.5); anchors.centerIn: parent }
                         }
 
                         Column {
@@ -1035,8 +1036,8 @@ Rectangle {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         width: Style.space(40); height: Style.space(20); radius: Style.space(10)
-                        color: root.settingsSmartBump ? Color.accent : Util.alpha(root.fg, 0.16)
-                        border.width: 1; border.color: root.settingsSmartBump ? Color.accent : Util.alpha(root.fg, 0.12)
+                        color: root.settingsSmartBump ? Commons.Color.accent : Util.alpha(root.fg, 0.16)
+                        border.width: 1; border.color: root.settingsSmartBump ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                         Rectangle {
                           width: Style.space(14); height: Style.space(14); radius: Style.space(7)
@@ -1068,8 +1069,8 @@ Rectangle {
 
                         Rectangle {
                           width: Style.space(22); height: Style.space(22); radius: Style.space(4)
-                          color: Util.alpha(Color.accent, 0.1)
-                          Text { text: "󰦪"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8.5); anchors.centerIn: parent }
+                          color: Util.alpha(Commons.Color.accent, 0.1)
+                          Text { text: "󰦪"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8.5); anchors.centerIn: parent }
                         }
 
                         Column {
@@ -1083,8 +1084,8 @@ Rectangle {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         width: Style.space(40); height: Style.space(20); radius: Style.space(10)
-                        color: root.settingsRevisionStacking ? Color.accent : Util.alpha(root.fg, 0.16)
-                        border.width: 1; border.color: root.settingsRevisionStacking ? Color.accent : Util.alpha(root.fg, 0.12)
+                        color: root.settingsRevisionStacking ? Commons.Color.accent : Util.alpha(root.fg, 0.16)
+                        border.width: 1; border.color: root.settingsRevisionStacking ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                         Rectangle {
                           width: Style.space(14); height: Style.space(14); radius: Style.space(7)
@@ -1132,7 +1133,7 @@ Rectangle {
 
                     Rectangle {
                       width: Style.space(26); height: Style.space(26); radius: Style.space(6)
-                      color: Util.alpha(Color.accent, 0.15)
+                      color: Util.alpha(Commons.Color.accent, 0.15)
                       anchors.verticalCenter: parent.verticalCenter
                       Text { text: "🛡"; font.pixelSize: Style.space(11); anchors.centerIn: parent }
                     }
@@ -1164,9 +1165,9 @@ Rectangle {
                       height: Style.space(22)
                       width: privStatTxt.implicitWidth + Style.space(12)
                       radius: Style.space(11)
-                      color: root.incognito ? Util.alpha(Color.urgent, 0.15) : Util.alpha("#22c55e", 0.12)
+                      color: root.incognito ? Util.alpha(Commons.Color.urgent, 0.15) : Util.alpha("#22c55e", 0.12)
                       border.width: 1
-                      border.color: root.incognito ? Util.alpha(Color.urgent, 0.3) : Util.alpha("#22c55e", 0.3)
+                      border.color: root.incognito ? Util.alpha(Commons.Color.urgent, 0.3) : Util.alpha("#22c55e", 0.3)
                       anchors.verticalCenter: parent.verticalCenter
 
                       Row {
@@ -1175,12 +1176,12 @@ Rectangle {
                         spacing: Style.space(5)
                         Rectangle {
                           width: Style.space(6); height: Style.space(6); radius: Style.space(3)
-                          color: root.incognito ? Color.urgent : "#22c55e"
+                          color: root.incognito ? Commons.Color.urgent : "#22c55e"
                           anchors.verticalCenter: parent.verticalCenter
                         }
                         Text {
                           text: root.incognito ? "Incognito" : "Protected"
-                          color: root.incognito ? Color.urgent : "#22c55e"
+                          color: root.incognito ? Commons.Color.urgent : "#22c55e"
                           font.family: root.fontFamily
                           font.pixelSize: Style.space(8)
                           font.bold: true
@@ -1219,8 +1220,8 @@ Rectangle {
 
                         Rectangle {
                           width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                          color: Util.alpha(Color.accent, 0.12)
-                          Text { text: "󰌋"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                          color: Util.alpha(Commons.Color.accent, 0.12)
+                          Text { text: "󰌋"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                         }
 
                         Column {
@@ -1236,9 +1237,9 @@ Rectangle {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         width: Style.space(46); height: Style.space(24); radius: Style.space(12)
-                        color: root.settingsIgnoreSensitive ? Color.accent : Util.alpha(root.fg, 0.16)
+                        color: root.settingsIgnoreSensitive ? Commons.Color.accent : Util.alpha(root.fg, 0.16)
                         border.width: 1
-                        border.color: root.settingsIgnoreSensitive ? Color.accent : Util.alpha(root.fg, 0.12)
+                        border.color: root.settingsIgnoreSensitive ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
                         Behavior on color { ColorAnimation { duration: 160 } }
 
                         Rectangle {
@@ -1272,7 +1273,7 @@ Rectangle {
                       Row {
                         anchors.centerIn: parent
                         spacing: Style.space(6)
-                        Text { text: "󰄬"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: "󰄬"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.verticalCenter: parent.verticalCenter }
                         Text {
                           text: "Clips flagged with x-kde-passwordManagerHint MIME types are never written to disk"
                           color: Util.alpha(root.fg, 0.5)
@@ -1313,8 +1314,8 @@ Rectangle {
 
                         Rectangle {
                           width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                          color: root.incognito ? Util.alpha(Color.urgent, 0.15) : Util.alpha(root.fg, 0.08)
-                          Text { text: "󰈈"; color: root.incognito ? Color.urgent : root.fg; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                          color: root.incognito ? Util.alpha(Commons.Color.urgent, 0.15) : Util.alpha(root.fg, 0.08)
+                          Text { text: "󰈈"; color: root.incognito ? Commons.Color.urgent : root.fg; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                         }
 
                         Column {
@@ -1330,9 +1331,9 @@ Rectangle {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         width: Style.space(46); height: Style.space(24); radius: Style.space(12)
-                        color: root.incognito ? Color.urgent : Util.alpha(root.fg, 0.16)
+                        color: root.incognito ? Commons.Color.urgent : Util.alpha(root.fg, 0.16)
                         border.width: 1
-                        border.color: root.incognito ? Color.urgent : Util.alpha(root.fg, 0.12)
+                        border.color: root.incognito ? Commons.Color.urgent : Util.alpha(root.fg, 0.12)
                         Behavior on color { ColorAnimation { duration: 160 } }
 
                         Rectangle {
@@ -1356,22 +1357,22 @@ Rectangle {
                       width: parent.width
                       height: Style.space(30)
                       radius: Style.space(6)
-                      color: root.incognito ? Util.alpha(Color.urgent, 0.12) : Util.alpha(root.fg, 0.025)
+                      color: root.incognito ? Util.alpha(Commons.Color.urgent, 0.12) : Util.alpha(root.fg, 0.025)
                       border.width: 1
-                      border.color: root.incognito ? Util.alpha(Color.urgent, 0.3) : Util.alpha(root.fg, 0.06)
+                      border.color: root.incognito ? Util.alpha(Commons.Color.urgent, 0.3) : Util.alpha(root.fg, 0.06)
 
                       Row {
                         anchors.centerIn: parent
                         spacing: Style.space(6)
                         Text {
                           text: root.incognito ? "⏸" : "●"
-                          color: root.incognito ? Color.urgent : "#22c55e"
+                          color: root.incognito ? Commons.Color.urgent : "#22c55e"
                           font.pixelSize: Style.space(8.5)
                           anchors.verticalCenter: parent.verticalCenter
                         }
                         Text {
                           text: root.incognito ? "Clipboard capture is paused. No new items will be stored in history." : "Normal operation: Clipboard changes are captured to local storage."
-                          color: root.incognito ? Color.urgent : Util.alpha(root.fg, 0.5)
+                          color: root.incognito ? Commons.Color.urgent : Util.alpha(root.fg, 0.5)
                           font.family: root.fontFamily
                           font.pixelSize: Style.space(8)
                           anchors.verticalCenter: parent.verticalCenter
@@ -1400,8 +1401,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰌌"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰌌"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -1447,7 +1448,7 @@ Rectangle {
                         Row {
                           anchors.fill: parent; anchors.margins: Style.space(8)
                           spacing: Style.space(8)
-                          Text { text: "󰉋"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(10); anchors.verticalCenter: parent.verticalCenter }
+                          Text { text: "󰉋"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(10); anchors.verticalCenter: parent.verticalCenter }
                           Column {
                             anchors.verticalCenter: parent.verticalCenter; spacing: 1
                             Text { text: "Isolated User State"; color: root.fg; font.family: root.fontFamily; font.pixelSize: Style.space(8.5); font.bold: true }
@@ -1478,8 +1479,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰣆"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰣆"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -1499,7 +1500,7 @@ Rectangle {
                         radius: Style.space(4)
                         color: Util.alpha(root.fg, 0.05)
                         border.width: 1
-                        border.color: appInput.activeFocus ? Color.accent : Util.alpha(root.fg, 0.12)
+                        border.color: appInput.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                         RowLayout {
                           anchors.fill: parent
@@ -1532,7 +1533,7 @@ Rectangle {
                         Layout.preferredWidth: Style.space(80)
                         Layout.preferredHeight: Style.space(28)
                         radius: Style.space(4)
-                        color: addAppMouse.containsMouse ? Qt.lighter(Color.accent, 1.1) : Color.accent
+                        color: addAppMouse.containsMouse ? Qt.lighter(Commons.Color.accent, 1.1) : Commons.Color.accent
 
                         Text {
                           anchors.centerIn: parent
@@ -1575,14 +1576,14 @@ Rectangle {
                           height: Style.space(24)
                           width: chipRow.implicitWidth + Style.space(12)
                           radius: Style.space(4)
-                          color: Util.alpha(Color.accent, 0.15)
-                          border.width: 1; border.color: Util.alpha(Color.accent, 0.3)
+                          color: Util.alpha(Commons.Color.accent, 0.15)
+                          border.width: 1; border.color: Util.alpha(Commons.Color.accent, 0.3)
 
                           Row {
                             id: chipRow
                             anchors.centerIn: parent
                             spacing: Style.space(4)
-                            Text { text: "󰣆"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(7.5) }
+                            Text { text: "󰣆"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(7.5) }
                             Text { text: parent.parent.modelData; color: root.fg; font.family: root.fontFamily; font.pixelSize: Style.space(8); font.bold: true }
                             Text { text: "✕"; color: Util.alpha(root.fg, 0.5); font.pixelSize: Style.space(7.5) }
                           }
@@ -1628,7 +1629,7 @@ Rectangle {
 
                     Rectangle {
                       width: Style.space(26); height: Style.space(26); radius: Style.space(6)
-                      color: Util.alpha(Color.accent, 0.15)
+                      color: Util.alpha(Commons.Color.accent, 0.15)
                       anchors.verticalCenter: parent.verticalCenter
                       Text { text: "⚡"; font.pixelSize: Style.space(11); anchors.centerIn: parent }
                     }
@@ -1660,15 +1661,15 @@ Rectangle {
                       height: Style.space(22)
                       width: autoStatTxt.implicitWidth + Style.space(12)
                       radius: Style.space(11)
-                      color: Util.alpha(Color.accent, 0.12)
+                      color: Util.alpha(Commons.Color.accent, 0.12)
                       border.width: 1
-                      border.color: Util.alpha(Color.accent, 0.3)
+                      border.color: Util.alpha(Commons.Color.accent, 0.3)
                       anchors.verticalCenter: parent.verticalCenter
 
                       Text {
                         id: autoStatTxt
                         text: (root.automationRules ? root.automationRules.length : 0) + " Rules"
-                        color: Color.accent
+                        color: Commons.Color.accent
                         font.family: root.fontFamily
                         font.pixelSize: Style.space(8)
                         font.bold: true
@@ -1715,14 +1716,14 @@ Rectangle {
                           height: Style.space(24)
                           width: pChipTxt.implicitWidth + Style.space(12)
                           radius: Style.space(4)
-                          color: pChipMouse.containsMouse ? Util.alpha(Color.accent, 0.2) : Util.alpha(root.fg, 0.05)
+                          color: pChipMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : Util.alpha(root.fg, 0.05)
                           border.width: 1
-                          border.color: pChipMouse.containsMouse ? Color.accent : Util.alpha(root.fg, 0.1)
+                          border.color: pChipMouse.containsMouse ? Commons.Color.accent : Util.alpha(root.fg, 0.1)
 
                           Text {
                             id: pChipTxt
                             text: parent.modelData.label
-                            color: pChipMouse.containsMouse ? Color.accent : root.fg
+                            color: pChipMouse.containsMouse ? Commons.Color.accent : root.fg
                             font.family: root.fontFamily
                             font.pixelSize: Style.space(8)
                             font.bold: true
@@ -1781,12 +1782,12 @@ Rectangle {
                         Rectangle {
                           visible: root.ruleEditId !== ""
                           height: Style.space(18); width: editBadgeTxt.implicitWidth + Style.space(8); radius: Style.space(3)
-                          color: Util.alpha(Color.accent, 0.15)
+                          color: Util.alpha(Commons.Color.accent, 0.15)
                           anchors.verticalCenter: parent.verticalCenter
                           Text {
                             id: editBadgeTxt
                             text: "Editing: " + root.ruleEditId
-                            color: Color.accent; font.family: "monospace"; font.pixelSize: Style.space(7.5); font.bold: true
+                            color: Commons.Color.accent; font.family: "monospace"; font.pixelSize: Style.space(7.5); font.bold: true
                             anchors.centerIn: parent
                           }
                         }
@@ -1800,7 +1801,7 @@ Rectangle {
                       radius: Style.space(6)
                       color: Util.alpha(root.fg, 0.04)
                       border.width: 1
-                      border.color: ruleNameIn.activeFocus ? Color.accent : Util.alpha(root.fg, 0.12)
+                      border.color: ruleNameIn.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                       TextInput {
                         id: ruleNameIn
@@ -1831,7 +1832,7 @@ Rectangle {
                       radius: Style.space(6)
                       color: Util.alpha(root.fg, 0.04)
                       border.width: 1
-                      border.color: rulePatternIn.activeFocus ? Color.accent : Util.alpha(root.fg, 0.12)
+                      border.color: rulePatternIn.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                       TextInput {
                         id: rulePatternIn
@@ -1884,9 +1885,9 @@ Rectangle {
                             width: actBtnTxt.implicitWidth + Style.space(14)
                             radius: Style.space(5)
                             property bool isSelected: root.newRuleAction === modelData.id
-                            color: isSelected ? Color.accent : (actMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
+                            color: isSelected ? Commons.Color.accent : (actMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
                             border.width: 1
-                            border.color: isSelected ? Color.accent : Util.alpha(root.fg, 0.1)
+                            border.color: isSelected ? Commons.Color.accent : Util.alpha(root.fg, 0.1)
 
                             Text {
                               id: actBtnTxt
@@ -1921,7 +1922,7 @@ Rectangle {
                       radius: Style.space(6)
                       color: Util.alpha(root.fg, 0.04)
                       border.width: 1
-                      border.color: rulePayloadIn.activeFocus ? Color.accent : Util.alpha(root.fg, 0.12)
+                      border.color: rulePayloadIn.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                       TextInput {
                         id: rulePayloadIn
@@ -1957,7 +1958,7 @@ Rectangle {
                         height: Style.space(30)
                         width: addRuleTxt.implicitWidth + Style.space(20)
                         radius: Style.space(5)
-                        color: Color.accent
+                        color: Commons.Color.accent
 
                         Row {
                           id: addRuleTxt
@@ -2045,7 +2046,7 @@ Rectangle {
                       radius: Style.space(5)
                       color: Util.alpha(root.fg, 0.04)
                       border.width: 1
-                      border.color: sampleIn.activeFocus ? Color.accent : Util.alpha(root.fg, 0.1)
+                      border.color: sampleIn.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.1)
 
                       TextInput {
                         id: sampleIn
@@ -2077,9 +2078,9 @@ Rectangle {
                       width: parent.width
                       height: Style.space(28)
                       radius: Style.space(5)
-                      color: !root.newRulePattern ? Util.alpha(root.fg, 0.03) : (!root.testRuleResult.valid ? Util.alpha(Color.urgent, 0.12) : (root.testRuleResult.matches ? Util.alpha(Color.accent, 0.15) : Util.alpha(root.fg, 0.04)))
+                      color: !root.newRulePattern ? Util.alpha(root.fg, 0.03) : (!root.testRuleResult.valid ? Util.alpha(Commons.Color.urgent, 0.12) : (root.testRuleResult.matches ? Util.alpha(Commons.Color.accent, 0.15) : Util.alpha(root.fg, 0.04)))
                       border.width: 1
-                      border.color: !root.newRulePattern ? Util.alpha(root.fg, 0.06) : (!root.testRuleResult.valid ? Color.urgent : (root.testRuleResult.matches ? Color.accent : Util.alpha(root.fg, 0.08)))
+                      border.color: !root.newRulePattern ? Util.alpha(root.fg, 0.06) : (!root.testRuleResult.valid ? Commons.Color.urgent : (root.testRuleResult.matches ? Commons.Color.accent : Util.alpha(root.fg, 0.08)))
 
                       Row {
                         anchors.fill: parent
@@ -2095,12 +2096,12 @@ Rectangle {
                         Text {
                           visible: !!root.newRulePattern && !root.testRuleResult.valid
                           text: "✕ " + (root.testRuleResult.error || "Regex compilation error")
-                          color: Color.urgent; font.pixelSize: Style.space(8); font.bold: true; anchors.verticalCenter: parent.verticalCenter
+                          color: Commons.Color.urgent; font.pixelSize: Style.space(8); font.bold: true; anchors.verticalCenter: parent.verticalCenter
                         }
                         Row {
                           visible: !!root.newRulePattern && !!root.testRuleResult.valid && root.testRuleResult.matches
                           spacing: Style.space(6); anchors.verticalCenter: parent.verticalCenter
-                          Text { text: "✓ MATCH"; color: Color.accent; font.pixelSize: Style.space(8); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
+                          Text { text: "✓ MATCH"; color: Commons.Color.accent; font.pixelSize: Style.space(8); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
                           Text { text: "Matched: \"" + (root.testRuleResult.matchedText || "") + "\""; color: root.fg; font.family: "monospace"; font.pixelSize: Style.space(8); anchors.verticalCenter: parent.verticalCenter }
                           Text { text: "→ " + (root.testRuleResult.simulatedResult || ""); color: Util.alpha(root.fg, 0.7); font.pixelSize: Style.space(8); anchors.verticalCenter: parent.verticalCenter }
                         }
@@ -2159,14 +2160,14 @@ Rectangle {
                             // Action Badge
                             Rectangle {
                               height: Style.space(20); width: ruleBadgeTxt.implicitWidth + Style.space(10); radius: Style.space(3)
-                              color: ruleRowDelegate.ruleItem.action === "ignore" ? Util.alpha(Color.urgent, 0.15) : (ruleRowDelegate.ruleItem.action === "replace" ? Util.alpha(Color.accent, 0.2) : Util.alpha(Color.accent, 0.12))
+                              color: ruleRowDelegate.ruleItem.action === "ignore" ? Util.alpha(Commons.Color.urgent, 0.15) : (ruleRowDelegate.ruleItem.action === "replace" ? Util.alpha(Commons.Color.accent, 0.2) : Util.alpha(Commons.Color.accent, 0.12))
                               border.width: 1
-                              border.color: ruleRowDelegate.ruleItem.action === "ignore" ? Util.alpha(Color.urgent, 0.4) : Util.alpha(Color.accent, 0.4)
+                              border.color: ruleRowDelegate.ruleItem.action === "ignore" ? Util.alpha(Commons.Color.urgent, 0.4) : Util.alpha(Commons.Color.accent, 0.4)
                               anchors.verticalCenter: parent.verticalCenter
                               Text {
                                 id: ruleBadgeTxt
                                 text: (ruleRowDelegate.ruleItem.action || "").toUpperCase().replace("_", " ")
-                                color: ruleRowDelegate.ruleItem.action === "ignore" ? Color.urgent : Color.accent
+                                color: ruleRowDelegate.ruleItem.action === "ignore" ? Commons.Color.urgent : Commons.Color.accent
                                 font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true
                                 anchors.centerIn: parent
                               }
@@ -2192,7 +2193,7 @@ Rectangle {
                               }
                               Text {
                                 text: ruleRowDelegate.ruleItem.pattern || ""
-                                color: Color.accent; font.family: "monospace"; font.pixelSize: Style.space(8)
+                                color: Commons.Color.accent; font.family: "monospace"; font.pixelSize: Style.space(8)
                                 elide: Text.ElideRight; width: parent.width
                               }
                             }
@@ -2227,9 +2228,9 @@ Rectangle {
                             // Modern Sliding Toggle
                             Rectangle {
                               width: Style.space(38); height: Style.space(20); radius: Style.space(10)
-                              color: ruleRowDelegate.ruleItem.enabled ? Color.accent : Util.alpha(root.fg, 0.16)
+                              color: ruleRowDelegate.ruleItem.enabled ? Commons.Color.accent : Util.alpha(root.fg, 0.16)
                               border.width: 1
-                              border.color: ruleRowDelegate.ruleItem.enabled ? Color.accent : Util.alpha(root.fg, 0.12)
+                              border.color: ruleRowDelegate.ruleItem.enabled ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
                               Behavior on color { ColorAnimation { duration: 160 } }
 
                               Rectangle {
@@ -2252,7 +2253,7 @@ Rectangle {
                             // Delete Rule Button
                             Rectangle {
                               height: Style.space(24); width: Style.space(24); radius: Style.space(4)
-                              color: Util.alpha(Color.urgent, 0.12)
+                              color: Util.alpha(Commons.Color.urgent, 0.12)
                               Text { text: "🗑"; font.pixelSize: Style.space(9); anchors.centerIn: parent }
                               MouseArea {
                                 anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -2289,9 +2290,9 @@ Rectangle {
                   width: parent.width
                   height: Style.space(52)
                   radius: Style.space(8)
-                  color: Util.alpha(Color.accent, 0.08)
+                  color: Util.alpha(Commons.Color.accent, 0.08)
                   border.width: 1
-                  border.color: Util.alpha(Color.accent, 0.25)
+                  border.color: Util.alpha(Commons.Color.accent, 0.25)
 
                   Row {
                     anchors.fill: parent
@@ -2302,7 +2303,7 @@ Rectangle {
                       width: Style.space(32)
                       height: Style.space(32)
                       radius: Style.space(8)
-                      color: Util.alpha(Color.accent, 0.16)
+                      color: Util.alpha(Commons.Color.accent, 0.16)
                       anchors.verticalCenter: parent.verticalCenter
                       Text { text: "📑"; font.pixelSize: Style.space(12); anchors.centerIn: parent }
                     }
@@ -2334,9 +2335,9 @@ Rectangle {
                       height: Style.space(22)
                       width: tplStatTxt.implicitWidth + Style.space(12)
                       radius: Style.space(11)
-                      color: Util.alpha(Color.accent, 0.12)
+                      color: Util.alpha(Commons.Color.accent, 0.12)
                       border.width: 1
-                      border.color: Util.alpha(Color.accent, 0.25)
+                      border.color: Util.alpha(Commons.Color.accent, 0.25)
                       anchors.verticalCenter: parent.verticalCenter
 
                       Row {
@@ -2345,12 +2346,12 @@ Rectangle {
                         spacing: Style.space(5)
                         Rectangle {
                           width: Style.space(6); height: Style.space(6); radius: Style.space(3)
-                          color: Color.accent
+                          color: Commons.Color.accent
                           anchors.verticalCenter: parent.verticalCenter
                         }
                         Text {
                           text: root.templates.length + " Templates"
-                          color: Color.accent
+                          color: Commons.Color.accent
                           font.family: root.fontFamily
                           font.pixelSize: Style.space(8)
                           font.bold: true
@@ -2380,8 +2381,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰏫"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰏫"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -2402,9 +2403,9 @@ Rectangle {
                           height: Style.space(24)
                           width: varChipContent.implicitWidth + Style.space(12)
                           radius: Style.space(4)
-                          color: vChipMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(Color.accent, 0.1)
+                          color: vChipMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(Commons.Color.accent, 0.1)
                           border.width: 1
-                          border.color: vChipMouse.containsMouse ? Color.accent : Util.alpha(Color.accent, 0.3)
+                          border.color: vChipMouse.containsMouse ? Commons.Color.accent : Util.alpha(Commons.Color.accent, 0.3)
 
                           Row {
                             id: varChipContent
@@ -2412,7 +2413,7 @@ Rectangle {
                             spacing: Style.space(4)
                             Text {
                               text: parent.parent.modelData
-                              color: Color.accent
+                              color: Commons.Color.accent
                               font.family: "monospace"
                               font.pixelSize: Style.space(8)
                               font.bold: true
@@ -2454,8 +2455,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰏪"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰏪"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -2482,7 +2483,7 @@ Rectangle {
                         radius: Style.space(5)
                         color: Util.alpha(root.fg, 0.04)
                         border.width: 1
-                        border.color: tplNameIn.activeFocus ? Color.accent : Util.alpha(root.fg, 0.12)
+                        border.color: tplNameIn.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                         TextInput {
                           id: tplNameIn
@@ -2514,7 +2515,7 @@ Rectangle {
                         radius: Style.space(5)
                         color: Util.alpha(root.fg, 0.04)
                         border.width: 1
-                        border.color: tplLangIn.activeFocus ? Color.accent : Util.alpha(root.fg, 0.12)
+                        border.color: tplLangIn.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                         TextInput {
                           id: tplLangIn
@@ -2547,7 +2548,7 @@ Rectangle {
                       radius: Style.space(5)
                       color: Util.alpha(root.fg, 0.04)
                       border.width: 1
-                      border.color: tplContentIn.activeFocus ? Color.accent : Util.alpha(root.fg, 0.12)
+                      border.color: tplContentIn.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                       Flickable {
                         anchors.fill: parent
@@ -2585,7 +2586,7 @@ Rectangle {
                         height: Style.space(30)
                         width: saveTplTxt.implicitWidth + Style.space(20)
                         radius: Style.space(5)
-                        color: saveTplMouse.containsMouse ? Qt.lighter(Color.accent, 1.1) : Color.accent
+                        color: saveTplMouse.containsMouse ? Qt.lighter(Commons.Color.accent, 1.1) : Commons.Color.accent
 
                         Row {
                           id: saveTplTxt
@@ -2681,8 +2682,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰆒"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰆒"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -2763,15 +2764,15 @@ Rectangle {
                                 height: Style.space(16)
                                 width: tplBadgeTxt.implicitWidth + Style.space(8)
                                 radius: Style.space(3)
-                                color: Util.alpha(Color.accent, 0.14)
+                                color: Util.alpha(Commons.Color.accent, 0.14)
                                 border.width: 1
-                                border.color: Util.alpha(Color.accent, 0.3)
+                                border.color: Util.alpha(Commons.Color.accent, 0.3)
                                 anchors.verticalCenter: parent.verticalCenter
 
                                 Text {
                                   id: tplBadgeTxt
                                   text: (tplRowDelegate.tplItem.language || "text").toUpperCase()
-                                  color: Color.accent
+                                  color: Commons.Color.accent
                                   font.family: root.fontFamily
                                   font.pixelSize: Style.space(7)
                                   font.bold: true
@@ -2806,7 +2807,7 @@ Rectangle {
                               // Delete Button
                               Rectangle {
                                 height: Style.space(22); width: Style.space(22); radius: Style.space(4)
-                                color: Util.alpha(Color.urgent, 0.12)
+                                color: Util.alpha(Commons.Color.urgent, 0.12)
                                 Text { text: "🗑"; font.pixelSize: Style.space(9); anchors.centerIn: parent }
                                 MouseArea {
                                   anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -2851,16 +2852,16 @@ Rectangle {
                               height: Style.space(24)
                               width: copyTplTxt.implicitWidth + Style.space(12)
                               radius: Style.space(4)
-                              color: copyTplMouse.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(Color.accent, 0.15)
+                              color: copyTplMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(Commons.Color.accent, 0.15)
                               border.width: 1
-                              border.color: Color.accent
+                              border.color: Commons.Color.accent
 
                               Row {
                                 id: copyTplTxt
                                 anchors.centerIn: parent
                                 spacing: Style.space(4)
-                                Text { text: "󰆒"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8.5); anchors.verticalCenter: parent.verticalCenter }
-                                Text { text: "Copy Expanded"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
+                                Text { text: "󰆒"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8.5); anchors.verticalCenter: parent.verticalCenter }
+                                Text { text: "Copy Expanded"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
                               }
 
                               MouseArea {
@@ -2970,9 +2971,9 @@ Rectangle {
 
                     Rectangle {
                       width: Style.space(26); height: Style.space(26); radius: Style.space(6)
-                      color: Util.alpha(Color.accent, 0.15)
+                      color: Util.alpha(Commons.Color.accent, 0.15)
                       anchors.verticalCenter: parent.verticalCenter
-                      Text { text: "󰌌"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                      Text { text: "󰌌"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                     }
 
                     Column {
@@ -3049,8 +3050,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰅍"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰅍"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -3096,13 +3097,13 @@ Rectangle {
                                 height: Style.space(22)
                                 width: tglKeyTxt.implicitWidth + Style.space(10)
                                 radius: Style.space(4)
-                                color: Util.alpha(Color.accent, 0.15)
+                                color: Util.alpha(Commons.Color.accent, 0.15)
                                 border.width: 1
-                                border.color: Util.alpha(Color.accent, 0.4)
+                                border.color: Util.alpha(Commons.Color.accent, 0.4)
                                 Text {
                                   id: tglKeyTxt
                                   text: secShortcutsCol.formatKey(modelData)
-                                  color: Color.accent
+                                  color: Commons.Color.accent
                                   font.family: root.fontFamily
                                   font.pixelSize: Style.space(8)
                                   font.bold: true
@@ -3150,9 +3151,9 @@ Rectangle {
                             width: tglScTxt.implicitWidth + Style.space(14)
                             radius: Style.space(5)
                             property bool isSelected: root.settingsToggleShortcut === modelData.val
-                            color: isSelected ? Color.accent : (pMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
+                            color: isSelected ? Commons.Color.accent : (pMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
                             border.width: 1
-                            border.color: isSelected ? Color.accent : Util.alpha(root.fg, 0.1)
+                            border.color: isSelected ? Commons.Color.accent : Util.alpha(root.fg, 0.1)
 
                             Text {
                               id: tglScTxt
@@ -3186,7 +3187,7 @@ Rectangle {
                       radius: Style.space(6)
                       color: Util.alpha(root.fg, 0.04)
                       border.width: 1
-                      border.color: toggleShortcutInput.activeFocus ? Color.accent : Util.alpha(root.fg, 0.12)
+                      border.color: toggleShortcutInput.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                       Binding {
                         target: toggleShortcutInput
@@ -3203,7 +3204,7 @@ Rectangle {
 
                         Text {
                           text: "󰌌"
-                          color: toggleShortcutInput.activeFocus ? Color.accent : Util.alpha(root.fg, 0.4)
+                          color: toggleShortcutInput.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.4)
                           font.family: root.fontFamily
                           font.pixelSize: Style.font.caption
                           anchors.verticalCenter: parent.verticalCenter
@@ -3239,14 +3240,14 @@ Rectangle {
                           width: Style.space(48)
                           height: Style.space(24)
                           radius: Style.space(4)
-                          color: Util.alpha(Color.accent, 0.15)
+                          color: Util.alpha(Commons.Color.accent, 0.15)
                           border.width: 1
-                          border.color: Util.alpha(Color.accent, 0.4)
+                          border.color: Util.alpha(Commons.Color.accent, 0.4)
                           anchors.verticalCenter: parent.verticalCenter
 
                           Text {
                             text: "Apply"
-                            color: Color.accent
+                            color: Commons.Color.accent
                             font.family: root.fontFamily
                             font.pixelSize: Style.space(8.5)
                             font.bold: true
@@ -3297,8 +3298,8 @@ Rectangle {
 
                         Rectangle {
                           width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                          color: Util.alpha(Color.accent, 0.12)
-                          Text { text: "󰆒"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                          color: Util.alpha(Commons.Color.accent, 0.12)
+                          Text { text: "󰆒"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                         }
 
                         Column {
@@ -3314,9 +3315,9 @@ Rectangle {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         width: Style.space(46); height: Style.space(24); radius: Style.space(12)
-                        color: root.settingsEnableQuickPaste ? Color.accent : Util.alpha(root.fg, 0.16)
+                        color: root.settingsEnableQuickPaste ? Commons.Color.accent : Util.alpha(root.fg, 0.16)
                         border.width: 1
-                        border.color: root.settingsEnableQuickPaste ? Color.accent : Util.alpha(root.fg, 0.12)
+                        border.color: root.settingsEnableQuickPaste ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
                         Behavior on color { ColorAnimation { duration: 160 } }
 
                         Rectangle {
@@ -3400,13 +3401,13 @@ Rectangle {
                                   height: Style.space(22)
                                   width: modKeyTxt.implicitWidth + Style.space(10)
                                   radius: Style.space(4)
-                                  color: Util.alpha(Color.accent, 0.15)
+                                  color: Util.alpha(Commons.Color.accent, 0.15)
                                   border.width: 1
-                                  border.color: Util.alpha(Color.accent, 0.4)
+                                  border.color: Util.alpha(Commons.Color.accent, 0.4)
                                   Text {
                                     id: modKeyTxt
                                     text: secShortcutsCol.formatKey(modelData)
-                                    color: Color.accent
+                                    color: Commons.Color.accent
                                     font.family: root.fontFamily
                                     font.pixelSize: Style.space(8)
                                     font.bold: true
@@ -3454,9 +3455,9 @@ Rectangle {
                               width: qpModTxt.implicitWidth + Style.space(14)
                               radius: Style.space(5)
                               property bool isSelected: root.settingsPasteModifiers === modelData.val
-                              color: isSelected ? Color.accent : (qpMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
+                              color: isSelected ? Commons.Color.accent : (qpMouse.containsMouse ? Util.alpha(root.fg, 0.08) : Util.alpha(root.fg, 0.04))
                               border.width: 1
-                              border.color: isSelected ? Color.accent : Util.alpha(root.fg, 0.1)
+                              border.color: isSelected ? Commons.Color.accent : Util.alpha(root.fg, 0.1)
 
                               Text {
                                 id: qpModTxt
@@ -3490,7 +3491,7 @@ Rectangle {
                         radius: Style.space(6)
                         color: Util.alpha(root.fg, 0.04)
                         border.width: 1
-                        border.color: pasteModifiersInput.activeFocus ? Color.accent : Util.alpha(root.fg, 0.12)
+                        border.color: pasteModifiersInput.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.12)
 
                         Binding {
                           target: pasteModifiersInput
@@ -3507,7 +3508,7 @@ Rectangle {
 
                           Text {
                             text: "󰌌"
-                            color: pasteModifiersInput.activeFocus ? Color.accent : Util.alpha(root.fg, 0.4)
+                            color: pasteModifiersInput.activeFocus ? Commons.Color.accent : Util.alpha(root.fg, 0.4)
                             font.family: root.fontFamily
                             font.pixelSize: Style.font.caption
                             anchors.verticalCenter: parent.verticalCenter
@@ -3543,14 +3544,14 @@ Rectangle {
                             width: Style.space(48)
                             height: Style.space(24)
                             radius: Style.space(4)
-                            color: Util.alpha(Color.accent, 0.15)
+                            color: Util.alpha(Commons.Color.accent, 0.15)
                             border.width: 1
-                            border.color: Util.alpha(Color.accent, 0.4)
+                            border.color: Util.alpha(Commons.Color.accent, 0.4)
                             anchors.verticalCenter: parent.verticalCenter
 
                             Text {
                               text: "Apply"
-                              color: Color.accent
+                              color: Commons.Color.accent
                               font.family: root.fontFamily
                               font.pixelSize: Style.space(8.5)
                               font.bold: true
@@ -3605,14 +3606,14 @@ Rectangle {
                                 height: Style.space(22)
                                 width: Style.space(22)
                                 radius: Style.space(4)
-                                color: Util.alpha(Color.accent, 0.15)
+                                color: Util.alpha(Commons.Color.accent, 0.15)
                                 border.width: 1
-                                border.color: Util.alpha(Color.accent, 0.35)
+                                border.color: Util.alpha(Commons.Color.accent, 0.35)
                                 anchors.verticalCenter: parent.verticalCenter
 
                                 Text {
                                   text: "" + (index + 1)
-                                  color: Color.accent
+                                  color: Commons.Color.accent
                                   font.family: "monospace"
                                   font.pixelSize: Style.space(9)
                                   font.bold: true
@@ -3663,7 +3664,7 @@ Rectangle {
 
                           Text {
                             text: "󰌌"
-                            color: Color.accent
+                            color: Commons.Color.accent
                             font.family: root.fontFamily
                             font.pixelSize: Style.font.caption
                             anchors.verticalCenter: parent.verticalCenter
@@ -3701,8 +3702,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰑐"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰑐"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -3720,7 +3721,7 @@ Rectangle {
                         height: Style.space(32)
                         width: applyBindsTxt.implicitWidth + Style.space(22)
                         radius: Style.space(6)
-                        color: applyMouse.containsMouse ? Qt.lighter(Color.accent, 1.1) : Color.accent
+                        color: applyMouse.containsMouse ? Qt.lighter(Commons.Color.accent, 1.1) : Commons.Color.accent
 
                         Row {
                           id: applyBindsTxt
@@ -3787,9 +3788,9 @@ Rectangle {
                   width: parent.width
                   height: Style.space(52)
                   radius: Style.space(8)
-                  color: Util.alpha(Color.accent, 0.08)
+                  color: Util.alpha(Commons.Color.accent, 0.08)
                   border.width: 1
-                  border.color: Util.alpha(Color.accent, 0.25)
+                  border.color: Util.alpha(Commons.Color.accent, 0.25)
 
                   Row {
                     anchors.fill: parent
@@ -3800,7 +3801,7 @@ Rectangle {
                       width: Style.space(32)
                       height: Style.space(32)
                       radius: Style.space(8)
-                      color: Util.alpha(Color.accent, 0.16)
+                      color: Util.alpha(Commons.Color.accent, 0.16)
                       anchors.verticalCenter: parent.verticalCenter
                       Text { text: "💾"; font.pixelSize: Style.space(12); anchors.centerIn: parent }
                     }
@@ -3878,8 +3879,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰍉"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰍉"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -3931,7 +3932,7 @@ Rectangle {
                         height: Style.space(32)
                         width: exportBtnTxt.implicitWidth + Style.space(22)
                         radius: Style.space(6)
-                        color: exportMouse.containsMouse ? Qt.lighter(Color.accent, 1.1) : Color.accent
+                        color: exportMouse.containsMouse ? Qt.lighter(Commons.Color.accent, 1.1) : Commons.Color.accent
 
                         Row {
                           id: exportBtnTxt
@@ -3980,8 +3981,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰉋"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰉋"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -4020,7 +4021,7 @@ Rectangle {
 
                             Text {
                               text: parent.parent.modelData.icon
-                              color: Color.accent
+                              color: Commons.Color.accent
                               font.family: root.fontFamily
                               font.pixelSize: Style.space(9)
                               anchors.verticalCenter: parent.verticalCenter
@@ -4093,8 +4094,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰅍"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰅍"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -4132,7 +4133,7 @@ Rectangle {
 
                             Text {
                               text: parent.parent.modelData.icon
-                              color: Color.accent
+                              color: Commons.Color.accent
                               font.family: root.fontFamily
                               font.pixelSize: Style.space(11)
                               anchors.verticalCenter: parent.verticalCenter
@@ -4237,7 +4238,7 @@ Rectangle {
                         height: Style.space(26)
                         width: bannerInstTxt.implicitWidth + Style.space(14)
                         radius: Style.space(5)
-                        color: Color.accent
+                        color: Commons.Color.accent
 
                         Row {
                           id: bannerInstTxt
@@ -4358,7 +4359,7 @@ Rectangle {
                           height: Style.space(20)
                           width: statChipTxt.implicitWidth + Style.space(12)
                           radius: Style.space(4)
-                          color: parent.parent.modelData.installed ? Util.alpha("#22C55E", 0.15) : Color.accent
+                          color: parent.parent.modelData.installed ? Util.alpha("#22C55E", 0.15) : Commons.Color.accent
                           anchors.verticalCenter: parent.verticalCenter
 
                           Text {
@@ -4411,7 +4412,7 @@ Rectangle {
 
                     Rectangle {
                       width: Style.space(26); height: Style.space(26); radius: Style.space(6)
-                      color: Util.alpha(Color.accent, 0.15)
+                      color: Util.alpha(Commons.Color.accent, 0.15)
                       anchors.verticalCenter: parent.verticalCenter
                       Text { text: "󰤨"; font.pixelSize: Style.space(11); anchors.centerIn: parent }
                     }
@@ -4442,15 +4443,15 @@ Rectangle {
                       height: Style.space(22)
                       width: shareStatTxt.implicitWidth + Style.space(12)
                       radius: Style.space(11)
-                      color: Util.alpha(Color.accent, 0.12)
+                      color: Util.alpha(Commons.Color.accent, 0.12)
                       border.width: 1
-                      border.color: Util.alpha(Color.accent, 0.3)
+                      border.color: Util.alpha(Commons.Color.accent, 0.3)
                       anchors.verticalCenter: parent.verticalCenter
 
                       Text {
                         id: shareStatTxt
                         text: root.shareTunablesSet + " override" + (root.shareTunablesSet === 1 ? "" : "s")
-                        color: Color.accent
+                        color: Commons.Color.accent
                         font.family: root.fontFamily
                         font.pixelSize: Style.space(8)
                         font.bold: true
@@ -4486,8 +4487,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰓩"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰓩"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -4556,8 +4557,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰅐"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰅐"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -4618,8 +4619,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰛀"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰛀"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -4710,8 +4711,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "󰌑"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "󰌑"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -4802,8 +4803,8 @@ Rectangle {
                       spacing: Style.space(8)
                       Rectangle {
                         width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                        color: Util.alpha(Color.accent, 0.12)
-                        Text { text: "⚡"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                        color: Util.alpha(Commons.Color.accent, 0.12)
+                        Text { text: "⚡"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                       }
                       Column {
                         spacing: 1
@@ -4856,9 +4857,9 @@ Rectangle {
 
                     Rectangle {
                       width: Style.space(28); height: Style.space(28); radius: Style.space(6)
-                      color: Util.alpha(Color.accent, 0.12)
+                      color: Util.alpha(Commons.Color.accent, 0.12)
                       anchors.verticalCenter: parent.verticalCenter
-                      Text { text: "↺"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
+                      Text { text: "↺"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.centerIn: parent }
                     }
 
                     Column {
@@ -4878,15 +4879,15 @@ Rectangle {
                       height: Style.space(28)
                       width: resetShareTxt.implicitWidth + Style.space(20)
                       radius: Style.space(6)
-                      color: resetShareMouse.containsMouse ? Util.alpha(Color.accent, 0.18) : Util.alpha(Color.accent, 0.1)
+                      color: resetShareMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.18) : Util.alpha(Commons.Color.accent, 0.1)
                       border.width: 1
-                      border.color: Util.alpha(Color.accent, 0.35)
+                      border.color: Util.alpha(Commons.Color.accent, 0.35)
                       anchors.verticalCenter: parent.verticalCenter
 
                       Text {
                         id: resetShareTxt
                         text: "Reset " + root.shareTunablesSet + " override" + (root.shareTunablesSet === 1 ? "" : "s")
-                        color: Color.accent
+                        color: Commons.Color.accent
                         font.family: root.fontFamily
                         font.pixelSize: Style.space(9)
                         font.bold: true
@@ -4938,16 +4939,16 @@ Rectangle {
               height: Style.space(22)
               width: setBadgeContent.implicitWidth + Style.space(14)
               radius: Style.space(5)
-              color: Util.alpha(Color.accent, 0.12)
+              color: Util.alpha(Commons.Color.accent, 0.12)
               border.width: 1
-              border.color: Util.alpha(Color.accent, 0.25)
+              border.color: Util.alpha(Commons.Color.accent, 0.25)
 
               Row {
                 id: setBadgeContent
                 anchors.centerIn: parent
                 spacing: Style.space(4)
-                Text { text: "󰒓"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.verticalCenter: parent.verticalCenter }
-                Text { text: "Preferences"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(9.5); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "󰒓"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.font.caption; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "Preferences"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(9.5); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
               }
             }
 
@@ -4964,16 +4965,16 @@ Rectangle {
                 height: Style.space(24)
                 width: expBtnContent.implicitWidth + Style.space(12)
                 radius: Style.space(5)
-                color: Util.alpha(Color.accent, 0.15)
+                color: Util.alpha(Commons.Color.accent, 0.15)
                 border.width: 1
-                border.color: Color.accent
+                border.color: Commons.Color.accent
 
                 Row {
                   id: expBtnContent
                   anchors.centerIn: parent
                   spacing: Style.space(4)
                   Text { text: "💾"; font.pixelSize: Style.space(8); anchors.verticalCenter: parent.verticalCenter }
-                  Text { text: "Export JSON"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(9); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
+                  Text { text: "Export JSON"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(9); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
                 }
                 MouseArea {
                   anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -4987,16 +4988,16 @@ Rectangle {
                 height: Style.space(24)
                 width: instBtnContent.implicitWidth + Style.space(12)
                 radius: Style.space(5)
-                color: root.missingPackagesList.length > 0 ? Color.accent : Util.alpha(Color.accent, 0.15)
+                color: root.missingPackagesList.length > 0 ? Commons.Color.accent : Util.alpha(Commons.Color.accent, 0.15)
                 border.width: 1
-                border.color: Color.accent
+                border.color: Commons.Color.accent
 
                 Row {
                   id: instBtnContent
                   anchors.centerIn: parent
                   spacing: Style.space(4)
-                  Text { text: root.missingPackagesList.length > 0 ? "󰐥" : "󰑮"; color: root.missingPackagesList.length > 0 ? "#FFFFFF" : Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8); anchors.verticalCenter: parent.verticalCenter }
-                  Text { text: root.missingPackagesList.length > 0 ? ((root.waitingForDeps ? "Waiting for " : "Install Missing (") + root.missingPackagesList.length + (root.waitingForDeps ? "…" : ")")) : "Refresh Status"; color: root.missingPackagesList.length > 0 ? "#FFFFFF" : Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(9); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
+                  Text { text: root.missingPackagesList.length > 0 ? "󰐥" : "󰑮"; color: root.missingPackagesList.length > 0 ? "#FFFFFF" : Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8); anchors.verticalCenter: parent.verticalCenter }
+                  Text { text: root.missingPackagesList.length > 0 ? ((root.waitingForDeps ? "Waiting for " : "Install Missing (") + root.missingPackagesList.length + (root.waitingForDeps ? "…" : ")")) : "Refresh Status"; color: root.missingPackagesList.length > 0 ? "#FFFFFF" : Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(9); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
                 }
                 MouseArea {
                   anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -5013,16 +5014,16 @@ Rectangle {
                 height: Style.space(24)
                 width: resetFooterTxt.implicitWidth + Style.space(12)
                 radius: Style.space(5)
-                color: Util.alpha(Color.accent, 0.15)
+                color: Util.alpha(Commons.Color.accent, 0.15)
                 border.width: 1
-                border.color: Color.accent
+                border.color: Commons.Color.accent
 
                 Row {
                   id: resetFooterTxt
                   anchors.centerIn: parent
                   spacing: Style.space(4)
-                  Text { text: "↺"; color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8); anchors.verticalCenter: parent.verticalCenter }
-                  Text { text: "Reset " + root.shareTunablesSet + " override" + (root.shareTunablesSet === 1 ? "" : "s"); color: Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(9); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
+                  Text { text: "↺"; color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(8); anchors.verticalCenter: parent.verticalCenter }
+                  Text { text: "Reset " + root.shareTunablesSet + " override" + (root.shareTunablesSet === 1 ? "" : "s"); color: Commons.Color.accent; font.family: root.fontFamily; font.pixelSize: Style.space(9); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
                 }
                 MouseArea {
                   anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -5035,7 +5036,7 @@ Rectangle {
                 height: Style.space(24)
                 width: closeSetTxt.implicitWidth + Style.space(16)
                 radius: Style.space(5)
-                color: closeSetMouse.containsMouse ? Qt.lighter(Color.accent, 1.1) : Color.accent
+                color: closeSetMouse.containsMouse ? Qt.lighter(Commons.Color.accent, 1.1) : Commons.Color.accent
 
                 Row {
                   id: closeSetTxt

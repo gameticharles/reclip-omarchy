@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -39,9 +40,9 @@ Item {
       width: Style.space(250)
       height: Style.space(310)
       radius: Style.space(6)
-      color: Util.alpha(Color.popups.background || Color.background, 0.98)
+      color: Util.alpha(Commons.Color.popups.background || Commons.Color.background, 0.98)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.6)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.6)
 
       // Dynamic position anchoring under fontPickerTriggerBtn in root coordinates
       x: {
@@ -84,7 +85,7 @@ Item {
               font.family: Style.font.menuFamily
               font.pixelSize: Style.space(8.5)
               font.bold: true
-              color: Color.popups.text || Color.text
+              color: Commons.Color.popups.text || Commons.Color.text
               anchors.verticalCenter: parent.verticalCenter
             }
 
@@ -92,7 +93,7 @@ Item {
               height: Style.space(14)
               width: fCountTxt.implicitWidth + Style.space(6)
               radius: Style.space(3)
-              color: Util.alpha(Color.accent, 0.15)
+              color: Util.alpha(Commons.Color.accent, 0.15)
               anchors.verticalCenter: parent.verticalCenter
               Text {
                 id: fCountTxt
@@ -101,7 +102,7 @@ Item {
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(7)
                 font.bold: true
-                color: Color.accent
+                color: Commons.Color.accent
               }
             }
           }
@@ -111,8 +112,8 @@ Item {
             width: Style.space(18); height: Style.space(18); radius: Style.space(3)
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            color: cfbMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.16) : "transparent"
-            Text { text: "✕"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(7.5); anchors.centerIn: parent }
+            color: cfbMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.16) : "transparent"
+            Text { text: "✕"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(7.5); anchors.centerIn: parent }
             MouseArea {
               id: cfbMouse
               anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -126,9 +127,9 @@ Item {
           width: parent.width
           height: Style.space(24)
           radius: Style.space(4)
-          color: Util.alpha(Color.popups.text || Color.text, 0.06)
+          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06)
           border.width: 1
-          border.color: fontSearchInput.activeFocus ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.15)
+          border.color: fontSearchInput.activeFocus ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15)
 
           MouseArea {
             anchors.fill: parent
@@ -154,8 +155,8 @@ Item {
               anchors.verticalCenter: parent.verticalCenter
               font.family: Style.font.menuFamily
               font.pixelSize: Style.space(8)
-              color: Color.popups.text || Color.text
-              selectionColor: Color.accent
+              color: Commons.Color.popups.text || Commons.Color.text
+              selectionColor: Commons.Color.accent
               selectedTextColor: "#FFFFFF"
               text: root.fontSearchQuery
               onTextChanged: root.fontSearchQuery = text
@@ -165,7 +166,7 @@ Item {
                 text: "Search " + root.systemFontFamilies.length + " fonts..."
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(8)
-                color: Util.alpha(Color.popups.text || Color.text, 0.4)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.4)
                 anchors.verticalCenter: parent.verticalCenter
               }
             }
@@ -174,9 +175,9 @@ Item {
             Rectangle {
               visible: fontSearchInput.text.length > 0
               width: Style.space(14); height: Style.space(14); radius: Style.space(7)
-              color: clearSearchMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.2) : "transparent"
+              color: clearSearchMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.2) : "transparent"
               anchors.verticalCenter: parent.verticalCenter
-              Text { text: "✕"; font.pixelSize: Style.space(6.5); color: Color.popups.text || Color.text; anchors.centerIn: parent }
+              Text { text: "✕"; font.pixelSize: Style.space(6.5); color: Commons.Color.popups.text || Commons.Color.text; anchors.centerIn: parent }
               MouseArea {
                 id: clearSearchMouse
                 anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -208,16 +209,16 @@ Item {
                 return (root.fontSearchQuery || "").toLowerCase() === chipRect.modelData.filter
               }
               width: chipTxt.implicitWidth + Style.space(8); height: Style.space(18); radius: Style.space(3)
-              color: isCurrent ? Color.accent : (chipMouse.containsMouse ? Util.alpha(Color.accent, 0.2) : Util.alpha(Color.popups.text || Color.text, 0.06))
+              color: isCurrent ? Commons.Color.accent : (chipMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06))
               border.width: 1
-              border.color: isCurrent ? Color.accent : Util.alpha(Color.accent, 0.2)
+              border.color: isCurrent ? Commons.Color.accent : Util.alpha(Commons.Color.accent, 0.2)
               Text {
                 id: chipTxt
                 text: chipRect.modelData.label
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(7.5)
                 font.bold: true
-                color: chipRect.isCurrent ? "#FFFFFF" : Color.accent
+                color: chipRect.isCurrent ? "#FFFFFF" : Commons.Color.accent
                 anchors.centerIn: parent
               }
               MouseArea {
@@ -268,7 +269,7 @@ Item {
             width: fontListView.width
             height: Style.space(24)
             radius: Style.space(3)
-            color: isSelected ? Util.alpha(Color.accent, 0.25) : (fItemMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.08) : "transparent")
+            color: isSelected ? Util.alpha(Commons.Color.accent, 0.25) : (fItemMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08) : "transparent")
 
             Row {
               anchors.fill: parent
@@ -280,7 +281,7 @@ Item {
                 text: fItemDelegate.modelData
                 font.family: fItemDelegate.modelData
                 font.pixelSize: Style.space(8.5)
-                color: fItemDelegate.isSelected ? Color.accent : (Color.popups.text || Color.text)
+                color: fItemDelegate.isSelected ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
                 anchors.verticalCenter: parent.verticalCenter
                 elide: Text.ElideRight
                 width: parent.width - (fItemDelegate.isSelected ? Style.space(20) : 0)
@@ -289,7 +290,7 @@ Item {
               Text {
                 visible: fItemDelegate.isSelected
                 text: "✓"
-                color: Color.accent
+                color: Commons.Color.accent
                 font.bold: true
                 font.pixelSize: Style.space(8)
                 anchors.verticalCenter: parent.verticalCenter
@@ -316,7 +317,7 @@ Item {
               text: "No fonts matching \"" + root.fontSearchQuery + "\""
               font.family: Style.font.menuFamily
               font.pixelSize: Style.space(8)
-              color: Util.alpha(Color.popups.text || Color.text, 0.5)
+              color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
             }
           }
         }

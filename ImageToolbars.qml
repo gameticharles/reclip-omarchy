@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 ColumnLayout {
@@ -12,9 +13,9 @@ ColumnLayout {
     Rectangle {
       Layout.fillWidth: true
       height: Style.space(42)
-      color: Util.alpha(Color.popups.background || Color.background, 0.98)
+      color: Util.alpha(Commons.Color.popups.background || Commons.Color.background, 0.98)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.4)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
 
       RowLayout {
         anchors.fill: parent
@@ -29,11 +30,11 @@ ColumnLayout {
 
           Rectangle {
             width: Style.space(26); height: Style.space(26); radius: Style.space(5)
-            color: Util.alpha(Color.accent, 0.2)
+            color: Util.alpha(Commons.Color.accent, 0.2)
             anchors.verticalCenter: parent.verticalCenter
             Text {
               text: "󰏫"
-              color: Color.accent
+              color: Commons.Color.accent
               font.family: Style.font.menuFamily
               font.pixelSize: Style.font.caption
               anchors.centerIn: parent
@@ -45,7 +46,7 @@ ColumnLayout {
             spacing: 0
             Text {
               text: root.imagePath ? root.imagePath.split("/").pop() : "Image Studio"
-              color: Color.popups.text || Color.text
+              color: Commons.Color.popups.text || Commons.Color.text
               font.family: Style.font.menuFamily
               font.pixelSize: Style.space(9)
               font.bold: true
@@ -54,7 +55,7 @@ ColumnLayout {
             }
             Text {
               text: baseImage.implicitWidth > 0 ? (baseImage.implicitWidth + "×" + baseImage.implicitHeight) : "Studio"
-              color: Util.alpha(Color.popups.text || Color.text, 0.5)
+              color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
               font.family: Style.font.menuFamily
               font.pixelSize: Style.space(7.5)
             }
@@ -66,9 +67,9 @@ ColumnLayout {
         // External System Editor
         Rectangle {
           width: Style.space(24); height: Style.space(24); radius: Style.space(4)
-          color: tensakuMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.14) : Util.alpha(Color.popups.text || Color.text, 0.06)
-          border.width: 1; border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
-          Text { text: "󰏫"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(10); anchors.centerIn: parent }
+          color: tensakuMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.14) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06)
+          border.width: 1; border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
+          Text { text: "󰏫"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(10); anchors.centerIn: parent }
           MouseArea {
             id: tensakuMouse
             anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -90,9 +91,9 @@ ColumnLayout {
         // OCR Action Button
         Rectangle {
           width: Style.space(24); height: Style.space(24); radius: Style.space(4)
-          color: ocrMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.14) : Util.alpha(Color.popups.text || Color.text, 0.06)
-          border.width: 1; border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
-          Text { text: "󰐳"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(10); anchors.centerIn: parent }
+          color: ocrMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.14) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06)
+          border.width: 1; border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
+          Text { text: "󰐳"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(10); anchors.centerIn: parent }
           MouseArea {
             id: ocrMouse
             anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -109,11 +110,11 @@ ColumnLayout {
         // QR Decode Action Button (QR Scan / Decode)
         Rectangle {
           width: Style.space(24); height: Style.space(24); radius: Style.space(4)
-          color: qrDecMouse.containsMouse ? Util.alpha(Color.accent, 0.2) : Util.alpha(Color.popups.text || Color.text, 0.06)
-          border.width: 1; border.color: qrDecMouse.containsMouse ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.12)
+          color: qrDecMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06)
+          border.width: 1; border.color: qrDecMouse.containsMouse ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
           Text {
             text: "QR"
-            color: qrDecMouse.containsMouse ? Color.accent : (Color.popups.text || Color.text)
+            color: qrDecMouse.containsMouse ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
             font.family: Style.font.fixedFamily || "monospace"
             font.pixelSize: Style.space(8)
             font.bold: true
@@ -137,9 +138,9 @@ ColumnLayout {
           height: Style.space(24)
           width: Math.max(Style.space(24), layerBtnRow.implicitWidth + Style.space(10))
           radius: Style.space(4)
-          color: root.layerPanelOpen ? Color.accent : (layerMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.14) : Util.alpha(Color.popups.text || Color.text, 0.06))
+          color: root.layerPanelOpen ? Commons.Color.accent : (layerMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.14) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06))
           border.width: 1
-          border.color: root.layerPanelOpen ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.12)
+          border.color: root.layerPanelOpen ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
 
           Row {
             id: layerBtnRow
@@ -148,7 +149,7 @@ ColumnLayout {
 
             Text {
               text: "󰘚"
-              color: root.layerPanelOpen ? (Color.popups.background || "#FFFFFF") : (Color.popups.text || Color.text)
+              color: root.layerPanelOpen ? (Commons.Color.popups.background || "#FFFFFF") : (Commons.Color.popups.text || Commons.Color.text)
               font.pixelSize: Style.space(11)
               anchors.verticalCenter: parent.verticalCenter
             }
@@ -156,7 +157,7 @@ ColumnLayout {
             Text {
               visible: root.actions.length > 0
               text: String(root.actions.length)
-              color: root.layerPanelOpen ? (Color.popups.background || "#FFFFFF") : (Color.popups.text || Color.text)
+              color: root.layerPanelOpen ? (Commons.Color.popups.background || "#FFFFFF") : (Commons.Color.popups.text || Commons.Color.text)
               font.family: Style.font.menuFamily
               font.pixelSize: Style.space(7.5)
               font.bold: true
@@ -177,16 +178,16 @@ ColumnLayout {
         }
 
         // Separator
-        Rectangle { width: 1; height: Style.space(18); color: Util.alpha(Color.popups.text || Color.text, 0.12) }
+        Rectangle { width: 1; height: Style.space(18); color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) }
 
         // Undo
         Rectangle {
           id: undoBtn
           readonly property bool canUndo: root.actions.length > 0 || root.undoStack.length > 0 || (root.imageHistory && root.imageHistory.length > 0)
           width: Style.space(24); height: Style.space(24); radius: Style.space(4)
-          color: canUndo ? (undoMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.16) : Util.alpha(Color.popups.text || Color.text, 0.08)) : Util.alpha(Color.popups.text || Color.text, 0.03)
+          color: canUndo ? (undoMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.16) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.03)
           opacity: canUndo ? 1.0 : 0.4
-          Text { text: "󰕌"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(11); anchors.centerIn: parent }
+          Text { text: "󰕌"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(11); anchors.centerIn: parent }
           MouseArea {
             id: undoMouse
             anchors.fill: parent; hoverEnabled: true
@@ -203,9 +204,9 @@ ColumnLayout {
           id: redoBtn
           readonly property bool canRedo: root.redoStack.length > 0 || (root.imageRedoStack && root.imageRedoStack.length > 0)
           width: Style.space(24); height: Style.space(24); radius: Style.space(4)
-          color: canRedo ? (redoMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.16) : Util.alpha(Color.popups.text || Color.text, 0.08)) : Util.alpha(Color.popups.text || Color.text, 0.03)
+          color: canRedo ? (redoMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.16) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.03)
           opacity: canRedo ? 1.0 : 0.4
-          Text { text: "󰑎"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(11); anchors.centerIn: parent }
+          Text { text: "󰑎"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(11); anchors.centerIn: parent }
           MouseArea {
             id: redoMouse
             anchors.fill: parent; hoverEnabled: true
@@ -220,8 +221,8 @@ ColumnLayout {
         // Clear Canvas
         Rectangle {
           width: Style.space(24); height: Style.space(24); radius: Style.space(4)
-          color: clearMouse.containsMouse ? Util.alpha(Color.urgent, 0.22) : Util.alpha(Color.urgent, 0.12)
-          Text { text: "󰃢"; color: Color.urgent; font.pixelSize: Style.space(10); anchors.centerIn: parent }
+          color: clearMouse.containsMouse ? Util.alpha(Commons.Color.urgent, 0.22) : Util.alpha(Commons.Color.urgent, 0.12)
+          Text { text: "󰃢"; color: Commons.Color.urgent; font.pixelSize: Style.space(10); anchors.centerIn: parent }
           MouseArea {
             id: clearMouse
             anchors.fill: parent; hoverEnabled: true
@@ -236,9 +237,9 @@ ColumnLayout {
           id: revertBtn
           readonly property bool hasChanges: root.actions.length > 0 || (root.imageHistory && root.imageHistory.length > 0) || (root.originalImagePath !== "" && root.imagePath !== root.originalImagePath)
           width: Style.space(24); height: Style.space(24); radius: Style.space(4)
-          color: hasChanges ? (revertMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.16) : Util.alpha(Color.popups.text || Color.text, 0.08)) : Util.alpha(Color.popups.text || Color.text, 0.03)
+          color: hasChanges ? (revertMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.16) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.03)
           opacity: hasChanges ? 1.0 : 0.4
-          Text { text: "↺"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(11); font.bold: true; anchors.centerIn: parent }
+          Text { text: "↺"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(11); font.bold: true; anchors.centerIn: parent }
           MouseArea {
             id: revertMouse
             anchors.fill: parent; hoverEnabled: true
@@ -251,13 +252,13 @@ ColumnLayout {
         }
 
         // Separator
-        Rectangle { width: 1; height: Style.space(18); color: Util.alpha(Color.popups.text || Color.text, 0.12) }
+        Rectangle { width: 1; height: Style.space(18); color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) }
 
         // Header Close Button
         Rectangle {
           width: Style.space(24); height: Style.space(24); radius: Style.space(4)
-          color: closeMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.16) : Util.alpha(Color.popups.text || Color.text, 0.08)
-          Text { text: "✕"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(9); font.bold: true; anchors.centerIn: parent }
+          color: closeMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.16) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)
+          Text { text: "✕"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(9); font.bold: true; anchors.centerIn: parent }
           MouseArea {
             id: closeMouse
             anchors.fill: parent; hoverEnabled: true
@@ -275,9 +276,9 @@ ColumnLayout {
     Rectangle {
       Layout.fillWidth: true
       height: Style.space(34)
-      color: Util.alpha(Color.popups.background || Color.background, 0.94)
+      color: Util.alpha(Commons.Color.popups.background || Commons.Color.background, 0.94)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
       Flickable {
         anchors.fill: parent
@@ -315,13 +316,13 @@ ColumnLayout {
             Rectangle {
               required property var modelData
               width: Style.space(24); height: Style.space(24); radius: Style.space(4)
-              color: root.currentTool === modelData.id ? Color.accent : (tMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05))
+              color: root.currentTool === modelData.id ? Commons.Color.accent : (tMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05))
               border.width: 1
-              border.color: root.currentTool === modelData.id ? Color.accent : "transparent"
+              border.color: root.currentTool === modelData.id ? Commons.Color.accent : "transparent"
 
               Text {
                 text: parent.modelData.label
-                color: root.currentTool === parent.modelData.id ? "#FFFFFF" : (Color.popups.text || Color.text)
+                color: root.currentTool === parent.modelData.id ? "#FFFFFF" : (Commons.Color.popups.text || Commons.Color.text)
                 font.pixelSize: Style.space(9.5)
                 font.bold: true
                 anchors.centerIn: parent
@@ -347,7 +348,7 @@ ColumnLayout {
           // Separator when stamp options are active
           Rectangle {
             visible: root.currentTool === "stamp"
-            width: 1; height: Style.space(16); color: Util.alpha(Color.popups.text || Color.text, 0.15)
+            width: 1; height: Style.space(16); color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15)
             anchors.verticalCenter: parent.verticalCenter
           }
 
@@ -361,13 +362,13 @@ ColumnLayout {
               Rectangle {
                 required property var modelData
                 width: Style.space(22); height: Style.space(22); radius: Style.space(4)
-                color: root.currentStamp === modelData.id ? Color.accent : (sMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.06))
+                color: root.currentStamp === modelData.id ? Commons.Color.accent : (sMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06))
                 border.width: 1
-                border.color: root.currentStamp === modelData.id ? Color.accent : "transparent"
+                border.color: root.currentStamp === modelData.id ? Commons.Color.accent : "transparent"
 
                 Text {
                   text: parent.modelData.label
-                  color: root.currentStamp === parent.modelData.id ? "#FFFFFF" : (Color.popups.text || Color.text)
+                  color: root.currentStamp === parent.modelData.id ? "#FFFFFF" : (Commons.Color.popups.text || Commons.Color.text)
                   font.pixelSize: Style.space(9)
                   font.bold: true
                   anchors.centerIn: parent
@@ -387,9 +388,9 @@ ColumnLayout {
               width: counterResetRow.implicitWidth + Style.space(8)
               height: Style.space(22)
               radius: Style.space(4)
-              color: crMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.14) : Util.alpha(Color.popups.text || Color.text, 0.06)
+              color: crMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.14) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06)
               border.width: 1
-              border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
+              border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
 
               Row {
                 id: counterResetRow
@@ -397,7 +398,7 @@ ColumnLayout {
                 spacing: Style.space(3)
                 Text {
                   text: "#" + root.stampCounter
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   font.bold: true
@@ -405,7 +406,7 @@ ColumnLayout {
                 }
                 Text {
                   text: "↺"
-                  color: Color.popups.text || Color.text
+                  color: Commons.Color.popups.text || Commons.Color.text
                   font.pixelSize: Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter
                 }
@@ -434,9 +435,9 @@ ColumnLayout {
     Rectangle {
       Layout.fillWidth: true
       height: Style.space(32)
-      color: Util.alpha(Color.popups.background || Color.background, 0.92)
+      color: Util.alpha(Commons.Color.popups.background || Commons.Color.background, 0.92)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.25)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
 
       Flickable {
         anchors.fill: parent
@@ -456,17 +457,17 @@ ColumnLayout {
           // Crop Tool Button
           Rectangle {
             width: cropBtnTxt.implicitWidth + Style.space(10); height: Style.space(22); radius: Style.space(4)
-            color: root.currentTool === "crop" ? Color.accent : (cropMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05))
+            color: root.currentTool === "crop" ? Commons.Color.accent : (cropMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05))
             border.width: 1
-            border.color: root.currentTool === "crop" ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.1)
+            border.color: root.currentTool === "crop" ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
             anchors.verticalCenter: parent.verticalCenter
 
             Row {
               id: cropBtnTxt
               anchors.centerIn: parent
               spacing: Style.space(3)
-              Text { text: "✂"; font.pixelSize: Style.space(8.5); color: root.currentTool === "crop" ? "#FFFFFF" : (Color.popups.text || Color.text); anchors.verticalCenter: parent.verticalCenter }
-              Text { text: "Crop"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: root.currentTool === "crop" ? "#FFFFFF" : (Color.popups.text || Color.text); anchors.verticalCenter: parent.verticalCenter }
+              Text { text: "✂"; font.pixelSize: Style.space(8.5); color: root.currentTool === "crop" ? "#FFFFFF" : (Commons.Color.popups.text || Commons.Color.text); anchors.verticalCenter: parent.verticalCenter }
+              Text { text: "Crop"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: root.currentTool === "crop" ? "#FFFFFF" : (Commons.Color.popups.text || Commons.Color.text); anchors.verticalCenter: parent.verticalCenter }
             }
             MouseArea {
               id: cropMouse
@@ -495,7 +496,7 @@ ColumnLayout {
               enabled: Boolean(root.cropRect && root.cropRect.width > 10 && root.cropRect.height > 10)
               opacity: enabled ? 1.0 : 0.4
               width: applyCropTxt.implicitWidth + Style.space(10); height: Style.space(22); radius: Style.space(4)
-              color: Color.accent
+              color: Commons.Color.accent
               anchors.verticalCenter: parent.verticalCenter
 
               Row {
@@ -516,17 +517,17 @@ ColumnLayout {
             // Cancel Crop
             Rectangle {
               width: cancelCropTxt.implicitWidth + Style.space(10); height: Style.space(22); radius: Style.space(4)
-              color: cancelCropMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05)
+              color: cancelCropMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
               border.width: 1
-              border.color: Util.alpha(Color.popups.text || Color.text, 0.1)
+              border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
               anchors.verticalCenter: parent.verticalCenter
 
               Row {
                 id: cancelCropTxt
                 anchors.centerIn: parent
                 spacing: Style.space(3)
-                Text { text: "✕"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(7.5); anchors.verticalCenter: parent.verticalCenter }
-                Text { text: "Cancel"; color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "✕"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(7.5); anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "Cancel"; color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); anchors.verticalCenter: parent.verticalCenter }
               }
               MouseArea {
                 id: cancelCropMouse
@@ -551,16 +552,16 @@ ColumnLayout {
               Rectangle {
                 required property var modelData
                 width: ratioTxt.implicitWidth + Style.space(8); height: Style.space(22); radius: Style.space(4)
-                color: root.cropRatio === modelData.id ? Color.accent : (ratioMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05))
+                color: root.cropRatio === modelData.id ? Commons.Color.accent : (ratioMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05))
                 border.width: 1
-                border.color: root.cropRatio === modelData.id ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.1)
+                border.color: root.cropRatio === modelData.id ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
                 anchors.verticalCenter: parent.verticalCenter
 
                 Text {
                   id: ratioTxt
                   anchors.centerIn: parent
                   text: parent.modelData.label
-                  color: root.cropRatio === parent.modelData.id ? "#FFFFFF" : (Color.popups.text || Color.text)
+                  color: root.cropRatio === parent.modelData.id ? "#FFFFFF" : (Commons.Color.popups.text || Commons.Color.text)
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(7.5)
                   font.bold: true
@@ -576,7 +577,7 @@ ColumnLayout {
           }
 
           // Separator
-          Rectangle { width: 1; height: Style.space(14); color: Util.alpha(Color.popups.text || Color.text, 0.15); anchors.verticalCenter: parent.verticalCenter }
+          Rectangle { width: 1; height: Style.space(14); color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15); anchors.verticalCenter: parent.verticalCenter }
 
           // Transform Tools (Rotate & Flip)
           Row {
@@ -586,9 +587,9 @@ ColumnLayout {
             // Rotate CCW (90° Left)
             Rectangle {
               width: Style.space(24); height: Style.space(22); radius: Style.space(4)
-              color: rotLMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05)
-              border.width: 1; border.color: Util.alpha(Color.popups.text || Color.text, 0.1)
-              Text { text: "↶"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(10); font.bold: true; anchors.centerIn: parent }
+              color: rotLMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
+              border.width: 1; border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
+              Text { text: "↶"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(10); font.bold: true; anchors.centerIn: parent }
               MouseArea {
                 id: rotLMouse
                 anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -600,9 +601,9 @@ ColumnLayout {
             // Rotate CW (90° Right)
             Rectangle {
               width: Style.space(24); height: Style.space(22); radius: Style.space(4)
-              color: rotRMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05)
-              border.width: 1; border.color: Util.alpha(Color.popups.text || Color.text, 0.1)
-              Text { text: "↷"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(10); font.bold: true; anchors.centerIn: parent }
+              color: rotRMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
+              border.width: 1; border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
+              Text { text: "↷"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(10); font.bold: true; anchors.centerIn: parent }
               MouseArea {
                 id: rotRMouse
                 anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -614,9 +615,9 @@ ColumnLayout {
             // Flip Horizontal
             Rectangle {
               width: Style.space(24); height: Style.space(22); radius: Style.space(4)
-              color: flipHMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05)
-              border.width: 1; border.color: Util.alpha(Color.popups.text || Color.text, 0.1)
-              Text { text: "⇄"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(10); font.bold: true; anchors.centerIn: parent }
+              color: flipHMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
+              border.width: 1; border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
+              Text { text: "⇄"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(10); font.bold: true; anchors.centerIn: parent }
               MouseArea {
                 id: flipHMouse
                 anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -628,9 +629,9 @@ ColumnLayout {
             // Flip Vertical
             Rectangle {
               width: Style.space(24); height: Style.space(22); radius: Style.space(4)
-              color: flipVMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05)
-              border.width: 1; border.color: Util.alpha(Color.popups.text || Color.text, 0.1)
-              Text { text: "⇅"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(10); font.bold: true; anchors.centerIn: parent }
+              color: flipVMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
+              border.width: 1; border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
+              Text { text: "⇅"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(10); font.bold: true; anchors.centerIn: parent }
               MouseArea {
                 id: flipVMouse
                 anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -641,7 +642,7 @@ ColumnLayout {
           }
 
           // Separator
-          Rectangle { width: 1; height: Style.space(14); color: Util.alpha(Color.popups.text || Color.text, 0.15); anchors.verticalCenter: parent.verticalCenter }
+          Rectangle { width: 1; height: Style.space(14); color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15); anchors.verticalCenter: parent.verticalCenter }
 
           // Annotation Modes: Block Highlight & Pixelate
           Row {
@@ -651,16 +652,16 @@ ColumnLayout {
             // Block Highlight
             Rectangle {
               width: bhlBtnTxt.implicitWidth + Style.space(10); height: Style.space(22); radius: Style.space(4)
-              color: root.currentTool === "block_highlight" ? Color.accent : (bhlMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05))
-              border.width: 1; border.color: root.currentTool === "block_highlight" ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.1)
+              color: root.currentTool === "block_highlight" ? Commons.Color.accent : (bhlMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05))
+              border.width: 1; border.color: root.currentTool === "block_highlight" ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
               anchors.verticalCenter: parent.verticalCenter
 
               Row {
                 id: bhlBtnTxt
                 anchors.centerIn: parent
                 spacing: Style.space(3)
-                Text { text: "█"; font.pixelSize: Style.space(7.5); color: root.currentTool === "block_highlight" ? "#FFFFFF" : Color.accent; anchors.verticalCenter: parent.verticalCenter }
-                Text { text: "Block Highlight"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: root.currentTool === "block_highlight" ? "#FFFFFF" : (Color.popups.text || Color.text); anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "█"; font.pixelSize: Style.space(7.5); color: root.currentTool === "block_highlight" ? "#FFFFFF" : Commons.Color.accent; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "Block Highlight"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: root.currentTool === "block_highlight" ? "#FFFFFF" : (Commons.Color.popups.text || Commons.Color.text); anchors.verticalCenter: parent.verticalCenter }
               }
               MouseArea {
                 id: bhlMouse
@@ -676,16 +677,16 @@ ColumnLayout {
             // Pixelate / Mosaic
             Rectangle {
               width: pixBtnTxt.implicitWidth + Style.space(10); height: Style.space(22); radius: Style.space(4)
-              color: root.currentTool === "pixelate" ? Color.accent : (pixMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05))
-              border.width: 1; border.color: root.currentTool === "pixelate" ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.1)
+              color: root.currentTool === "pixelate" ? Commons.Color.accent : (pixMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05))
+              border.width: 1; border.color: root.currentTool === "pixelate" ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
               anchors.verticalCenter: parent.verticalCenter
 
               Row {
                 id: pixBtnTxt
                 anchors.centerIn: parent
                 spacing: Style.space(3)
-                Text { text: "▒"; font.pixelSize: Style.space(8.5); color: root.currentTool === "pixelate" ? "#FFFFFF" : (Color.popups.text || Color.text); anchors.verticalCenter: parent.verticalCenter }
-                Text { text: "Pixelate"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: root.currentTool === "pixelate" ? "#FFFFFF" : (Color.popups.text || Color.text); anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "▒"; font.pixelSize: Style.space(8.5); color: root.currentTool === "pixelate" ? "#FFFFFF" : (Commons.Color.popups.text || Commons.Color.text); anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "Pixelate"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: root.currentTool === "pixelate" ? "#FFFFFF" : (Commons.Color.popups.text || Commons.Color.text); anchors.verticalCenter: parent.verticalCenter }
               }
               MouseArea {
                 id: pixMouse
@@ -701,8 +702,8 @@ ColumnLayout {
             // Magnifier / Loupe
             Rectangle {
               width: magBtnTxt.implicitWidth + Style.space(10); height: Style.space(22); radius: Style.space(4)
-              color: root.currentTool === "magnifier" ? Color.accent : (magMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05))
-              border.width: 1; border.color: root.currentTool === "magnifier" ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.1)
+              color: root.currentTool === "magnifier" ? Commons.Color.accent : (magMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05))
+              border.width: 1; border.color: root.currentTool === "magnifier" ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
               anchors.verticalCenter: parent.verticalCenter
 
               Row {
@@ -710,7 +711,7 @@ ColumnLayout {
                 anchors.centerIn: parent
                 spacing: Style.space(3)
                 Text { text: "🔍"; font.pixelSize: Style.space(8); anchors.verticalCenter: parent.verticalCenter }
-                Text { text: "Magnifier"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: root.currentTool === "magnifier" ? "#FFFFFF" : (Color.popups.text || Color.text); anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "Magnifier"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: root.currentTool === "magnifier" ? "#FFFFFF" : (Commons.Color.popups.text || Commons.Color.text); anchors.verticalCenter: parent.verticalCenter }
               }
               MouseArea {
                 id: magMouse
@@ -725,7 +726,7 @@ ColumnLayout {
           }
 
           // Separator
-          Rectangle { width: 1; height: Style.space(14); color: Util.alpha(Color.popups.text || Color.text, 0.15); anchors.verticalCenter: parent.verticalCenter }
+          Rectangle { width: 1; height: Style.space(14); color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15); anchors.verticalCenter: parent.verticalCenter }
 
           // Filters / Image adjustments
           Row {
@@ -735,16 +736,16 @@ ColumnLayout {
             // Invert
             Rectangle {
               width: invBtnTxt.implicitWidth + Style.space(10); height: Style.space(22); radius: Style.space(4)
-              color: invMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05)
-              border.width: 1; border.color: Util.alpha(Color.popups.text || Color.text, 0.1)
+              color: invMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
+              border.width: 1; border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
               anchors.verticalCenter: parent.verticalCenter
 
               Row {
                 id: invBtnTxt
                 anchors.centerIn: parent
                 spacing: Style.space(3)
-                Text { text: "◐"; font.pixelSize: Style.space(8.5); color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
-                Text { text: "Invert"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "◐"; font.pixelSize: Style.space(8.5); color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "Invert"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
               }
               MouseArea {
                 id: invMouse
@@ -757,16 +758,16 @@ ColumnLayout {
             // Grayscale
             Rectangle {
               width: grayBtnTxt.implicitWidth + Style.space(10); height: Style.space(22); radius: Style.space(4)
-              color: grayMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05)
-              border.width: 1; border.color: Util.alpha(Color.popups.text || Color.text, 0.1)
+              color: grayMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
+              border.width: 1; border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
               anchors.verticalCenter: parent.verticalCenter
 
               Row {
                 id: grayBtnTxt
                 anchors.centerIn: parent
                 spacing: Style.space(3)
-                Text { text: "◑"; font.pixelSize: Style.space(8.5); color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
-                Text { text: "B&W"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "◑"; font.pixelSize: Style.space(8.5); color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "B&W"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
               }
               MouseArea {
                 id: grayMouse

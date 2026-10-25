@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 RowLayout {
@@ -19,7 +20,7 @@ RowLayout {
               id: fileSidebar
               Layout.preferredWidth: Style.space(122)
               Layout.fillHeight: true
-              color: Util.alpha(Color.popups.text || Color.text, 0.02)
+              color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02)
               border.width: 0
 
               // Vertical divider border line on the right
@@ -28,7 +29,7 @@ RowLayout {
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
                 width: 1
-                color: Util.alpha(Color.popups.border || Color.border, 0.25)
+                color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
               }
 
               ColumnLayout {
@@ -42,7 +43,7 @@ RowLayout {
                 // Section Title
                 Text {
                   text: "FILE SHARING"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.45)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
                   font.family: Style.font.fixedFamily || "monospace"
                   font.pixelSize: Style.space(6.5)
                   font.bold: true
@@ -56,23 +57,23 @@ RowLayout {
                   Layout.fillWidth: true
                   Layout.preferredHeight: Style.space(22)
                   radius: 0
-                  color: addFileM.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(Color.accent, 0.12)
+                  color: addFileM.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(Commons.Color.accent, 0.12)
                   border.width: 1
-                  border.color: Color.accent
+                  border.color: Commons.Color.accent
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(4)
                     Text {
                       text: "󰐕"
-                      color: Color.accent
+                      color: Commons.Color.accent
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(7.5)
                       anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
                       text: (root.fileShareList && root.fileShareList.length > 0) ? "Add File(s)..." : "Browse Files..."
-                      color: Color.accent
+                      color: Commons.Color.accent
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(7)
                       font.bold: true
@@ -98,23 +99,23 @@ RowLayout {
                   Layout.fillWidth: true
                   Layout.preferredHeight: Style.space(22)
                   radius: 0
-                  color: addFolderM.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(Color.accent, 0.12)
+                  color: addFolderM.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(Commons.Color.accent, 0.12)
                   border.width: 1
-                  border.color: Color.accent
+                  border.color: Commons.Color.accent
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(4)
                     Text {
                       text: "󰉋"
-                      color: Color.accent
+                      color: Commons.Color.accent
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(7.5)
                       anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
                       text: "Add Folder..."
-                      color: Color.accent
+                      color: Commons.Color.accent
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(7)
                       font.bold: true
@@ -141,22 +142,22 @@ RowLayout {
                   Layout.fillWidth: true
                   Layout.preferredHeight: Style.space(22)
                   radius: 0
-                  color: clearAllM.containsMouse ? Util.alpha("#EF4444", 0.2) : Util.alpha(Color.popups.text || Color.text, 0.05)
+                  color: clearAllM.containsMouse ? Util.alpha("#EF4444", 0.2) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
                   border.width: 1
-                  border.color: clearAllM.containsMouse ? "#EF4444" : Util.alpha(Color.popups.border || Color.border, 0.3)
+                  border.color: clearAllM.containsMouse ? "#EF4444" : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(3)
                     Text {
                       text: "✕"
-                      color: clearAllM.containsMouse ? "#EF4444" : (Color.popups.text || Color.text)
+                      color: clearAllM.containsMouse ? "#EF4444" : (Commons.Color.popups.text || Commons.Color.text)
                       font.pixelSize: Style.space(6.5)
                       anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
                       text: "Clear All"
-                      color: clearAllM.containsMouse ? "#EF4444" : (Color.popups.text || Color.text)
+                      color: clearAllM.containsMouse ? "#EF4444" : (Commons.Color.popups.text || Commons.Color.text)
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(6.5)
                       font.bold: true
@@ -181,7 +182,7 @@ RowLayout {
                 Rectangle {
                   Layout.fillWidth: true
                   height: 1
-                  color: Util.alpha(Color.popups.border || Color.border, 0.2)
+                  color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.2)
                 }
 
                 // Protection Transfer Key Card (Visible when running and PIN exists)
@@ -192,7 +193,7 @@ RowLayout {
 
                   Text {
                     text: "SECURITY KEY"
-                    color: Util.alpha(Color.popups.text || Color.text, 0.45)
+                    color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
                     font.family: Style.font.fixedFamily || "monospace"
                     font.pixelSize: Style.space(6)
                     font.bold: true
@@ -203,9 +204,9 @@ RowLayout {
                     Layout.fillWidth: true
                     Layout.preferredHeight: Style.space(26)
                     radius: 0
-                    color: Util.alpha(Color.accent, 0.12)
+                    color: Util.alpha(Commons.Color.accent, 0.12)
                     border.width: 1
-                    border.color: Color.accent
+                    border.color: Commons.Color.accent
 
                     RowLayout {
                       anchors.fill: parent
@@ -221,7 +222,7 @@ RowLayout {
 
                       Text {
                         text: root.fileSharePin
-                        color: Color.accent
+                        color: Commons.Color.accent
                         font.family: "monospace"
                         font.pixelSize: Style.space(9)
                         font.bold: true
@@ -234,15 +235,15 @@ RowLayout {
                         Layout.preferredWidth: Style.space(18)
                         Layout.preferredHeight: Style.space(18)
                         radius: 0
-                        color: copyPinM.containsMouse ? Util.alpha(Color.accent, 0.3) : Util.alpha(Color.popups.text || Color.text, 0.06)
+                        color: copyPinM.containsMouse ? Util.alpha(Commons.Color.accent, 0.3) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06)
                         border.width: 1
-                        border.color: Util.alpha(Color.accent, 0.4)
+                        border.color: Util.alpha(Commons.Color.accent, 0.4)
                         Layout.alignment: Qt.AlignVCenter
 
                         Text {
                           anchors.centerIn: parent
                           text: "󰆏"
-                          color: Color.accent
+                          color: Commons.Color.accent
                           font.pixelSize: Style.space(6.5)
                         }
 
@@ -275,23 +276,23 @@ RowLayout {
                   Layout.preferredHeight: Style.space(22)
                   radius: 0
                   color: root.fileShareSingleShot
-                         ? Util.alpha(Color.accent, 0.15)
-                         : (singleShotM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.08) : "transparent")
+                         ? Util.alpha(Commons.Color.accent, 0.15)
+                         : (singleShotM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08) : "transparent")
                   border.width: 1
-                  border.color: root.fileShareSingleShot ? Color.accent : Util.alpha(Color.popups.border || Color.border, 0.25)
+                  border.color: root.fileShareSingleShot ? Commons.Color.accent : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(4)
                     Text {
                       text: root.fileShareSingleShot ? "󰄲" : "󰄱"
-                      color: root.fileShareSingleShot ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.6)
+                      color: root.fileShareSingleShot ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.6)
                       font.pixelSize: Style.space(7)
                       anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
                       text: "Single Download"
-                      color: root.fileShareSingleShot ? (Color.popups.text || Color.text) : Util.alpha(Color.popups.text || Color.text, 0.7)
+                      color: root.fileShareSingleShot ? (Commons.Color.popups.text || Commons.Color.text) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.7)
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(6.5)
                       font.bold: root.fileShareSingleShot
@@ -323,23 +324,23 @@ RowLayout {
                   Layout.preferredHeight: Style.space(22)
                   radius: 0
                   color: root.fileShareAllowUpload
-                         ? Util.alpha(Color.accent, 0.15)
-                         : (allowUploadM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.08) : "transparent")
+                         ? Util.alpha(Commons.Color.accent, 0.15)
+                         : (allowUploadM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08) : "transparent")
                   border.width: 1
-                  border.color: root.fileShareAllowUpload ? Color.accent : Util.alpha(Color.popups.border || Color.border, 0.25)
+                  border.color: root.fileShareAllowUpload ? Commons.Color.accent : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(4)
                     Text {
                       text: root.fileShareAllowUpload ? "󰄲" : "󰄱"
-                      color: root.fileShareAllowUpload ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.6)
+                      color: root.fileShareAllowUpload ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.6)
                       font.pixelSize: Style.space(7)
                       anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
                       text: "Allow Send to PC"
-                      color: root.fileShareAllowUpload ? (Color.popups.text || Color.text) : Util.alpha(Color.popups.text || Color.text, 0.7)
+                      color: root.fileShareAllowUpload ? (Commons.Color.popups.text || Commons.Color.text) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.7)
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(6.5)
                       font.bold: root.fileShareAllowUpload
@@ -371,23 +372,23 @@ RowLayout {
                   Layout.preferredHeight: Style.space(22)
                   radius: 0
                   color: root.fileShareAllowBeam
-                         ? Util.alpha(Color.accent, 0.15)
-                         : (allowBeamM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.08) : "transparent")
+                         ? Util.alpha(Commons.Color.accent, 0.15)
+                         : (allowBeamM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08) : "transparent")
                   border.width: 1
-                  border.color: root.fileShareAllowBeam ? Color.accent : Util.alpha(Color.popups.border || Color.border, 0.25)
+                  border.color: root.fileShareAllowBeam ? Commons.Color.accent : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(4)
                     Text {
                       text: root.fileShareAllowBeam ? "󰄲" : "󰄱"
-                      color: root.fileShareAllowBeam ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.6)
+                      color: root.fileShareAllowBeam ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.6)
                       font.pixelSize: Style.space(7)
                       anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
                       text: "Quick Beam Sync"
-                      color: root.fileShareAllowBeam ? (Color.popups.text || Color.text) : Util.alpha(Color.popups.text || Color.text, 0.7)
+                      color: root.fileShareAllowBeam ? (Commons.Color.popups.text || Commons.Color.text) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.7)
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(6.5)
                       font.bold: root.fileShareAllowBeam
@@ -419,23 +420,23 @@ RowLayout {
                   Layout.fillWidth: true
                   Layout.preferredHeight: Style.space(22)
                   radius: 0
-                  color: copyUrlM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.04)
+                  color: copyUrlM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
                   border.width: 1
-                  border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+                  border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(3)
                     Text {
                       text: "󰆏"
-                      color: Color.accent
+                      color: Commons.Color.accent
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(6.5)
                       anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
                       text: "Copy Link"
-                      color: Color.popups.text || Color.text
+                      color: Commons.Color.popups.text || Commons.Color.text
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(6.5)
                       font.bold: true
@@ -477,11 +478,11 @@ RowLayout {
                     radius: 0
                     color: root.fileShareStatus === "completed"
                            ? Util.alpha("#10B981", 0.15)
-                           : (root.fileShareStatus === "downloading" ? Util.alpha("#F59E0B", 0.2) : (root.fileShareRunning ? Util.alpha(Color.accent, 0.15) : Util.alpha(Color.popups.text || Color.text, 0.04)))
+                           : (root.fileShareStatus === "downloading" ? Util.alpha("#F59E0B", 0.2) : (root.fileShareRunning ? Util.alpha(Commons.Color.accent, 0.15) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)))
                     border.width: 1
                     border.color: root.fileShareStatus === "completed"
                                   ? "#10B981"
-                                  : (root.fileShareStatus === "downloading" ? "#F59E0B" : (root.fileShareRunning ? Color.accent : Util.alpha(Color.popups.border || Color.border, 0.25)))
+                                  : (root.fileShareStatus === "downloading" ? "#F59E0B" : (root.fileShareRunning ? Commons.Color.accent : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)))
 
                     Row {
                       anchors.centerIn: parent
@@ -490,7 +491,7 @@ RowLayout {
                         text: root.fileShareStatus === "completed" ? "✓" : (root.fileShareStatus === "downloading" ? "󰑮" : (root.fileShareRunning ? "●" : "○"))
                         color: root.fileShareStatus === "completed"
                                ? "#10B981"
-                               : (root.fileShareStatus === "downloading" ? "#F59E0B" : (root.fileShareRunning ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.4)))
+                               : (root.fileShareStatus === "downloading" ? "#F59E0B" : (root.fileShareRunning ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.4)))
                         font.pixelSize: Style.space(6.5)
                         font.bold: true
                         anchors.verticalCenter: parent.verticalCenter
@@ -501,7 +502,7 @@ RowLayout {
                               : (root.fileShareStatus === "downloading" ? "Downloading..." : (root.fileShareRunning ? "Live on LAN" : "Server Idle"))
                         color: root.fileShareStatus === "completed"
                                ? "#10B981"
-                               : (root.fileShareStatus === "downloading" ? "#F59E0B" : (root.fileShareRunning ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.6)))
+                               : (root.fileShareStatus === "downloading" ? "#F59E0B" : (root.fileShareRunning ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.6)))
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(6.5)
                         font.bold: true
@@ -518,22 +519,22 @@ RowLayout {
                     radius: 0
                     color: root.fileShareRunning
                            ? (servToggleM.containsMouse ? Util.alpha("#EF4444", 0.25) : Util.alpha("#EF4444", 0.12))
-                           : (servToggleM.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(Color.accent, 0.12))
+                           : (servToggleM.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(Commons.Color.accent, 0.12))
                     border.width: 1
-                    border.color: root.fileShareRunning ? "#EF4444" : Color.accent
+                    border.color: root.fileShareRunning ? "#EF4444" : Commons.Color.accent
 
                     Row {
                       anchors.centerIn: parent
                       spacing: Style.space(3)
                       Text {
                         text: root.fileShareRunning ? "✕" : "▶"
-                        color: root.fileShareRunning ? "#EF4444" : Color.accent
+                        color: root.fileShareRunning ? "#EF4444" : Commons.Color.accent
                         font.pixelSize: Style.space(6.5)
                         anchors.verticalCenter: parent.verticalCenter
                       }
                       Text {
                         text: root.fileShareRunning ? "Stop Server" : "Start Server"
-                        color: root.fileShareRunning ? "#EF4444" : Color.accent
+                        color: root.fileShareRunning ? "#EF4444" : Commons.Color.accent
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(6.5)
                         font.bold: true
@@ -579,12 +580,12 @@ RowLayout {
                   Layout.fillHeight: true
                   radius: 0
                   color: fileDropArea.containsDrag
-                         ? Util.alpha(Color.accent, 0.15)
-                         : ((root.fileShareList && root.fileShareList.length > 0) ? Util.alpha(Color.popups.text || Color.text, 0.03) : Util.alpha(Color.popups.text || Color.text, 0.02))
+                         ? Util.alpha(Commons.Color.accent, 0.15)
+                         : ((root.fileShareList && root.fileShareList.length > 0) ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.03) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02))
                   border.width: fileDropArea.containsDrag ? 2 : 1
                   border.color: fileDropArea.containsDrag
-                                ? Color.accent
-                                : ((root.fileShareList && root.fileShareList.length > 0) ? Util.alpha(Color.accent, 0.35) : Util.alpha(Color.popups.border || Color.border, 0.3))
+                                ? Commons.Color.accent
+                                : ((root.fileShareList && root.fileShareList.length > 0) ? Util.alpha(Commons.Color.accent, 0.35) : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3))
 
                   DropArea {
                     id: fileDropArea
@@ -614,7 +615,7 @@ RowLayout {
 
                     Text {
                       text: "󰉋"
-                      color: Color.accent
+                      color: Commons.Color.accent
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(24)
                       anchors.horizontalCenter: parent.horizontalCenter
@@ -622,7 +623,7 @@ RowLayout {
 
                     Text {
                       text: "Drop file(s) or folder(s) here"
-                      color: Color.accent
+                      color: Commons.Color.accent
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(8)
                       font.bold: true
@@ -631,7 +632,7 @@ RowLayout {
 
                     Text {
                       text: "or select files to share over local Wi-Fi"
-                      color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                      color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(6.5)
                       anchors.horizontalCenter: parent.horizontalCenter
@@ -645,9 +646,9 @@ RowLayout {
                         height: Style.space(22)
                         width: dropBrowseFileRow.implicitWidth + Style.space(16)
                         radius: 0
-                        color: dropBrowseFileM.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(Color.accent, 0.12)
+                        color: dropBrowseFileM.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(Commons.Color.accent, 0.12)
                         border.width: 1
-                        border.color: Color.accent
+                        border.color: Commons.Color.accent
 
                         Row {
                           id: dropBrowseFileRow
@@ -655,13 +656,13 @@ RowLayout {
                           spacing: Style.space(4)
                           Text {
                             text: "󰐕"
-                            color: Color.accent
+                            color: Commons.Color.accent
                             font.pixelSize: Style.space(7)
                             anchors.verticalCenter: parent.verticalCenter
                           }
                           Text {
                             text: "Add File(s)..."
-                            color: Color.accent
+                            color: Commons.Color.accent
                             font.family: Style.font.menuFamily
                             font.pixelSize: Style.space(6.5)
                             font.bold: true
@@ -682,9 +683,9 @@ RowLayout {
                         height: Style.space(22)
                         width: dropBrowseFolderRow.implicitWidth + Style.space(16)
                         radius: 0
-                        color: dropBrowseFolderM.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(Color.accent, 0.12)
+                        color: dropBrowseFolderM.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(Commons.Color.accent, 0.12)
                         border.width: 1
-                        border.color: Color.accent
+                        border.color: Commons.Color.accent
 
                         Row {
                           id: dropBrowseFolderRow
@@ -692,13 +693,13 @@ RowLayout {
                           spacing: Style.space(4)
                           Text {
                             text: "󰉋"
-                            color: Color.accent
+                            color: Commons.Color.accent
                             font.pixelSize: Style.space(7)
                             anchors.verticalCenter: parent.verticalCenter
                           }
                           Text {
                             text: "Add Folder..."
-                            color: Color.accent
+                            color: Commons.Color.accent
                             font.family: Style.font.menuFamily
                             font.pixelSize: Style.space(6.5)
                             font.bold: true
@@ -731,7 +732,7 @@ RowLayout {
 
                       Text {
                         text: "Files to Share (" + (root.fileShareList ? root.fileShareList.length : 0) + "):"
-                        color: Color.accent
+                        color: Commons.Color.accent
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(7)
                         font.bold: true
@@ -741,7 +742,7 @@ RowLayout {
                         text: (root.fileShareList && root.fileShareList.length === 1)
                               ? (root.fileShareSizeStr ? ("· " + root.fileShareSizeStr) : "")
                               : (root.fileShareTotalSizeStr ? ("· " + root.fileShareTotalSizeStr + " total") : "")
-                        color: Util.alpha(Color.popups.text || Color.text, 0.6)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.6)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(6.5)
                         font.bold: true
@@ -751,7 +752,7 @@ RowLayout {
 
                       Text {
                         text: "Drag & drop more files anytime"
-                        color: Util.alpha(Color.popups.text || Color.text, 0.4)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.4)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(6)
                       }
@@ -774,9 +775,9 @@ RowLayout {
                             Layout.fillWidth: true
                             Layout.preferredHeight: Style.space(26)
                             radius: 0
-                            color: fileItemM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.08) : Util.alpha(Color.popups.text || Color.text, 0.03)
+                            color: fileItemM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.03)
                             border.width: 1
-                            border.color: Util.alpha(Color.popups.border || Color.border, 0.25)
+                            border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
 
                             RowLayout {
                               anchors.fill: parent
@@ -787,7 +788,7 @@ RowLayout {
                               Text {
                                 property var itemMeta: root.getFileShareItemMeta(index, modelData)
                                 text: (itemMeta && itemMeta.is_dir) ? "󰉋" : "󰈔"
-                                color: (itemMeta && itemMeta.is_dir) ? Color.accent : (Color.popups.text || Color.text)
+                                color: (itemMeta && itemMeta.is_dir) ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
                                 font.family: Style.font.menuFamily
                                 font.pixelSize: Style.space(9)
                                 Layout.alignment: Qt.AlignVCenter
@@ -797,7 +798,7 @@ RowLayout {
                               Text {
                                 property var itemMeta: root.getFileShareItemMeta(index, modelData)
                                 text: itemMeta.name || (modelData ? modelData.split("/").pop() : "")
-                                color: Color.popups.text || Color.text
+                                color: Commons.Color.popups.text || Commons.Color.text
                                 font.family: Style.font.menuFamily
                                 font.pixelSize: Style.space(7)
                                 font.bold: true
@@ -813,16 +814,16 @@ RowLayout {
                                 height: Style.space(14)
                                 width: folderCountTxt.implicitWidth + Style.space(6)
                                 radius: 0
-                                color: Util.alpha(Color.accent, 0.2)
+                                color: Util.alpha(Commons.Color.accent, 0.2)
                                 border.width: 1
-                                border.color: Color.accent
+                                border.color: Commons.Color.accent
                                 Layout.alignment: Qt.AlignVCenter
 
                                 Text {
                                   id: folderCountTxt
                                   anchors.centerIn: parent
                                   text: parent.itemMeta ? (parent.itemMeta.file_count + " items") : ""
-                                  color: Color.accent
+                                  color: Commons.Color.accent
                                   font.family: "monospace"
                                   font.pixelSize: Style.space(5.5)
                                   font.bold: true
@@ -836,16 +837,16 @@ RowLayout {
                                 height: Style.space(14)
                                 width: itemSizeTxt.implicitWidth + Style.space(6)
                                 radius: 0
-                                color: Util.alpha(Color.accent, 0.12)
+                                color: Util.alpha(Commons.Color.accent, 0.12)
                                 border.width: 1
-                                border.color: Util.alpha(Color.accent, 0.3)
+                                border.color: Util.alpha(Commons.Color.accent, 0.3)
                                 Layout.alignment: Qt.AlignVCenter
 
                                 Text {
                                   id: itemSizeTxt
                                   anchors.centerIn: parent
                                   text: parent.itemMeta ? parent.itemMeta.size_str : ""
-                                  color: Color.accent
+                                  color: Commons.Color.accent
                                   font.family: "monospace"
                                   font.pixelSize: Style.space(5.5)
                                   font.bold: true
@@ -855,7 +856,7 @@ RowLayout {
                               // Path preview
                               Text {
                                 text: modelData
-                                color: Util.alpha(Color.popups.text || Color.text, 0.4)
+                                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.4)
                                 font.family: Style.font.fixedFamily || "monospace"
                                 font.pixelSize: Style.space(6)
                                 elide: Text.ElideMiddle
@@ -876,7 +877,7 @@ RowLayout {
                                 Text {
                                   anchors.centerIn: parent
                                   text: "✕"
-                                  color: removeBtnM.containsMouse ? "#EF4444" : Util.alpha(Color.popups.text || Color.text, 0.45)
+                                  color: removeBtnM.containsMouse ? "#EF4444" : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
                                   font.pixelSize: Style.space(6)
                                   font.bold: true
                                 }
@@ -914,9 +915,9 @@ RowLayout {
                   Layout.fillWidth: true
                   Layout.preferredHeight: Style.space(30)
                   radius: 0
-                  color: Util.alpha(Color.popups.text || Color.text, 0.04)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
                   border.width: 1
-                  border.color: root.fileShareTransferType === "upload" ? Util.alpha("#34D399", 0.4) : Util.alpha(Color.accent, 0.4)
+                  border.color: root.fileShareTransferType === "upload" ? Util.alpha("#34D399", 0.4) : Util.alpha(Commons.Color.accent, 0.4)
 
                   ColumnLayout {
                     anchors.fill: parent
@@ -932,7 +933,7 @@ RowLayout {
 
                       Text {
                         text: root.fileShareTransferType === "upload" ? "󰐕 Uploading to PC" : "󰇚 Downloading from PC"
-                        color: root.fileShareTransferType === "upload" ? "#34D399" : Color.accent
+                        color: root.fileShareTransferType === "upload" ? "#34D399" : Commons.Color.accent
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(6.5)
                         font.bold: true
@@ -940,7 +941,7 @@ RowLayout {
 
                       Text {
                         text: root.fileShareTransferFile ? ("· " + root.fileShareTransferFile) : ""
-                        color: Util.alpha(Color.popups.text || Color.text, 0.7)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.7)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(6.5)
                         elide: Text.ElideMiddle
@@ -949,7 +950,7 @@ RowLayout {
 
                       Text {
                         text: root.fileShareSpeedStr ? (root.fileShareSpeedStr + (root.fileShareEtaStr ? (" · ETA " + root.fileShareEtaStr) : "")) : ""
-                        color: Color.popups.text || Color.text
+                        color: Commons.Color.popups.text || Commons.Color.text
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(6.5)
                         font.bold: true
@@ -957,7 +958,7 @@ RowLayout {
 
                       Text {
                         text: Math.round(root.fileShareProgress * 100) + "%"
-                        color: root.fileShareTransferType === "upload" ? "#34D399" : Color.accent
+                        color: root.fileShareTransferType === "upload" ? "#34D399" : Commons.Color.accent
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(6.5)
                         font.bold: true
@@ -969,7 +970,7 @@ RowLayout {
                       Layout.fillWidth: true
                       Layout.preferredHeight: Style.space(4)
                       radius: 0
-                      color: Util.alpha(Color.popups.text || Color.text, 0.1)
+                      color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
 
                       Rectangle {
                         anchors.left: parent.left
@@ -977,7 +978,7 @@ RowLayout {
                         anchors.bottom: parent.bottom
                         width: parent.width * Math.max(0.0, Math.min(1.0, root.fileShareProgress))
                         radius: 0
-                        color: root.fileShareTransferType === "upload" ? "#34D399" : Color.accent
+                        color: root.fileShareTransferType === "upload" ? "#34D399" : Commons.Color.accent
                         Behavior on width {
                           NumberAnimation { duration: 150 }
                         }
@@ -994,11 +995,11 @@ RowLayout {
                   radius: 0
                   color: root.fileShareStatus === "completed"
                          ? Util.alpha("#10B981", 0.12)
-                         : (root.fileShareStatus === "downloading" ? Util.alpha("#F59E0B", 0.15) : Util.alpha(Color.accent, 0.08))
+                         : (root.fileShareStatus === "downloading" ? Util.alpha("#F59E0B", 0.15) : Util.alpha(Commons.Color.accent, 0.08))
                   border.width: 1
                   border.color: root.fileShareStatus === "completed"
                                 ? "#10B981"
-                                : (root.fileShareStatus === "downloading" ? "#F59E0B" : Util.alpha(Color.accent, 0.3))
+                                : (root.fileShareStatus === "downloading" ? "#F59E0B" : Util.alpha(Commons.Color.accent, 0.3))
 
                   RowLayout {
                     anchors.fill: parent
@@ -1010,7 +1011,7 @@ RowLayout {
                       text: root.fileShareStatus === "completed" ? "✓" : (root.fileShareStatus === "downloading" ? "󰑮" : "ℹ")
                       color: root.fileShareStatus === "completed"
                              ? "#10B981"
-                             : (root.fileShareStatus === "downloading" ? "#F59E0B" : Color.accent)
+                             : (root.fileShareStatus === "downloading" ? "#F59E0B" : Commons.Color.accent)
                       font.pixelSize: Style.space(7.5)
                       font.bold: true
                       Layout.alignment: Qt.AlignVCenter
@@ -1018,7 +1019,7 @@ RowLayout {
 
                     Text {
                       text: root.fileShareStatusMsg
-                      color: Color.popups.text || Color.text
+                      color: Commons.Color.popups.text || Commons.Color.text
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(7)
                       Layout.fillWidth: true
@@ -1028,7 +1029,7 @@ RowLayout {
                     Text {
                       visible: root.fileShareRunning
                       text: "Scan QR with Phone"
-                      color: Color.accent
+                      color: Commons.Color.accent
                       font.family: Style.font.menuFamily
                       font.pixelSize: Style.space(6.5)
                       font.bold: true

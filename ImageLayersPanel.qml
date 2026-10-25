@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Rectangle {
@@ -16,9 +17,9 @@ Rectangle {
         anchors.margins: Style.space(8)
         width: Style.space(280)
         radius: Style.space(8)
-        color: Util.alpha(Color.popups.background || Color.background, 0.96)
+        color: Util.alpha(Commons.Color.popups.background || Commons.Color.background, 0.96)
         border.width: 1
-        border.color: Util.alpha(Color.popups.border || Color.border, 0.6)
+        border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.6)
         visible: root.layerPanelOpen
         z: 45
         clip: true
@@ -43,13 +44,13 @@ Rectangle {
           Rectangle {
             Layout.fillWidth: true
             height: Style.space(36)
-            color: Util.alpha(Color.popups.text || Color.text, 0.04)
+            color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
 
             Rectangle {
               anchors.bottom: parent.bottom
               width: parent.width
               height: 1
-              color: Util.alpha(Color.popups.border || Color.border, 0.4)
+              color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
             }
 
             RowLayout {
@@ -60,14 +61,14 @@ Rectangle {
 
               Text {
                 text: "󰘚"
-                color: Color.accent
+                color: Commons.Color.accent
                 font.pixelSize: Style.space(13)
                 Layout.alignment: Qt.AlignVCenter
               }
 
               Text {
                 text: "Layers"
-                color: Color.popups.text || Color.text
+                color: Commons.Color.popups.text || Commons.Color.text
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(9)
                 font.bold: true
@@ -79,9 +80,9 @@ Rectangle {
                 height: Style.space(16)
                 width: layerCountTxt.implicitWidth + Style.space(8)
                 radius: Style.space(8)
-                color: Util.alpha(Color.accent, 0.16)
+                color: Util.alpha(Commons.Color.accent, 0.16)
                 border.width: 1
-                border.color: Util.alpha(Color.accent, 0.3)
+                border.color: Util.alpha(Commons.Color.accent, 0.3)
                 Layout.alignment: Qt.AlignVCenter
 
                 Text {
@@ -90,7 +91,7 @@ Rectangle {
                   text: root.layerSearchQuery.trim() !== ""
                     ? (root.visibleLayerIndices.length + "/" + root.actions.length)
                     : String(root.actions.length)
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(7)
                   font.bold: true
@@ -102,13 +103,13 @@ Rectangle {
               // Select All Button
               Rectangle {
                 width: Style.space(20); height: Style.space(20); radius: Style.space(3)
-                color: selAllMouse.containsMouse ? Util.alpha(Color.accent, 0.18) : "transparent"
+                color: selAllMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.18) : "transparent"
                 visible: root.actions.length > 0
                 Layout.alignment: Qt.AlignVCenter
 
                 Text {
                   text: "󰒅"
-                  color: selAllMouse.containsMouse ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.6)
+                  color: selAllMouse.containsMouse ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.6)
                   font.pixelSize: Style.space(10)
                   anchors.centerIn: parent
                 }
@@ -126,12 +127,12 @@ Rectangle {
               // Close Panel Button
               Rectangle {
                 width: Style.space(20); height: Style.space(20); radius: Style.space(3)
-                color: closeLayerMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : "transparent"
+                color: closeLayerMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : "transparent"
                 Layout.alignment: Qt.AlignVCenter
 
                 Text {
                   text: "✕"
-                  color: closeLayerMouse.containsMouse ? Color.urgent : Util.alpha(Color.popups.text || Color.text, 0.6)
+                  color: closeLayerMouse.containsMouse ? Commons.Color.urgent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.6)
                   font.pixelSize: Style.space(9)
                   anchors.centerIn: parent
                 }
@@ -161,9 +162,9 @@ Rectangle {
               anchors.fill: parent
               anchors.margins: Style.space(4)
               radius: Style.space(4)
-              color: Util.alpha(Color.popups.text || Color.text, 0.05)
+              color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
               border.width: 1
-              border.color: searchInput.activeFocus ? Color.accent : Util.alpha(Color.popups.border || Color.border, 0.35)
+              border.color: searchInput.activeFocus ? Commons.Color.accent : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.35)
 
               RowLayout {
                 anchors.fill: parent
@@ -173,7 +174,7 @@ Rectangle {
 
                 Text {
                   text: "󰍉"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.45)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
                   font.pixelSize: Style.space(9)
                   Layout.alignment: Qt.AlignVCenter
                 }
@@ -184,7 +185,7 @@ Rectangle {
                   verticalAlignment: TextInput.AlignVCenter
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(7.5)
-                  color: Color.popups.text || Color.text
+                  color: Commons.Color.popups.text || Commons.Color.text
                   selectByMouse: true
                   text: root.layerSearchQuery
                   onTextChanged: root.layerSearchQuery = text
@@ -193,7 +194,7 @@ Rectangle {
                     anchors.fill: parent
                     verticalAlignment: Text.AlignVCenter
                     text: "Filter layers..."
-                    color: Util.alpha(Color.popups.text || Color.text, 0.3)
+                    color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.3)
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(7.5)
                     visible: !searchInput.text && !searchInput.activeFocus
@@ -204,12 +205,12 @@ Rectangle {
                 Rectangle {
                   width: Style.space(14); height: Style.space(14); radius: Style.space(7)
                   visible: root.layerSearchQuery.length > 0
-                  color: lpClearSearchMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.2) : "transparent"
+                  color: lpClearSearchMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.2) : "transparent"
                   Layout.alignment: Qt.AlignVCenter
 
                   Text {
                     text: "✕"
-                    color: Util.alpha(Color.popups.text || Color.text, 0.6)
+                    color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.6)
                     font.pixelSize: Style.space(7)
                     anchors.centerIn: parent
                   }
@@ -235,14 +236,14 @@ Rectangle {
           Rectangle {
             Layout.fillWidth: true
             height: Style.space(26)
-            color: Util.alpha(Color.accent, 0.14)
+            color: Util.alpha(Commons.Color.accent, 0.14)
             visible: root.selectedActionIndices && root.selectedActionIndices.length > 1
 
             Rectangle {
               anchors.bottom: parent.bottom
               width: parent.width
               height: 1
-              color: Util.alpha(Color.accent, 0.3)
+              color: Util.alpha(Commons.Color.accent, 0.3)
             }
 
             RowLayout {
@@ -253,7 +254,7 @@ Rectangle {
 
               Text {
                 text: (root.selectedActionIndices ? root.selectedActionIndices.length : 0) + " selected"
-                color: Color.accent
+                color: Commons.Color.accent
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(7.5)
                 font.bold: true
@@ -267,16 +268,16 @@ Rectangle {
                 height: Style.space(18)
                 width: grpTxt.implicitWidth + Style.space(12)
                 radius: Style.space(3)
-                color: qkGrpMouse.containsMouse ? Util.alpha(Color.accent, 0.3) : Util.alpha(Color.accent, 0.2)
+                color: qkGrpMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.3) : Util.alpha(Commons.Color.accent, 0.2)
                 border.width: 1
-                border.color: Color.accent
+                border.color: Commons.Color.accent
                 Layout.alignment: Qt.AlignVCenter
 
                 Row {
                   anchors.centerIn: parent
                   spacing: Style.space(2)
-                  Text { text: "󰉋"; font.pixelSize: Style.space(8); color: Color.accent; anchors.verticalCenter: parent.verticalCenter }
-                  Text { id: grpTxt; text: "Group"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Color.accent; anchors.verticalCenter: parent.verticalCenter }
+                  Text { text: "󰉋"; font.pixelSize: Style.space(8); color: Commons.Color.accent; anchors.verticalCenter: parent.verticalCenter }
+                  Text { id: grpTxt; text: "Group"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Commons.Color.accent; anchors.verticalCenter: parent.verticalCenter }
                 }
 
                 MouseArea {
@@ -292,14 +293,14 @@ Rectangle {
               // Quick Delete
               Rectangle {
                 width: Style.space(18); height: Style.space(18); radius: Style.space(3)
-                color: qkDelMouse.containsMouse ? Util.alpha(Color.urgent, 0.25) : Util.alpha(Color.urgent, 0.12)
+                color: qkDelMouse.containsMouse ? Util.alpha(Commons.Color.urgent, 0.25) : Util.alpha(Commons.Color.urgent, 0.12)
                 border.width: 1
-                border.color: Color.urgent
+                border.color: Commons.Color.urgent
                 Layout.alignment: Qt.AlignVCenter
 
                 Text {
                   text: "🗑"
-                  color: Color.urgent
+                  color: Commons.Color.urgent
                   font.pixelSize: Style.space(8)
                   anchors.centerIn: parent
                 }
@@ -317,12 +318,12 @@ Rectangle {
               // Deselect
               Rectangle {
                 width: Style.space(18); height: Style.space(18); radius: Style.space(3)
-                color: lpDeselMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.15) : "transparent"
+                color: lpDeselMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15) : "transparent"
                 Layout.alignment: Qt.AlignVCenter
 
                 Text {
                   text: "✕"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.6)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.6)
                   font.pixelSize: Style.space(7.5)
                   anchors.centerIn: parent
                 }
@@ -358,14 +359,14 @@ Rectangle {
 
               Text {
                 text: "󰘚"
-                color: Util.alpha(Color.popups.text || Color.text, 0.2)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.2)
                 font.pixelSize: Style.space(28)
                 anchors.horizontalCenter: parent.horizontalCenter
               }
 
               Text {
                 text: "No layers yet"
-                color: Util.alpha(Color.popups.text || Color.text, 0.45)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(8.5)
                 font.bold: true
@@ -374,7 +375,7 @@ Rectangle {
 
               Text {
                 text: "Draw annotations to create layers"
-                color: Util.alpha(Color.popups.text || Color.text, 0.3)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.3)
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(7)
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -389,14 +390,14 @@ Rectangle {
 
               Text {
                 text: "󰍉"
-                color: Util.alpha(Color.popups.text || Color.text, 0.2)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.2)
                 font.pixelSize: Style.space(24)
                 anchors.horizontalCenter: parent.horizontalCenter
               }
 
               Text {
                 text: "No matching layers"
-                color: Util.alpha(Color.popups.text || Color.text, 0.45)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(8)
                 font.bold: true
@@ -435,9 +436,9 @@ Rectangle {
                 readonly property bool isDragSource: root.dragLayerSourceIndex === actionIndex
                 readonly property bool isDragTarget: root.dragLayerTargetIndex === actionIndex && root.dragLayerSourceIndex >= 0 && root.dragLayerSourceIndex !== actionIndex
 
-                color: isSelected ? Util.alpha(Color.accent, 0.18) : (rowMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.08) : Util.alpha(Color.popups.text || Color.text, 0.02))
+                color: isSelected ? Util.alpha(Commons.Color.accent, 0.18) : (rowMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02))
                 border.width: 1
-                border.color: isDragTarget ? Color.accent : (isSelected ? Color.accent : (rowMouse.containsMouse ? Util.alpha(Color.accent, 0.35) : Util.alpha(Color.popups.border || Color.border, 0.25)))
+                border.color: isDragTarget ? Commons.Color.accent : (isSelected ? Commons.Color.accent : (rowMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.35) : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)))
                 opacity: isDragSource ? 0.45 : (isHidden ? 0.48 : 1.0)
 
                 // Drag Target Indicator Line
@@ -447,7 +448,7 @@ Rectangle {
                   anchors.right: parent.right
                   height: Style.space(2)
                   radius: Style.space(1)
-                  color: Color.accent
+                  color: Commons.Color.accent
                   visible: layerDelegateRoot.isDragTarget
                   z: 10
                 }
@@ -460,7 +461,7 @@ Rectangle {
                   anchors.margins: Style.space(3)
                   width: Style.space(3)
                   radius: Style.space(1.5)
-                  color: Color.accent
+                  color: Commons.Color.accent
                   visible: layerDelegateRoot.isSelected
                 }
 
@@ -485,12 +486,12 @@ Rectangle {
                         width: Style.space(14)
                         height: Style.space(22)
                         radius: Style.space(2)
-                        color: dragHandleMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.1) : "transparent"
+                        color: dragHandleMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1) : "transparent"
                         Layout.alignment: Qt.AlignVCenter
 
                         Text {
                           text: "⠿"
-                          color: dragHandleMouse.containsMouse ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.35)
+                          color: dragHandleMouse.containsMouse ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35)
                           font.pixelSize: Style.space(9)
                           anchors.centerIn: parent
                         }
@@ -538,12 +539,12 @@ Rectangle {
                         height: Style.space(16)
                         radius: Style.space(2)
                         visible: layerDelegateRoot.isGroup
-                        color: chevMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : "transparent"
+                        color: chevMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : "transparent"
                         Layout.alignment: Qt.AlignVCenter
 
                         Text {
                           text: layerDelegateRoot.isExpanded ? "▼" : "▶"
-                          color: Util.alpha(Color.popups.text || Color.text, 0.7)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.7)
                           font.pixelSize: Style.space(7)
                           anchors.centerIn: parent
                         }
@@ -573,7 +574,7 @@ Rectangle {
                       // Tool icon
                       Text {
                         text: root.getLayerIcon(layerDelegateRoot.curAct)
-                        color: layerDelegateRoot.isSelected ? Color.accent : (Color.popups.text || Color.text)
+                        color: layerDelegateRoot.isSelected ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
                         font.pixelSize: Style.space(10)
                         Layout.alignment: Qt.AlignVCenter
                       }
@@ -589,7 +590,7 @@ Rectangle {
                           anchors.fill: parent
                           verticalAlignment: Text.AlignVCenter
                           text: root.getLayerTitle(layerDelegateRoot.curAct, layerDelegateRoot.actionIndex)
-                          color: layerDelegateRoot.isSelected ? Color.accent : (Color.popups.text || Color.text)
+                          color: layerDelegateRoot.isSelected ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
                           font.family: Style.font.menuFamily
                           font.pixelSize: Style.space(7.5)
                           font.bold: layerDelegateRoot.isSelected
@@ -603,9 +604,9 @@ Rectangle {
                           anchors.fill: parent
                           anchors.margins: 1
                           radius: Style.space(2)
-                          color: Util.alpha(Color.popups.text || Color.text, 0.08)
+                          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)
                           border.width: 1
-                          border.color: Color.accent
+                          border.color: Commons.Color.accent
 
                           TextInput {
                             id: renameInput
@@ -615,7 +616,7 @@ Rectangle {
                             verticalAlignment: TextInput.AlignVCenter
                             font.family: Style.font.menuFamily
                             font.pixelSize: Style.space(7.5)
-                            color: Color.popups.text || Color.text
+                            color: Commons.Color.popups.text || Commons.Color.text
                             selectByMouse: true
                             text: (layerDelegateRoot.curAct && layerDelegateRoot.curAct.name)
                               ? layerDelegateRoot.curAct.name
@@ -648,12 +649,12 @@ Rectangle {
                       Rectangle {
                         width: Style.space(16); height: Style.space(16); radius: Style.space(2)
                         visible: (rowMouse.containsMouse || layerDelegateRoot.isSelected) && !layerDelegateRoot.isEditing && !layerDelegateRoot.isLocked
-                        color: renRowMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : "transparent"
+                        color: renRowMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : "transparent"
                         Layout.alignment: Qt.AlignVCenter
 
                         Text {
                           text: "✏"
-                          color: renRowMouse.containsMouse ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.45)
+                          color: renRowMouse.containsMouse ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
                           font.pixelSize: Style.space(8)
                           anchors.centerIn: parent
                         }
@@ -672,12 +673,12 @@ Rectangle {
                       Rectangle {
                         width: Style.space(14); height: Style.space(16); radius: Style.space(2)
                         visible: (rowMouse.containsMouse || layerDelegateRoot.isSelected) && (layerDelegateRoot.actionIndex < root.actions.length - 1)
-                        color: nudgeUpMouse.containsMouse ? Util.alpha(Color.accent, 0.2) : "transparent"
+                        color: nudgeUpMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : "transparent"
                         Layout.alignment: Qt.AlignVCenter
 
                         Text {
                           text: "▲"
-                          color: nudgeUpMouse.containsMouse ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.45)
+                          color: nudgeUpMouse.containsMouse ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
                           font.pixelSize: Style.space(7)
                           anchors.centerIn: parent
                         }
@@ -696,12 +697,12 @@ Rectangle {
                       Rectangle {
                         width: Style.space(14); height: Style.space(16); radius: Style.space(2)
                         visible: (rowMouse.containsMouse || layerDelegateRoot.isSelected) && (layerDelegateRoot.actionIndex > 0)
-                        color: nudgeDownMouse.containsMouse ? Util.alpha(Color.accent, 0.2) : "transparent"
+                        color: nudgeDownMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : "transparent"
                         Layout.alignment: Qt.AlignVCenter
 
                         Text {
                           text: "▼"
-                          color: nudgeDownMouse.containsMouse ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.45)
+                          color: nudgeDownMouse.containsMouse ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
                           font.pixelSize: Style.space(7)
                           anchors.centerIn: parent
                         }
@@ -719,12 +720,12 @@ Rectangle {
                       // Visibility Toggle Button (Eye)
                       Rectangle {
                         width: Style.space(16); height: Style.space(16); radius: Style.space(2)
-                        color: eyeMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : "transparent"
+                        color: eyeMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : "transparent"
                         Layout.alignment: Qt.AlignVCenter
 
                         Text {
                           text: layerDelegateRoot.isHidden ? "󰈉" : "󰈈"
-                          color: layerDelegateRoot.isHidden ? Util.alpha(Color.popups.text || Color.text, 0.4) : (layerDelegateRoot.isSelected ? Color.accent : (Color.popups.text || Color.text))
+                          color: layerDelegateRoot.isHidden ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.4) : (layerDelegateRoot.isSelected ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text))
                           font.pixelSize: Style.space(9)
                           anchors.centerIn: parent
                         }
@@ -742,12 +743,12 @@ Rectangle {
                       // Lock Toggle Button
                       Rectangle {
                         width: Style.space(16); height: Style.space(16); radius: Style.space(2)
-                        color: lockRowMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : "transparent"
+                        color: lockRowMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : "transparent"
                         Layout.alignment: Qt.AlignVCenter
 
                         Text {
                           text: layerDelegateRoot.isLocked ? "🔒" : "🔓"
-                          color: layerDelegateRoot.isLocked ? "#F59E0B" : Util.alpha(Color.popups.text || Color.text, 0.35)
+                          color: layerDelegateRoot.isLocked ? "#F59E0B" : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35)
                           font.pixelSize: Style.space(8)
                           anchors.centerIn: parent
                         }
@@ -766,12 +767,12 @@ Rectangle {
                       Rectangle {
                         width: Style.space(16); height: Style.space(16); radius: Style.space(2)
                         visible: (rowMouse.containsMouse || layerDelegateRoot.isSelected) && !layerDelegateRoot.isLocked
-                        color: delRowMouse.containsMouse ? Util.alpha(Color.urgent, 0.2) : "transparent"
+                        color: delRowMouse.containsMouse ? Util.alpha(Commons.Color.urgent, 0.2) : "transparent"
                         Layout.alignment: Qt.AlignVCenter
 
                         Text {
                           text: "🗑"
-                          color: delRowMouse.containsMouse ? Color.urgent : Util.alpha(Color.popups.text || Color.text, 0.5)
+                          color: delRowMouse.containsMouse ? Commons.Color.urgent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                           font.pixelSize: Style.space(8)
                           anchors.centerIn: parent
                         }
@@ -824,7 +825,7 @@ Rectangle {
                         width: layerListView.width - Style.space(4)
                         height: Style.space(22)
                         radius: Style.space(3)
-                        color: childRowMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.05) : "transparent"
+                        color: childRowMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05) : "transparent"
                         anchors.right: parent ? parent.right : undefined
 
                         readonly property var childAct: (layerDelegateRoot.curAct && layerDelegateRoot.curAct.children) ? layerDelegateRoot.curAct.children[index] : null
@@ -838,7 +839,7 @@ Rectangle {
 
                           Text {
                             text: "└"
-                            color: Util.alpha(Color.popups.text || Color.text, 0.3)
+                            color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.3)
                             font.pixelSize: Style.space(8)
                             Layout.alignment: Qt.AlignVCenter
                           }
@@ -853,14 +854,14 @@ Rectangle {
 
                           Text {
                             text: root.getLayerIcon(childAct)
-                            color: Util.alpha(Color.popups.text || Color.text, 0.7)
+                            color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.7)
                             font.pixelSize: Style.space(8.5)
                             Layout.alignment: Qt.AlignVCenter
                           }
 
                           Text {
                             text: root.getLayerTitle(childAct, index)
-                            color: Util.alpha(Color.popups.text || Color.text, 0.75)
+                            color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.75)
                             font.family: Style.font.menuFamily
                             font.pixelSize: Style.space(7)
                             elide: Text.ElideRight
@@ -872,12 +873,12 @@ Rectangle {
                           // Child Eye Toggle
                           Rectangle {
                             width: Style.space(16); height: Style.space(16); radius: Style.space(2)
-                            color: childEyeMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : "transparent"
+                            color: childEyeMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : "transparent"
                             Layout.alignment: Qt.AlignVCenter
 
                             Text {
                               text: childHidden ? "󰈉" : "󰈈"
-                              color: childHidden ? Util.alpha(Color.popups.text || Color.text, 0.35) : Util.alpha(Color.popups.text || Color.text, 0.7)
+                              color: childHidden ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.7)
                               font.pixelSize: Style.space(8)
                               anchors.centerIn: parent
                             }
@@ -916,13 +917,13 @@ Rectangle {
           Rectangle {
             Layout.fillWidth: true
             height: Style.space(62)
-            color: Util.alpha(Color.popups.text || Color.text, 0.03)
+            color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.03)
 
             Rectangle {
               anchors.top: parent.top
               width: parent.width
               height: 1
-              color: Util.alpha(Color.popups.border || Color.border, 0.4)
+              color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
             }
 
             ColumnLayout {
@@ -944,16 +945,16 @@ Rectangle {
                 // Bring to Front
                 Rectangle {
                   Layout.fillWidth: true; height: Style.space(22); radius: Style.space(3)
-                  color: parent.parent.canMoveUp ? (lpFrontMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(Color.popups.text || Color.text, 0.08)) : Util.alpha(Color.popups.text || Color.text, 0.02)
+                  color: parent.parent.canMoveUp ? (lpFrontMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02)
                   opacity: parent.parent.canMoveUp ? 1.0 : 0.35
                   border.width: 1
-                  border.color: parent.parent.canMoveUp ? Util.alpha(Color.accent, 0.3) : "transparent"
+                  border.color: parent.parent.canMoveUp ? Util.alpha(Commons.Color.accent, 0.3) : "transparent"
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(2)
-                    Text { text: "󰞁"; font.pixelSize: Style.space(9); color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: "Front"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "󰞁"; font.pixelSize: Style.space(9); color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "Front"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
                   }
                   MouseArea {
                     id: lpFrontMouse
@@ -969,16 +970,16 @@ Rectangle {
                 // Move Up
                 Rectangle {
                   Layout.fillWidth: true; height: Style.space(22); radius: Style.space(3)
-                  color: parent.parent.canMoveUp ? (lpUpMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(Color.popups.text || Color.text, 0.08)) : Util.alpha(Color.popups.text || Color.text, 0.02)
+                  color: parent.parent.canMoveUp ? (lpUpMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02)
                   opacity: parent.parent.canMoveUp ? 1.0 : 0.35
                   border.width: 1
-                  border.color: parent.parent.canMoveUp ? Util.alpha(Color.accent, 0.3) : "transparent"
+                  border.color: parent.parent.canMoveUp ? Util.alpha(Commons.Color.accent, 0.3) : "transparent"
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(2)
-                    Text { text: "▲"; font.pixelSize: Style.space(8); color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: "Up"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "▲"; font.pixelSize: Style.space(8); color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "Up"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
                   }
                   MouseArea {
                     id: lpUpMouse
@@ -994,16 +995,16 @@ Rectangle {
                 // Move Down
                 Rectangle {
                   Layout.fillWidth: true; height: Style.space(22); radius: Style.space(3)
-                  color: parent.parent.canMoveDown ? (lpDownMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(Color.popups.text || Color.text, 0.08)) : Util.alpha(Color.popups.text || Color.text, 0.02)
+                  color: parent.parent.canMoveDown ? (lpDownMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02)
                   opacity: parent.parent.canMoveDown ? 1.0 : 0.35
                   border.width: 1
-                  border.color: parent.parent.canMoveDown ? Util.alpha(Color.accent, 0.3) : "transparent"
+                  border.color: parent.parent.canMoveDown ? Util.alpha(Commons.Color.accent, 0.3) : "transparent"
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(2)
-                    Text { text: "▼"; font.pixelSize: Style.space(8); color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: "Down"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "▼"; font.pixelSize: Style.space(8); color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "Down"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
                   }
                   MouseArea {
                     id: lpDownMouse
@@ -1019,16 +1020,16 @@ Rectangle {
                 // Send to Back
                 Rectangle {
                   Layout.fillWidth: true; height: Style.space(22); radius: Style.space(3)
-                  color: parent.parent.canMoveDown ? (lpBackMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(Color.popups.text || Color.text, 0.08)) : Util.alpha(Color.popups.text || Color.text, 0.02)
+                  color: parent.parent.canMoveDown ? (lpBackMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02)
                   opacity: parent.parent.canMoveDown ? 1.0 : 0.35
                   border.width: 1
-                  border.color: parent.parent.canMoveDown ? Util.alpha(Color.accent, 0.3) : "transparent"
+                  border.color: parent.parent.canMoveDown ? Util.alpha(Commons.Color.accent, 0.3) : "transparent"
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(2)
-                    Text { text: "󰞂"; font.pixelSize: Style.space(9); color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: "Back"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "󰞂"; font.pixelSize: Style.space(9); color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "Back"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
                   }
                   MouseArea {
                     id: lpBackMouse
@@ -1051,15 +1052,15 @@ Rectangle {
                 Rectangle {
                   Layout.fillWidth: true; height: Style.space(22); radius: Style.space(3)
                   visible: parent.parent.canGroup || parent.parent.isCurGroup
-                  color: (parent.parent.canGroup || parent.parent.isCurGroup) ? (lpGrpBtnMouse.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(Color.accent, 0.14)) : Util.alpha(Color.popups.text || Color.text, 0.02)
+                  color: (parent.parent.canGroup || parent.parent.isCurGroup) ? (lpGrpBtnMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(Commons.Color.accent, 0.14)) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02)
                   border.width: 1
-                  border.color: Util.alpha(Color.accent, 0.4)
+                  border.color: Util.alpha(Commons.Color.accent, 0.4)
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(3)
-                    Text { text: parent.parent.parent.isCurGroup ? "󰘚" : "󰉋"; font.pixelSize: Style.space(8.5); color: Color.accent; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: parent.parent.parent.isCurGroup ? "Ungroup" : "Group"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Color.accent; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: parent.parent.parent.isCurGroup ? "󰘚" : "󰉋"; font.pixelSize: Style.space(8.5); color: Commons.Color.accent; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: parent.parent.parent.isCurGroup ? "Ungroup" : "Group"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Commons.Color.accent; anchors.verticalCenter: parent.verticalCenter }
                   }
                   MouseArea {
                     id: lpGrpBtnMouse
@@ -1078,16 +1079,16 @@ Rectangle {
                 // Duplicate Button
                 Rectangle {
                   Layout.fillWidth: true; height: Style.space(22); radius: Style.space(3)
-                  color: parent.parent.hasSel ? (lpDupMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.15) : Util.alpha(Color.popups.text || Color.text, 0.07)) : Util.alpha(Color.popups.text || Color.text, 0.02)
+                  color: parent.parent.hasSel ? (lpDupMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.07)) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02)
                   opacity: parent.parent.hasSel ? 1.0 : 0.35
                   border.width: 1
-                  border.color: parent.parent.hasSel ? Util.alpha(Color.popups.text || Color.text, 0.15) : "transparent"
+                  border.color: parent.parent.hasSel ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15) : "transparent"
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(3)
-                    Text { text: "⧉"; font.pixelSize: Style.space(8.5); color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: "Duplicate"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Color.popups.text || Color.text; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "⧉"; font.pixelSize: Style.space(8.5); color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "Duplicate"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Commons.Color.popups.text || Commons.Color.text; anchors.verticalCenter: parent.verticalCenter }
                   }
                   MouseArea {
                     id: lpDupMouse
@@ -1103,16 +1104,16 @@ Rectangle {
                 // Delete Button
                 Rectangle {
                   Layout.fillWidth: true; height: Style.space(22); radius: Style.space(3)
-                  color: parent.parent.hasSel ? (lpDelBtnMouse.containsMouse ? Util.alpha(Color.urgent, 0.22) : Util.alpha(Color.urgent, 0.1)) : Util.alpha(Color.popups.text || Color.text, 0.02)
+                  color: parent.parent.hasSel ? (lpDelBtnMouse.containsMouse ? Util.alpha(Commons.Color.urgent, 0.22) : Util.alpha(Commons.Color.urgent, 0.1)) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.02)
                   opacity: parent.parent.hasSel ? 1.0 : 0.35
                   border.width: 1
-                  border.color: parent.parent.hasSel ? Util.alpha(Color.urgent, 0.3) : "transparent"
+                  border.color: parent.parent.hasSel ? Util.alpha(Commons.Color.urgent, 0.3) : "transparent"
 
                   Row {
                     anchors.centerIn: parent
                     spacing: Style.space(3)
-                    Text { text: "🗑"; font.pixelSize: Style.space(8); color: Color.urgent; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: "Delete"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Color.urgent; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "🗑"; font.pixelSize: Style.space(8); color: Commons.Color.urgent; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "Delete"; font.family: Style.font.menuFamily; font.pixelSize: Style.space(6.5); font.bold: true; color: Commons.Color.urgent; anchors.verticalCenter: parent.verticalCenter }
                   }
                   MouseArea {
                     id: lpDelBtnMouse

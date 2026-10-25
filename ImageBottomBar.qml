@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Rectangle {
@@ -10,9 +11,9 @@ Rectangle {
   readonly property var root: modal
       Layout.fillWidth: true
       Layout.preferredHeight: Style.space(59)
-      color: Util.alpha(Color.popups.background || Color.background, 0.98)
+      color: Util.alpha(Commons.Color.popups.background || Commons.Color.background, 0.98)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.4)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
 
       ColumnLayout {
         anchors.fill: parent
@@ -38,13 +39,13 @@ Rectangle {
               height: Style.space(24)
               width: copyOrigTxt.implicitWidth + Style.space(12)
               radius: Style.space(4)
-              color: origMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.14) : Util.alpha(Color.popups.text || Color.text, 0.08)
-              border.width: 1; border.color: Util.alpha(Color.popups.text || Color.text, 0.15)
+              color: origMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.14) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)
+              border.width: 1; border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15)
               Row {
                 id: copyOrigTxt
                 anchors.centerIn: parent; spacing: Style.space(4)
-                Text { text: "󰆏"; color: Color.popups.text || Color.text; font.pixelSize: Style.space(9); anchors.verticalCenter: parent.verticalCenter }
-                Text { text: "Original"; color: Color.popups.text || Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "󰆏"; color: Commons.Color.popups.text || Commons.Color.text; font.pixelSize: Style.space(9); anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "Original"; color: Commons.Color.popups.text || Commons.Color.text; font.family: Style.font.menuFamily; font.pixelSize: Style.space(8); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
               }
               MouseArea {
                 id: origMouse
@@ -65,8 +66,8 @@ Rectangle {
               height: Style.space(24)
               width: saveFileTxt.implicitWidth + Style.space(12)
               radius: Style.space(4)
-              color: saveMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.16) : Util.alpha(Color.popups.text || Color.text, 0.08)
-              border.width: 1; border.color: Util.alpha(Color.popups.text || Color.text, 0.2)
+              color: saveMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.16) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)
+              border.width: 1; border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.2)
 
               Row {
                 id: saveFileTxt
@@ -74,7 +75,7 @@ Rectangle {
                 Text { text: "💾"; font.pixelSize: Style.space(8.5); anchors.verticalCenter: parent.verticalCenter }
                 Text {
                   text: "Save File"
-                  color: Color.popups.text || Color.text
+                  color: Commons.Color.popups.text || Commons.Color.text
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   font.bold: true
@@ -104,9 +105,9 @@ Rectangle {
               height: Style.space(22)
               width: Math.min(parent.width - Style.space(10), fbRow.implicitWidth + Style.space(16))
               radius: Style.space(3)
-              color: Util.alpha(Color.accent, 0.2)
+              color: Util.alpha(Commons.Color.accent, 0.2)
               border.width: 1
-              border.color: Color.accent
+              border.color: Commons.Color.accent
 
               Row {
                 id: fbRow
@@ -116,7 +117,7 @@ Rectangle {
 
                 Text {
                   text: "✓"
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.pixelSize: Style.space(8.5)
                   font.bold: true
                   anchors.verticalCenter: parent.verticalCenter
@@ -124,7 +125,7 @@ Rectangle {
                 Text {
                   id: fbTxt
                   text: root.actionFeedback
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   font.bold: true
@@ -146,13 +147,13 @@ Rectangle {
               width: Style.space(58)
               height: Style.space(24)
               radius: Style.space(4)
-              color: cancelMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.06)
+              color: cancelMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06)
               border.width: 1
-              border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
+              border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
 
               Text {
                 text: "Cancel"
-                color: Color.popups.text || Color.text
+                color: Commons.Color.popups.text || Commons.Color.text
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(8)
                 font.bold: true
@@ -174,7 +175,7 @@ Rectangle {
               width: copyClipTxt.implicitWidth + Style.space(16)
               height: Style.space(24)
               radius: Style.space(4)
-              color: copyClipMouse.containsMouse ? Qt.lighter(Color.accent, 1.1) : Color.accent
+              color: copyClipMouse.containsMouse ? Qt.lighter(Commons.Color.accent, 1.1) : Commons.Color.accent
 
               Row {
                 id: copyClipTxt
@@ -209,7 +210,7 @@ Rectangle {
         Rectangle {
           Layout.fillWidth: true
           Layout.preferredHeight: 1
-          color: Util.alpha(Color.popups.border || Color.border, 0.3)
+          color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
         }
 
         // -------------------------------------------------------------
@@ -236,7 +237,7 @@ Rectangle {
               // Resolution
               Text {
                 text: "🖼 " + Math.round(baseImage.implicitWidth > 0 ? baseImage.implicitWidth : compositeContainer.baseW) + "×" + Math.round(baseImage.implicitHeight > 0 ? baseImage.implicitHeight : compositeContainer.baseH) + " px"
-                color: Util.alpha(Color.popups.text || Color.text, 0.65)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.65)
                 font.family: "monospace"
                 font.pixelSize: Style.space(7.5)
                 anchors.verticalCenter: parent.verticalCenter
@@ -244,7 +245,7 @@ Rectangle {
 
               Text {
                 text: "·"
-                color: Util.alpha(Color.popups.text || Color.text, 0.35)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35)
                 font.pixelSize: Style.space(7.5)
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -252,7 +253,7 @@ Rectangle {
               // Zoom Scale
               Text {
                 text: "🔍 " + Math.round(root.zoomScale * 100) + "%"
-                color: Util.alpha(Color.popups.text || Color.text, 0.65)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.65)
                 font.family: "monospace"
                 font.pixelSize: Style.space(7.5)
                 anchors.verticalCenter: parent.verticalCenter
@@ -260,7 +261,7 @@ Rectangle {
 
               Text {
                 text: "·"
-                color: Util.alpha(Color.popups.text || Color.text, 0.35)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35)
                 font.pixelSize: Style.space(7.5)
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -272,13 +273,13 @@ Rectangle {
 
                 Rectangle {
                   width: Style.space(6); height: Style.space(6); radius: Style.space(3)
-                  color: parent.parent.editCount > 0 ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.25)
+                  color: parent.parent.editCount > 0 ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.25)
                   anchors.verticalCenter: parent.verticalCenter
                 }
 
                 Text {
                   text: parent.parent.editCount > 0 ? (parent.parent.editCount + (parent.parent.editCount === 1 ? " edit" : " edits")) : "Clean"
-                  color: parent.parent.editCount > 0 ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.55)
+                  color: parent.parent.editCount > 0 ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.55)
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(7.5)
                   font.bold: true
@@ -290,7 +291,7 @@ Rectangle {
               Text {
                 visible: root.selectedActionIndex >= 0
                 text: "· (Item #" + (root.selectedActionIndex + 1) + " selected)"
-                color: Color.accent
+                color: Commons.Color.accent
                 font.family: "monospace"
                 font.pixelSize: Style.space(7.5)
                 anchors.verticalCenter: parent.verticalCenter
@@ -307,7 +308,7 @@ Rectangle {
               // Active Tool
               Text {
                 text: "Tool: " + root.currentTool.toUpperCase()
-                color: Color.accent
+                color: Commons.Color.accent
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(8)
                 font.bold: true
@@ -316,7 +317,7 @@ Rectangle {
 
               Text {
                 text: "·"
-                color: Util.alpha(Color.popups.text || Color.text, 0.35)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.35)
                 font.pixelSize: Style.space(8)
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -330,13 +331,13 @@ Rectangle {
                   height: Style.space(16)
                   width: Math.max(Style.space(16), ctrlZTxt.implicitWidth + Style.space(8))
                   radius: Style.space(3)
-                  color: Util.alpha(Color.popups.text || Color.text, 0.07)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.07)
                   border.width: 1
-                  border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
+                  border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
                   Text {
                     id: ctrlZTxt
                     text: "Ctrl+Z"
-                    color: Color.popups.text || Color.text
+                    color: Commons.Color.popups.text || Commons.Color.text
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -345,7 +346,7 @@ Rectangle {
                 }
                 Text {
                   text: "Undo"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter
@@ -361,13 +362,13 @@ Rectangle {
                   height: Style.space(16)
                   width: Math.max(Style.space(16), ctrlSTxtImg.implicitWidth + Style.space(8))
                   radius: Style.space(3)
-                  color: Util.alpha(Color.popups.text || Color.text, 0.07)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.07)
                   border.width: 1
-                  border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
+                  border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
                   Text {
                     id: ctrlSTxtImg
                     text: "Ctrl+S"
-                    color: Color.popups.text || Color.text
+                    color: Commons.Color.popups.text || Commons.Color.text
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -376,7 +377,7 @@ Rectangle {
                 }
                 Text {
                   text: "Save"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter
@@ -392,13 +393,13 @@ Rectangle {
                   height: Style.space(16)
                   width: Math.max(Style.space(16), ctrlCTxtImg.implicitWidth + Style.space(8))
                   radius: Style.space(3)
-                  color: Util.alpha(Color.popups.text || Color.text, 0.07)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.07)
                   border.width: 1
-                  border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
+                  border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
                   Text {
                     id: ctrlCTxtImg
                     text: "Ctrl+C"
-                    color: Color.popups.text || Color.text
+                    color: Commons.Color.popups.text || Commons.Color.text
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -407,7 +408,7 @@ Rectangle {
                 }
                 Text {
                   text: "Copy"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter
@@ -423,13 +424,13 @@ Rectangle {
                   height: Style.space(16)
                   width: Math.max(Style.space(16), imgEscTxt.implicitWidth + Style.space(8))
                   radius: Style.space(3)
-                  color: Util.alpha(Color.popups.text || Color.text, 0.07)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.07)
                   border.width: 1
-                  border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
+                  border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
                   Text {
                     id: imgEscTxt
                     text: "Esc"
-                    color: Color.popups.text || Color.text
+                    color: Commons.Color.popups.text || Commons.Color.text
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -438,7 +439,7 @@ Rectangle {
                 }
                 Text {
                   text: "Close"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter

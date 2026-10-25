@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "lib/ClipboardHistory.js" as ClipboardHistory
 
@@ -10,7 +11,7 @@ Rectangle {
   id: root
   visible: false
   anchors.fill: parent
-  color: Util.alpha(Color.popups.background || Color.background || "#1e1e2e", 0.98)
+  color: Util.alpha(Commons.Color.popups.background || Commons.Color.background || "#1e1e2e", 0.98)
   radius: Style.cornerRadius
   z: 120
   clip: true
@@ -140,9 +141,9 @@ Rectangle {
       Layout.fillWidth: true
       Layout.preferredHeight: Style.space(40)
       Layout.fillHeight: false
-      color: Util.alpha(Color.popups.text || Color.text, 0.04)
+      color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.04)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.2)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.2)
 
       RowLayout {
         anchors.fill: parent
@@ -156,11 +157,11 @@ Rectangle {
 
           Rectangle {
             width: Style.space(26); height: Style.space(26); radius: Style.space(6)
-            color: Util.alpha(Color.accent, 0.15)
-            border.width: 1; border.color: Util.alpha(Color.accent, 0.3)
+            color: Util.alpha(Commons.Color.accent, 0.15)
+            border.width: 1; border.color: Util.alpha(Commons.Color.accent, 0.3)
             Text {
               text: "󰦪"
-              color: Color.accent
+              color: Commons.Color.accent
               font.family: Style.font.menuFamily
               font.pixelSize: Style.font.heading
               anchors.centerIn: parent
@@ -172,14 +173,14 @@ Rectangle {
             spacing: 0
             Text {
               text: "Revision History & Diff Viewer"
-              color: Color.popups.text || Color.text
+              color: Commons.Color.popups.text || Commons.Color.text
               font.family: Style.font.menuFamily
               font.pixelSize: Style.font.body
               font.bold: true
             }
             Text {
               text: root.revisions.length > 0 ? ("Comparing current clip with revision " + (root.selectedRevIndex + 1) + " of " + root.revisions.length) : "No revisions recorded"
-              color: Util.alpha(Color.popups.text || Color.text, 0.55)
+              color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.55)
               font.family: Style.font.menuFamily
               font.pixelSize: Style.font.caption
             }
@@ -191,12 +192,12 @@ Rectangle {
         // Close Button
         Rectangle {
           width: Style.space(26); height: Style.space(26); radius: Style.space(5)
-          color: closeMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.15) : Util.alpha(Color.popups.text || Color.text, 0.08)
+          color: closeMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)
           border.width: 1
-          border.color: closeMouse.containsMouse ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.12)
+          border.color: closeMouse.containsMouse ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
           Text {
             text: "✕"
-            color: closeMouse.containsMouse ? Color.accent : (Color.popups.text || Color.text)
+            color: closeMouse.containsMouse ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
             font.family: Style.font.menuFamily
             font.pixelSize: Style.font.caption
             anchors.centerIn: parent
@@ -227,9 +228,9 @@ Rectangle {
           Layout.preferredHeight: Style.space(36)
           Layout.fillHeight: false
           radius: 0
-          color: Util.alpha(Color.popups.text || Color.text, 0.03)
+          color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.03)
           border.width: 1
-          border.color: Util.alpha(Color.popups.border || Color.border, 0.25)
+          border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
           clip: true
 
           RowLayout {
@@ -258,9 +259,9 @@ Rectangle {
                     required property var modelData
                     width: Style.space(120); height: Style.space(26)
                     radius: Style.space(4)
-                    color: root.selectedRevIndex === index ? Color.accent : (revMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.08) : Util.alpha(Color.popups.text || Color.text, 0.03))
+                    color: root.selectedRevIndex === index ? Commons.Color.accent : (revMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.03))
                     border.width: 1
-                    border.color: root.selectedRevIndex === index ? Color.accent : Util.alpha(Color.popups.text || Color.text, 0.1)
+                    border.color: root.selectedRevIndex === index ? Commons.Color.accent : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.1)
 
                     RowLayout {
                       anchors.fill: parent
@@ -269,7 +270,7 @@ Rectangle {
 
                       Text {
                         text: "Rev " + (parent.parent.index + 1)
-                        color: root.selectedRevIndex === parent.parent.index ? "#ffffff" : (Color.popups.text || Color.text)
+                        color: root.selectedRevIndex === parent.parent.index ? "#ffffff" : (Commons.Color.popups.text || Commons.Color.text)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(8)
                         font.bold: root.selectedRevIndex === parent.parent.index
@@ -277,7 +278,7 @@ Rectangle {
 
                       Text {
                         text: String(parent.parent.modelData.diffSummary || "")
-                        color: root.selectedRevIndex === parent.parent.index ? Util.alpha("#ffffff", 0.85) : Util.alpha(Color.popups.text || Color.text, 0.5)
+                        color: root.selectedRevIndex === parent.parent.index ? Util.alpha("#ffffff", 0.85) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                         font.family: Style.font.fixedFamily || "monospace"
                         font.pixelSize: Style.space(7.5)
                         Layout.fillWidth: true
@@ -338,7 +339,7 @@ Rectangle {
           radius: 0
           color: "transparent"
           border.width: 1
-          border.color: Util.alpha(Color.popups.border || Color.border, 0.25)
+          border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
           clip: true
 
           ListView {
@@ -365,7 +366,7 @@ Rectangle {
                 Text {
                   Layout.preferredWidth: Style.space(16)
                   text: parent.parent.modelData.type === "add" ? "+" : (parent.parent.modelData.type === "delete" ? "-" : " ")
-                  color: parent.parent.modelData.type === "add" ? "#22C55E" : (parent.parent.modelData.type === "delete" ? "#EF4444" : Util.alpha(Color.popups.text || Color.text, 0.3))
+                  color: parent.parent.modelData.type === "add" ? "#22C55E" : (parent.parent.modelData.type === "delete" ? "#EF4444" : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.3))
                   font.family: Style.font.fixedFamily || "monospace"
                   font.pixelSize: Style.space(8.5)
                   font.bold: true
@@ -376,7 +377,7 @@ Rectangle {
                   Layout.preferredWidth: Style.space(24)
                   horizontalAlignment: Text.AlignRight
                   text: parent.parent.modelData.lineNumOld ? String(parent.parent.modelData.lineNumOld) : ""
-                  color: Util.alpha(Color.popups.text || Color.text, 0.3)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.3)
                   font.family: Style.font.fixedFamily || "monospace"
                   font.pixelSize: Style.space(7.5)
                 }
@@ -386,7 +387,7 @@ Rectangle {
                   Layout.preferredWidth: Style.space(24)
                   horizontalAlignment: Text.AlignRight
                   text: parent.parent.modelData.lineNumNew ? String(parent.parent.modelData.lineNumNew) : ""
-                  color: Util.alpha(Color.popups.text || Color.text, 0.3)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.3)
                   font.family: Style.font.fixedFamily || "monospace"
                   font.pixelSize: Style.space(7.5)
                 }
@@ -396,7 +397,7 @@ Rectangle {
                   id: diffText
                   Layout.fillWidth: true
                   text: parent.parent.modelData.line || ""
-                  color: parent.parent.modelData.type === "add" ? "#4ADE80" : (parent.parent.modelData.type === "delete" ? "#F87171" : (Color.popups.text || Color.text))
+                  color: parent.parent.modelData.type === "add" ? "#4ADE80" : (parent.parent.modelData.type === "delete" ? "#F87171" : (Commons.Color.popups.text || Commons.Color.text))
                   font.family: Style.font.fixedFamily || "monospace"
                   font.pixelSize: Style.space(8.5)
                   font.strikeout: parent.parent.modelData.type === "delete"
@@ -418,7 +419,7 @@ Rectangle {
 
             Text {
               text: "󰁯"
-              color: Util.alpha(Color.popups.text || Color.text, 0.25)
+              color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.25)
               font.family: Style.font.menuFamily
               font.pixelSize: Style.space(28)
               anchors.horizontalCenter: parent.horizontalCenter
@@ -426,7 +427,7 @@ Rectangle {
 
             Text {
               text: "No differences between current clip and selected revision"
-              color: Util.alpha(Color.popups.text || Color.text, 0.45)
+              color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.45)
               font.family: Style.font.menuFamily
               font.pixelSize: Style.space(8.5)
               anchors.horizontalCenter: parent.horizontalCenter
@@ -443,9 +444,9 @@ Rectangle {
       Layout.fillWidth: true
       Layout.preferredHeight: Style.space(59)
       Layout.fillHeight: false
-      color: Util.alpha(Color.popups.background || Color.background, 0.98)
+      color: Util.alpha(Commons.Color.popups.background || Commons.Color.background, 0.98)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.4)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
 
       ColumnLayout {
         anchors.fill: parent
@@ -476,7 +477,7 @@ Rectangle {
                 width: restoreTxt.implicitWidth + Style.space(16)
                 height: Style.space(24)
                 radius: Style.space(4)
-                color: restoreMouse.containsMouse ? Qt.lighter(Color.accent, 1.1) : Color.accent
+                color: restoreMouse.containsMouse ? Qt.lighter(Commons.Color.accent, 1.1) : Commons.Color.accent
 
                 Row {
                   id: restoreTxt
@@ -514,8 +515,8 @@ Rectangle {
                 width: copyTxt.implicitWidth + Style.space(16)
                 height: Style.space(24)
                 radius: Style.space(4)
-                color: copyMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.06)
-                border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.6)
+                color: copyMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.06)
+                border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.6)
 
                 Row {
                   id: copyTxt
@@ -528,7 +529,7 @@ Rectangle {
                   }
                   Text {
                     text: "Copy Revision"
-                    color: Color.popups.text || Color.text
+                    color: Commons.Color.popups.text || Commons.Color.text
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -555,7 +556,7 @@ Rectangle {
                 radius: Style.space(4)
                 color: delMouse.containsMouse ? Util.alpha("#EF4444", 0.18) : "transparent"
                 border.width: 1
-                border.color: delMouse.containsMouse ? "#EF4444" : Util.alpha(Color.popups.text || Color.text, 0.15)
+                border.color: delMouse.containsMouse ? "#EF4444" : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15)
 
                 Row {
                   id: delTxt
@@ -568,7 +569,7 @@ Rectangle {
                   }
                   Text {
                     text: "Delete Revision"
-                    color: delMouse.containsMouse ? "#EF4444" : Util.alpha(Color.popups.text || Color.text, 0.7)
+                    color: delMouse.containsMouse ? "#EF4444" : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.7)
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -603,17 +604,17 @@ Rectangle {
                 height: Style.space(22)
                 width: Math.min(parent.width - Style.space(10), fbRow.implicitWidth + Style.space(16))
                 radius: Style.space(3)
-                color: Util.alpha(Color.accent, 0.2)
-                border.width: 1; border.color: Color.accent
+                color: Util.alpha(Commons.Color.accent, 0.2)
+                border.width: 1; border.color: Commons.Color.accent
 
                 Row {
                   id: fbRow
                   anchors.centerIn: parent
                   spacing: Style.space(4)
-                  Text { text: "✓"; color: Color.accent; font.pixelSize: Style.space(8.5); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
+                  Text { text: "✓"; color: Commons.Color.accent; font.pixelSize: Style.space(8.5); font.bold: true; anchors.verticalCenter: parent.verticalCenter }
                   Text {
                     text: root.feedbackMsg
-                    color: Color.accent
+                    color: Commons.Color.accent
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -633,12 +634,12 @@ Rectangle {
                 width: Style.space(68)
                 height: Style.space(24)
                 radius: Style.space(4)
-                color: doneMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.15) : Util.alpha(Color.popups.text || Color.text, 0.08)
-                border.width: 1; border.color: Util.alpha(Color.popups.border || Color.border, 0.6)
+                color: doneMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.15) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08)
+                border.width: 1; border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.6)
 
                 Text {
                   text: "Done"
-                  color: Color.popups.text || Color.text
+                  color: Commons.Color.popups.text || Commons.Color.text
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8.5)
                   anchors.centerIn: parent
@@ -661,7 +662,7 @@ Rectangle {
           Layout.fillWidth: true
           Layout.preferredHeight: 1
           Layout.fillHeight: false
-          color: Util.alpha(Color.popups.border || Color.border, 0.3)
+          color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
         }
 
         // -------------------------------------------------------------
@@ -685,14 +686,14 @@ Rectangle {
 
               Text {
                 text: root.revisions.length > 0 ? ("Rev " + (root.selectedRevIndex + 1) + " of " + root.revisions.length) : "No revisions"
-                color: Util.alpha(Color.popups.text || Color.text, 0.65)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.65)
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(7.5)
               }
 
               Text {
                 text: "•  +" + root.addedCount + " / -" + root.deletedCount
-                color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.space(7.5)
               }
@@ -715,13 +716,13 @@ Rectangle {
                   height: Style.space(16)
                   width: Math.max(Style.space(16), arrowTxt.implicitWidth + Style.space(8))
                   radius: Style.space(3)
-                  color: Util.alpha(Color.popups.text || Color.text, 0.07)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.07)
                   border.width: 1
-                  border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
+                  border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
                   Text {
                     id: arrowTxt
                     text: "←/→"
-                    color: Color.popups.text || Color.text
+                    color: Commons.Color.popups.text || Commons.Color.text
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -730,7 +731,7 @@ Rectangle {
                 }
                 Text {
                   text: "Switch"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter
@@ -746,13 +747,13 @@ Rectangle {
                   height: Style.space(16)
                   width: Math.max(Style.space(16), restoreKeyTxt.implicitWidth + Style.space(8))
                   radius: Style.space(3)
-                  color: Util.alpha(Color.popups.text || Color.text, 0.07)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.07)
                   border.width: 1
-                  border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
+                  border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
                   Text {
                     id: restoreKeyTxt
                     text: "Ctrl+↵"
-                    color: Color.popups.text || Color.text
+                    color: Commons.Color.popups.text || Commons.Color.text
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -761,7 +762,7 @@ Rectangle {
                 }
                 Text {
                   text: "Restore"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter
@@ -777,13 +778,13 @@ Rectangle {
                   height: Style.space(16)
                   width: Math.max(Style.space(16), copyKeyTxt.implicitWidth + Style.space(8))
                   radius: Style.space(3)
-                  color: Util.alpha(Color.popups.text || Color.text, 0.07)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.07)
                   border.width: 1
-                  border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
+                  border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
                   Text {
                     id: copyKeyTxt
                     text: "Ctrl+C"
-                    color: Color.popups.text || Color.text
+                    color: Commons.Color.popups.text || Commons.Color.text
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -792,7 +793,7 @@ Rectangle {
                 }
                 Text {
                   text: "Copy"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter
@@ -808,13 +809,13 @@ Rectangle {
                   height: Style.space(16)
                   width: Math.max(Style.space(16), diffEscTxt.implicitWidth + Style.space(8))
                   radius: Style.space(3)
-                  color: Util.alpha(Color.popups.text || Color.text, 0.07)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.07)
                   border.width: 1
-                  border.color: Util.alpha(Color.popups.text || Color.text, 0.12)
+                  border.color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12)
                   Text {
                     id: diffEscTxt
                     text: "Esc"
-                    color: Color.popups.text || Color.text
+                    color: Commons.Color.popups.text || Commons.Color.text
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.space(8)
                     font.bold: true
@@ -823,7 +824,7 @@ Rectangle {
                 }
                 Text {
                   text: "Close"
-                  color: Util.alpha(Color.popups.text || Color.text, 0.5)
+                  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.5)
                   font.family: Style.font.menuFamily
                   font.pixelSize: Style.space(8)
                   anchors.verticalCenter: parent.verticalCenter

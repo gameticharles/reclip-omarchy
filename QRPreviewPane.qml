@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -115,7 +116,7 @@ Item {
 
                   Text {
                     text: root.generationError
-                    color: Color.popups.text || Color.text
+                    color: Commons.Color.popups.text || Commons.Color.text
                     font.family: Style.font.fixedFamily || "monospace"
                     font.pixelSize: Style.space(7.5)
                     wrapMode: Text.WrapAnywhere
@@ -133,9 +134,9 @@ Item {
               Layout.preferredHeight: Style.space(24)
               Layout.fillHeight: false
               radius: 0
-              color: Util.alpha(Color.popups.text || Color.text, 0.035)
+              color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.035)
               border.width: 1
-              border.color: Util.alpha(Color.popups.border || Color.border, 0.25)
+              border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
               visible: !root.isGenerating && root.textToEncode.trim().length > 0 && root.generationError.length === 0
 
               RowLayout {
@@ -173,7 +174,7 @@ Item {
                       }
                       Text {
                         text: root.contrastRatio + ":1"
-                        color: Color.popups.text || Color.text
+                        color: Commons.Color.popups.text || Commons.Color.text
                         font.family: "monospace"
                         font.pixelSize: Style.space(7.2)
                         anchors.verticalCenter: parent.verticalCenter
@@ -237,11 +238,11 @@ Item {
                     width: verifyBadgeRow.implicitWidth + Style.space(10)
                     radius: 0
                     color: verifyProc.running
-                           ? Util.alpha(Color.accent, 0.15)
+                           ? Util.alpha(Commons.Color.accent, 0.15)
                            : (root.isVerifiedScannable ? Util.alpha("#10B981", 0.15) : Util.alpha("#EF4444", 0.15))
                     border.width: 1
                     border.color: verifyProc.running
-                                  ? Color.accent
+                                  ? Commons.Color.accent
                                   : (root.isVerifiedScannable ? "#10B981" : "#EF4444")
                     anchors.verticalCenter: parent.verticalCenter
 
@@ -251,7 +252,7 @@ Item {
                       spacing: Style.space(4)
                       Text {
                         text: verifyProc.running ? "󰑮" : (root.isVerifiedScannable ? "✓" : "⚠")
-                        color: verifyProc.running ? Color.accent : (root.isVerifiedScannable ? "#10B981" : "#EF4444")
+                        color: verifyProc.running ? Commons.Color.accent : (root.isVerifiedScannable ? "#10B981" : "#EF4444")
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(7.2)
                         font.bold: true
@@ -259,7 +260,7 @@ Item {
                       }
                       Text {
                         text: verifyProc.running ? "Verifying..." : (root.isVerifiedScannable ? "Scannable" : "Scan Warning")
-                        color: verifyProc.running ? Color.accent : (root.isVerifiedScannable ? "#10B981" : "#EF4444")
+                        color: verifyProc.running ? Commons.Color.accent : (root.isVerifiedScannable ? "#10B981" : "#EF4444")
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(7.2)
                         font.bold: true
@@ -298,15 +299,15 @@ Item {
                     // Play / Pause Stream Button
                     Rectangle {
                       width: Style.space(20); height: Style.space(18); radius: 0
-                      color: root.seriesAutoPlay ? Color.accent : (playM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05))
+                      color: root.seriesAutoPlay ? Commons.Color.accent : (playM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05))
                       border.width: 1
-                      border.color: root.seriesAutoPlay ? Color.accent : Util.alpha(Color.popups.border || Color.border, 0.4)
+                      border.color: root.seriesAutoPlay ? Commons.Color.accent : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
                       anchors.verticalCenter: parent.verticalCenter
 
                       Text {
                         anchors.centerIn: parent
                         text: root.seriesAutoPlay ? "󰏤" : "󰐊"
-                        color: root.seriesAutoPlay ? (Color.buttonText || "#000000") : (Color.popups.text || Color.text)
+                        color: root.seriesAutoPlay ? (Commons.Color.buttonText || "#000000") : (Commons.Color.popups.text || Commons.Color.text)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(8)
                       }
@@ -324,15 +325,15 @@ Item {
                     // Prev Button
                     Rectangle {
                       width: Style.space(18); height: Style.space(18); radius: 0
-                      color: prevM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05)
+                      color: prevM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
                       border.width: 1
-                      border.color: Util.alpha(Color.popups.border || Color.border, 0.4)
+                      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
                       anchors.verticalCenter: parent.verticalCenter
 
                       Text {
                         anchors.centerIn: parent
                         text: "◀"
-                        color: Color.popups.text || Color.text
+                        color: Commons.Color.popups.text || Commons.Color.text
                         font.pixelSize: Style.space(7)
                       }
                       MouseArea {
@@ -351,9 +352,9 @@ Item {
                       height: Style.space(18)
                       width: partText.implicitWidth + Style.space(10)
                       radius: 0
-                      color: Util.alpha(Color.accent, 0.15)
+                      color: Util.alpha(Commons.Color.accent, 0.15)
                       border.width: 1
-                      border.color: Util.alpha(Color.accent, 0.4)
+                      border.color: Util.alpha(Commons.Color.accent, 0.4)
                       anchors.verticalCenter: parent.verticalCenter
 
                       Row {
@@ -361,7 +362,7 @@ Item {
                         spacing: Style.space(3)
                         Text {
                           text: "󰄲"
-                          color: Color.accent
+                          color: Commons.Color.accent
                           font.family: Style.font.menuFamily
                           font.pixelSize: Style.space(7)
                           anchors.verticalCenter: parent.verticalCenter
@@ -369,7 +370,7 @@ Item {
                         Text {
                           id: partText
                           text: "Part " + root.currentSeriesIndex + " / " + root.totalSeriesParts
-                          color: Color.popups.text || Color.text
+                          color: Commons.Color.popups.text || Commons.Color.text
                           font.family: Style.font.menuFamily
                           font.pixelSize: Style.space(7)
                           font.bold: true
@@ -381,15 +382,15 @@ Item {
                     // Next Button
                     Rectangle {
                       width: Style.space(18); height: Style.space(18); radius: 0
-                      color: nextM.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.12) : Util.alpha(Color.popups.text || Color.text, 0.05)
+                      color: nextM.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.12) : Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
                       border.width: 1
-                      border.color: Util.alpha(Color.popups.border || Color.border, 0.4)
+                      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
                       anchors.verticalCenter: parent.verticalCenter
 
                       Text {
                         anchors.centerIn: parent
                         text: "▶"
-                        color: Color.popups.text || Color.text
+                        color: Commons.Color.popups.text || Commons.Color.text
                         font.pixelSize: Style.space(7)
                       }
                       MouseArea {
@@ -410,9 +411,9 @@ Item {
                     height: Style.space(18)
                     width: singleSpecRow.implicitWidth + Style.space(10)
                     radius: 0
-                    color: Util.alpha(Color.popups.text || Color.text, 0.05)
+                    color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
                     border.width: 1
-                    border.color: Util.alpha(Color.popups.border || Color.border, 0.25)
+                    border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.25)
                     anchors.verticalCenter: parent.verticalCenter
 
                     Row {
@@ -422,7 +423,7 @@ Item {
 
                       Text {
                         text: "󰄲 V" + root.detectedVersion + " (" + root.matrixSize + "×" + root.matrixSize + ")"
-                        color: Util.alpha(Color.popups.text || Color.text, 0.75)
+                        color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.75)
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(7)
                         font.bold: true
@@ -430,7 +431,7 @@ Item {
                       }
                       Text {
                         text: "• " + root.eccLevel
-                        color: Color.accent
+                        color: Commons.Color.accent
                         font.family: Style.font.menuFamily
                         font.pixelSize: Style.space(7)
                         font.bold: true

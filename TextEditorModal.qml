@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "lib/ClipboardHistory.js" as ClipboardHistory
 import "lib/SnippetLibrary.js" as SnippetLib
@@ -13,7 +14,7 @@ Rectangle {
   id: root
   visible: false
   anchors.fill: parent
-  color: Util.alpha(Color.popups.background || Color.background || "#1e1e2e", 0.98)
+  color: Util.alpha(Commons.Color.popups.background || Commons.Color.background || "#1e1e2e", 0.98)
   radius: Style.cornerRadius
   z: 110
 
@@ -153,9 +154,9 @@ Rectangle {
   onWrapEditorTextChanged: root.schedulePreviewUpdate()
 
   readonly property bool isModified: editorContent !== originalContent
-  readonly property color bgCol: Color.popups.background || Color.background || "#1e1e2e"
-  readonly property color fgCol: Color.popups.text || Color.text || "#cdd6f4"
-  readonly property color borderCol: Color.popups.border || Color.border || "#313244"
+  readonly property color bgCol: Commons.Color.popups.background || Commons.Color.background || "#1e1e2e"
+  readonly property color fgCol: Commons.Color.popups.text || Commons.Color.text || "#cdd6f4"
+  readonly property color borderCol: Commons.Color.popups.border || Commons.Color.border || "#313244"
   readonly property string fontFamily: Style.font.family
 
   Timer {
@@ -589,7 +590,7 @@ Rectangle {
 
     if (root.editorContentMode === "code") {
       var hlCode = Syntax.highlight(text, root.codeLanguage || "javascript")
-      return "<div style=\"background-color: rgba(0,0,0,0.35); border: 1px solid " + Util.alpha(root.borderCol, 0.6) + "; border-radius: 6px; padding: 10px 12px; margin: 8px 0; font-family:" + root.editorFontFamily + "; font-size:" + Style.space(root.editorFontSize) + "px; white-space: pre-wrap;\"><div style=\"font-size:9px; font-weight:bold; color:" + Color.accent + "; text-transform:uppercase; margin-bottom:6px; letter-spacing:1px;\">" + (root.codeLanguage || "code") + "</div>" + hlCode + "</div>"
+      return "<div style=\"background-color: rgba(0,0,0,0.35); border: 1px solid " + Util.alpha(root.borderCol, 0.6) + "; border-radius: 6px; padding: 10px 12px; margin: 8px 0; font-family:" + root.editorFontFamily + "; font-size:" + Style.space(root.editorFontSize) + "px; white-space: pre-wrap;\"><div style=\"font-size:9px; font-weight:bold; color:" + Commons.Color.accent + "; text-transform:uppercase; margin-bottom:6px; letter-spacing:1px;\">" + (root.codeLanguage || "code") + "</div>" + hlCode + "</div>"
     }
 
     if (root.editorContentMode === "rich") {
@@ -655,11 +656,11 @@ Rectangle {
     function formatInlinePreview(str) {
       if (!str) return ""
       var s = Syntax.escapeHtml(str)
-      s = s.replace(/(`)([^`]+)(`)/g, "<code style=\"background-color: rgba(255,255,255,0.08); color: " + Color.accent + "; padding: 1px 4px; border-radius: 3px; font-family:" + root.editorFontFamily + ";\">$2</code>")
+      s = s.replace(/(`)([^`]+)(`)/g, "<code style=\"background-color: rgba(255,255,255,0.08); color: " + Commons.Color.accent + "; padding: 1px 4px; border-radius: 3px; font-family:" + root.editorFontFamily + ";\">$2</code>")
       s = s.replace(/(\*\*|__)(.+?)\1/g, "<b>$2</b>")
       s = s.replace(/(^|[^*_])(\*|_)(?!\2)(.+?)\2/g, "$1<i>$3</i>")
       s = s.replace(/~~([^~]+)~~/g, "<s>$1</s>")
-      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href=\"$2\" style=\"color:" + Color.accent + "; text-decoration: underline;\">$1</a>")
+      s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a href=\"$2\" style=\"color:" + Commons.Color.accent + "; text-decoration: underline;\">$1</a>")
       return s
     }
 
@@ -678,7 +679,7 @@ Rectangle {
           inCodeBlock = false
           var rawCode = codeBuffer.join("\n")
           var highlighted = Syntax.highlight(rawCode, codeLang || "javascript")
-          var badge = codeLang ? ("<div style=\"font-size:9px; font-weight:bold; color:" + Color.accent + "; text-transform:uppercase; letter-spacing:1px; border-bottom:1px solid " + Util.alpha(root.borderCol, 0.4) + "; padding-bottom:4px; margin-bottom:6px;\">" + codeLang + "</div>") : ""
+          var badge = codeLang ? ("<div style=\"font-size:9px; font-weight:bold; color:" + Commons.Color.accent + "; text-transform:uppercase; letter-spacing:1px; border-bottom:1px solid " + Util.alpha(root.borderCol, 0.4) + "; padding-bottom:4px; margin-bottom:6px;\">" + codeLang + "</div>") : ""
           html.push("<div style=\"background-color: rgba(0,0,0,0.35); border: 1px solid " + Util.alpha(root.borderCol, 0.6) + "; border-radius: 6px; padding: 10px 12px; margin: 10px 0; font-family:" + root.editorFontFamily + "; font-size:" + Style.space(root.editorFontSize) + "px;\">" + badge + "<div style=\"white-space: pre-wrap;\">" + highlighted + "</div></div>")
           codeBuffer = []
           codeLang = ""
@@ -717,7 +718,7 @@ Rectangle {
       }
       if (trimmed.startsWith("### ")) {
         flushList()
-        html.push("<h3 style=\"color:" + Color.accent + "; font-size: 12px; font-weight: bold; margin: 10px 0 4px 0;\">" + formatInlinePreview(trimmed.slice(4)) + "</h3>")
+        html.push("<h3 style=\"color:" + Commons.Color.accent + "; font-size: 12px; font-weight: bold; margin: 10px 0 4px 0;\">" + formatInlinePreview(trimmed.slice(4)) + "</h3>")
         continue
       }
       if (trimmed.startsWith("#### ")) {
@@ -728,19 +729,19 @@ Rectangle {
 
       if (trimmed.startsWith("- [ ] ") || trimmed.startsWith("* [ ] ")) {
         flushList()
-        html.push("<div style=\"margin: 3px 0; color:" + root.fgCol + ";\"><span style=\"font-family:" + root.editorFontFamily + "; color:" + Color.accent + "; font-size: 11px;\">☐</span> " + formatInlinePreview(trimmed.slice(6)) + "</div>")
+        html.push("<div style=\"margin: 3px 0; color:" + root.fgCol + ";\"><span style=\"font-family:" + root.editorFontFamily + "; color:" + Commons.Color.accent + "; font-size: 11px;\">☐</span> " + formatInlinePreview(trimmed.slice(6)) + "</div>")
         continue
       }
       if (trimmed.startsWith("- [x] ") || trimmed.startsWith("- [X] ") || trimmed.startsWith("* [x] ") || trimmed.startsWith("* [X] ")) {
         flushList()
-        html.push("<div style=\"margin: 3px 0; color:" + Util.alpha(root.fgCol, 0.6) + ";\"><span style=\"font-family:" + root.editorFontFamily + "; color:" + Color.accent + "; font-size: 11px;\">☑</span> <span style=\"text-decoration: line-through;\">" + formatInlinePreview(trimmed.slice(6)) + "</span></div>")
+        html.push("<div style=\"margin: 3px 0; color:" + Util.alpha(root.fgCol, 0.6) + ";\"><span style=\"font-family:" + root.editorFontFamily + "; color:" + Commons.Color.accent + "; font-size: 11px;\">☑</span> <span style=\"text-decoration: line-through;\">" + formatInlinePreview(trimmed.slice(6)) + "</span></div>")
         continue
       }
 
       if (trimmed.startsWith(">")) {
         flushList()
         var bqText = trimmed.replace(/^>\s*/, "")
-        html.push("<div style=\"border-left: 3px solid " + Color.accent + "; padding-left: 10px; margin: 6px 0; color:" + Util.alpha(root.fgCol, 0.8) + "; font-style: italic;\">" + formatInlinePreview(bqText) + "</div>")
+        html.push("<div style=\"border-left: 3px solid " + Commons.Color.accent + "; padding-left: 10px; margin: 6px 0; color:" + Util.alpha(root.fgCol, 0.8) + "; font-style: italic;\">" + formatInlinePreview(bqText) + "</div>")
         continue
       }
 
@@ -1635,9 +1636,9 @@ Rectangle {
     Rectangle {
       Layout.fillWidth: true
       Layout.preferredHeight: Style.space(40)
-      color: Util.alpha(Color.popups.background || Color.background, 0.98)
+      color: Util.alpha(Commons.Color.popups.background || Commons.Color.background, 0.98)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.4)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
 
       RowLayout {
         anchors.fill: parent
@@ -1675,15 +1676,15 @@ Rectangle {
             height: Style.space(18)
             width: badgeText.implicitWidth + Style.space(8)
             radius: Style.space(3)
-            color: root.targetType === "snippet" ? Util.alpha("#A855F7", 0.2) : Util.alpha(Color.accent, 0.2)
+            color: root.targetType === "snippet" ? Util.alpha("#A855F7", 0.2) : Util.alpha(Commons.Color.accent, 0.2)
             border.width: 1
-            border.color: root.targetType === "snippet" ? Util.alpha("#A855F7", 0.5) : Util.alpha(Color.accent, 0.5)
+            border.color: root.targetType === "snippet" ? Util.alpha("#A855F7", 0.5) : Util.alpha(Commons.Color.accent, 0.5)
             Layout.alignment: Qt.AlignVCenter
 
             Text {
               id: badgeText
               text: root.targetType === "snippet" ? "SNIPPET" : "CLIP"
-              color: root.targetType === "snippet" ? "#C084FC" : Color.accent
+              color: root.targetType === "snippet" ? "#C084FC" : Commons.Color.accent
               font.family: root.fontFamily
               font.pixelSize: Style.space(8)
               font.bold: true
@@ -1812,7 +1813,7 @@ Rectangle {
               width: Style.space(28)
               height: Style.space(26)
               radius: Style.space(5)
-              color: root.viewMode === "split" ? Color.accent : (splitMouse.containsMouse ? Util.alpha(root.fgCol, 0.12) : "transparent")
+              color: root.viewMode === "split" ? Commons.Color.accent : (splitMouse.containsMouse ? Util.alpha(root.fgCol, 0.12) : "transparent")
 
               Text {
                 text: "↕️"
@@ -1839,7 +1840,7 @@ Rectangle {
               width: Style.space(28)
               height: Style.space(26)
               radius: Style.space(5)
-              color: root.viewMode === "edit" ? Color.accent : (editMouse.containsMouse ? Util.alpha(root.fgCol, 0.12) : "transparent")
+              color: root.viewMode === "edit" ? Commons.Color.accent : (editMouse.containsMouse ? Util.alpha(root.fgCol, 0.12) : "transparent")
 
               Text {
                 text: "📝"
@@ -1866,7 +1867,7 @@ Rectangle {
               width: Style.space(28)
               height: Style.space(26)
               radius: Style.space(5)
-              color: root.viewMode === "preview" ? Color.accent : (previewMouse.containsMouse ? Util.alpha(root.fgCol, 0.12) : "transparent")
+              color: root.viewMode === "preview" ? Commons.Color.accent : (previewMouse.containsMouse ? Util.alpha(root.fgCol, 0.12) : "transparent")
 
               Text {
                 text: "👁️"
@@ -1975,7 +1976,7 @@ Rectangle {
       Layout.preferredHeight: Style.space(32)
       color: Util.alpha(root.fgCol, 0.03)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
       RowLayout {
         anchors.fill: parent
@@ -1997,7 +1998,7 @@ Rectangle {
           radius: Style.space(3)
           color: Util.alpha(root.fgCol, 0.06)
           border.width: 1
-          border.color: titleField.activeFocus ? Color.accent : Util.alpha(root.borderCol, 0.4)
+          border.color: titleField.activeFocus ? Commons.Color.accent : Util.alpha(root.borderCol, 0.4)
 
           TextInput {
             id: titleField
@@ -2025,7 +2026,7 @@ Rectangle {
           radius: Style.space(3)
           color: Util.alpha(root.fgCol, 0.06)
           border.width: 1
-          border.color: langField.activeFocus ? Color.accent : Util.alpha(root.borderCol, 0.4)
+          border.color: langField.activeFocus ? Commons.Color.accent : Util.alpha(root.borderCol, 0.4)
 
           TextInput {
             id: langField
@@ -2053,7 +2054,7 @@ Rectangle {
           radius: Style.space(3)
           color: Util.alpha(root.fgCol, 0.06)
           border.width: 1
-          border.color: folderField.activeFocus ? Color.accent : Util.alpha(root.borderCol, 0.4)
+          border.color: folderField.activeFocus ? Commons.Color.accent : Util.alpha(root.borderCol, 0.4)
 
           TextInput {
             id: folderField
@@ -2077,9 +2078,9 @@ Rectangle {
       visible: root.searchOpen
       Layout.fillWidth: true
       Layout.preferredHeight: Style.space(32)
-      color: Util.alpha(Color.accent, 0.08)
+      color: Util.alpha(Commons.Color.accent, 0.08)
       border.width: 1
-      border.color: Util.alpha(Color.accent, 0.3)
+      border.color: Util.alpha(Commons.Color.accent, 0.3)
 
       RowLayout {
         anchors.fill: parent
@@ -2099,7 +2100,7 @@ Rectangle {
           radius: Style.space(3)
           color: Util.alpha(root.fgCol, 0.08)
           border.width: 1
-          border.color: searchInputField.activeFocus ? Color.accent : Util.alpha(root.borderCol, 0.5)
+          border.color: searchInputField.activeFocus ? Commons.Color.accent : Util.alpha(root.borderCol, 0.5)
 
           TextInput {
             id: searchInputField
@@ -2120,7 +2121,7 @@ Rectangle {
         // Match Count Text
         Text {
           text: root.searchMatches.length > 0 ? ((root.searchCurrentMatchIdx + 1) + "/" + root.searchMatches.length) : (root.searchQuery ? "0 found" : "")
-          color: root.searchMatches.length > 0 ? Color.accent : Util.alpha(root.fgCol, 0.5)
+          color: root.searchMatches.length > 0 ? Commons.Color.accent : Util.alpha(root.fgCol, 0.5)
           font.family: "monospace"
           font.pixelSize: Style.space(8.5)
           font.bold: true
@@ -2166,12 +2167,12 @@ Rectangle {
           width: Style.space(24)
           height: Style.space(22)
           radius: Style.space(3)
-          color: root.searchMatchCase ? Util.alpha(Color.accent, 0.3) : (caseMouse.containsMouse ? Util.alpha(root.fgCol, 0.15) : Util.alpha(root.fgCol, 0.06))
+          color: root.searchMatchCase ? Util.alpha(Commons.Color.accent, 0.3) : (caseMouse.containsMouse ? Util.alpha(root.fgCol, 0.15) : Util.alpha(root.fgCol, 0.06))
           border.width: 1
-          border.color: root.searchMatchCase ? Color.accent : (caseMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
+          border.color: root.searchMatchCase ? Commons.Color.accent : (caseMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
           Text {
             text: "Aa"
-            color: root.searchMatchCase ? Color.accent : root.fgCol
+            color: root.searchMatchCase ? Commons.Color.accent : root.fgCol
             font.pixelSize: Style.space(8)
             font.bold: true
             anchors.centerIn: parent
@@ -2209,7 +2210,7 @@ Rectangle {
           radius: Style.space(3)
           color: Util.alpha(root.fgCol, 0.08)
           border.width: 1
-          border.color: replaceInputField.activeFocus ? Color.accent : Util.alpha(root.borderCol, 0.5)
+          border.color: replaceInputField.activeFocus ? Commons.Color.accent : Util.alpha(root.borderCol, 0.5)
 
           TextInput {
             id: replaceInputField
@@ -2255,14 +2256,14 @@ Rectangle {
           height: Style.space(22)
           width: repAllTxt.implicitWidth + Style.space(10)
           radius: Style.space(3)
-          color: repAllMouse.containsMouse ? Util.alpha(Color.accent, 0.3) : Util.alpha(Color.accent, 0.15)
+          color: repAllMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.3) : Util.alpha(Commons.Color.accent, 0.15)
           border.width: 1
-          border.color: repAllMouse.containsMouse ? Color.accent : "transparent"
+          border.color: repAllMouse.containsMouse ? Commons.Color.accent : "transparent"
 
           Text {
             id: repAllTxt
             text: "Replace All"
-            color: Color.accent
+            color: Commons.Color.accent
             font.family: root.fontFamily
             font.pixelSize: Style.space(8)
             font.bold: true
@@ -2409,7 +2410,7 @@ Rectangle {
       Layout.preferredHeight: toolbarLayout.implicitHeight + Style.space(10)
       color: Util.alpha(root.fgCol, 0.025)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.3)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3)
 
       // Reusable Smart Scrubber Component (Ported from Image Editor Inspector)
       component SmartScrubber: Rectangle {
@@ -2436,7 +2437,7 @@ Rectangle {
         radius: Style.space(3)
         color: Util.alpha(root.fgCol, 0.06)
         border.width: 1
-        border.color: isScrubbing ? Color.accent : (scrubMidMouse.containsMouse ? Util.alpha(Color.accent, 0.4) : Util.alpha(root.fgCol, 0.12))
+        border.color: isScrubbing ? Commons.Color.accent : (scrubMidMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.4) : Util.alpha(root.fgCol, 0.12))
 
         Row {
           id: scrubRow
@@ -2447,7 +2448,7 @@ Rectangle {
           // Step Down [-]
           Rectangle {
             width: Style.space(14); height: scrubRoot.height; radius: Style.space(3)
-            color: decM.containsMouse ? Util.alpha(Color.accent, 0.2) : "transparent"
+            color: decM.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : "transparent"
             Text { text: "−"; font.pixelSize: Style.space(7.5); font.bold: true; color: root.fgCol; anchors.centerIn: parent }
             MouseArea {
               id: decM
@@ -2467,7 +2468,7 @@ Rectangle {
             id: midBadge
             height: scrubRoot.height
             width: Math.max(Style.space(40), valLabel.implicitWidth + Style.space(8))
-            color: scrubRoot.isScrubbing ? Util.alpha(Color.accent, 0.18) : (scrubMidMouse.containsMouse ? Util.alpha(root.fgCol, 0.08) : "transparent")
+            color: scrubRoot.isScrubbing ? Util.alpha(Commons.Color.accent, 0.18) : (scrubMidMouse.containsMouse ? Util.alpha(root.fgCol, 0.08) : "transparent")
 
             Text {
               id: valLabel
@@ -2477,7 +2478,7 @@ Rectangle {
               font.family: root.fontFamily
               font.pixelSize: Style.space(7)
               font.bold: true
-              color: scrubRoot.isScrubbing ? Color.accent : root.fgCol
+              color: scrubRoot.isScrubbing ? Commons.Color.accent : root.fgCol
             }
 
             TextInput {
@@ -2490,7 +2491,7 @@ Rectangle {
               font.family: root.fontFamily
               font.pixelSize: Style.space(7)
               font.bold: true
-              color: Color.accent
+              color: Commons.Color.accent
               selectByMouse: true
               onAccepted: {
                 var num = parseFloat(text)
@@ -2550,7 +2551,7 @@ Rectangle {
           // Step Up [+]
           Rectangle {
             width: Style.space(14); height: scrubRoot.height; radius: Style.space(3)
-            color: incM.containsMouse ? Util.alpha(Color.accent, 0.2) : "transparent"
+            color: incM.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : "transparent"
             Text { text: "+"; font.pixelSize: Style.space(7.5); font.bold: true; color: root.fgCol; anchors.centerIn: parent }
             MouseArea {
               id: incM
@@ -2618,7 +2619,7 @@ Rectangle {
                   width: modeItemTxt.implicitWidth + Style.space(8)
                   height: Style.space(21)
                   radius: Style.space(3)
-                  color: isAct ? Color.accent : (modeItemMouse.containsMouse ? Util.alpha(root.fgCol, 0.1) : "transparent")
+                  color: isAct ? Commons.Color.accent : (modeItemMouse.containsMouse ? Util.alpha(root.fgCol, 0.1) : "transparent")
 
                   Text {
                     id: modeItemTxt
@@ -2666,9 +2667,9 @@ Rectangle {
               height: parent.height
               width: Style.space(112)
               radius: Style.space(3)
-              color: root.fontPickerOpen ? Color.accent : (fpTrigMouse.containsMouse ? Util.alpha(root.fgCol, 0.14) : Util.alpha(root.fgCol, 0.05))
+              color: root.fontPickerOpen ? Commons.Color.accent : (fpTrigMouse.containsMouse ? Util.alpha(root.fgCol, 0.14) : Util.alpha(root.fgCol, 0.05))
               border.width: 1
-              border.color: root.fontPickerOpen ? Color.accent : (fpTrigMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
+              border.color: root.fontPickerOpen ? Commons.Color.accent : (fpTrigMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
 
               Row {
                 anchors.fill: parent
@@ -2678,7 +2679,7 @@ Rectangle {
 
                 Text {
                   text: "󰛄"
-                  color: root.fontPickerOpen ? "#FFFFFF" : Color.accent
+                  color: root.fontPickerOpen ? "#FFFFFF" : Commons.Color.accent
                   font.pixelSize: Style.space(8.5)
                   anchors.verticalCenter: parent.verticalCenter
                 }
@@ -2776,9 +2777,9 @@ Rectangle {
               // Tab Size Toggle (2sp vs 4sp)
               Rectangle {
                 height: parent.height; width: Style.space(26); radius: Style.space(3)
-                color: tabSizeMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+                color: tabSizeMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
                 border.width: 1
-                border.color: tabSizeMouse.containsMouse ? Util.alpha(Color.accent, 0.5) : "transparent"
+                border.color: tabSizeMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.5) : "transparent"
                 Text { text: root.tabSize + "sp"; color: root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(7.5); anchors.centerIn: parent }
                 MouseArea {
                   id: tabSizeMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -2793,10 +2794,10 @@ Rectangle {
               // Line Numbers Toggle (#)
               Rectangle {
                 width: Style.space(20); height: parent.height; radius: Style.space(3)
-                color: root.showLineNumbers ? Util.alpha(Color.accent, 0.25) : (lnMouse.containsMouse ? Util.alpha(root.fgCol, 0.15) : Util.alpha(root.fgCol, 0.05))
+                color: root.showLineNumbers ? Util.alpha(Commons.Color.accent, 0.25) : (lnMouse.containsMouse ? Util.alpha(root.fgCol, 0.15) : Util.alpha(root.fgCol, 0.05))
                 border.width: 1
-                border.color: root.showLineNumbers ? Color.accent : (lnMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
-                Text { text: "#"; color: root.showLineNumbers ? Color.accent : root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(8.5); font.bold: true; anchors.centerIn: parent }
+                border.color: root.showLineNumbers ? Commons.Color.accent : (lnMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
+                Text { text: "#"; color: root.showLineNumbers ? Commons.Color.accent : root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(8.5); font.bold: true; anchors.centerIn: parent }
                 MouseArea {
                   id: lnMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                   onClicked: {
@@ -2908,7 +2909,7 @@ Rectangle {
             // Clear Formatting
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: txMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: txMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: txMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
               Text { text: "Tx"; color: root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(8); font.bold: true; anchors.centerIn: parent }
               MouseArea { id: txMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.clearFormatting() } }
@@ -2978,7 +2979,7 @@ Rectangle {
                   width: Style.space(11); height: Style.space(11); radius: Style.space(5.5)
                   color: modelData
                   border.width: (String(root.currentColor).toLowerCase() === String(modelData).toLowerCase()) ? 2 : 1
-                  border.color: (String(root.currentColor).toLowerCase() === String(modelData).toLowerCase()) ? (Color.popups.text || Color.text) : Util.alpha("#000000", 0.4)
+                  border.color: (String(root.currentColor).toLowerCase() === String(modelData).toLowerCase()) ? (Commons.Color.popups.text || Commons.Color.text) : Util.alpha("#000000", 0.4)
                   scale: (String(root.currentColor).toLowerCase() === String(modelData).toLowerCase()) ? 1.2 : 1.0
                   anchors.verticalCenter: parent.verticalCenter
 
@@ -2999,7 +3000,7 @@ Rectangle {
                 width: Style.space(11); height: Style.space(11); radius: Style.space(5.5)
                 color: root.currentColor
                 border.width: 2
-                border.color: Color.accent
+                border.color: Commons.Color.accent
                 scale: 1.2
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -3013,11 +3014,11 @@ Rectangle {
               // Screen Ink Picker (Eyedropper)
               Rectangle {
                 width: Style.space(15); height: Style.space(15); radius: Style.space(7.5)
-                color: tedMouse.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(root.fgCol, 0.08)
+                color: tedMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(root.fgCol, 0.08)
                 border.width: 1
-                border.color: tedMouse.containsMouse ? Util.alpha(Color.accent, 0.6) : "transparent"
+                border.color: tedMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.6) : "transparent"
                 anchors.verticalCenter: parent.verticalCenter
-                Text { text: "󰈊"; color: tedMouse.containsMouse ? Color.accent : root.fgCol; font.pixelSize: Style.space(7.5); anchors.centerIn: parent }
+                Text { text: "󰈊"; color: tedMouse.containsMouse ? Commons.Color.accent : root.fgCol; font.pixelSize: Style.space(7.5); anchors.centerIn: parent }
                 MouseArea {
                   id: tedMouse
                   anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -3029,11 +3030,11 @@ Rectangle {
               // Color Studio (Custom Palette & Shades)
               Rectangle {
                 width: Style.space(15); height: Style.space(15); radius: Style.space(7.5)
-                color: tcStudioMouse.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(root.fgCol, 0.08)
+                color: tcStudioMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(root.fgCol, 0.08)
                 border.width: 1
-                border.color: tcStudioMouse.containsMouse ? Util.alpha(Color.accent, 0.6) : "transparent"
+                border.color: tcStudioMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.6) : "transparent"
                 anchors.verticalCenter: parent.verticalCenter
-                Text { text: "󰏘"; color: tcStudioMouse.containsMouse ? Color.accent : root.fgCol; font.pixelSize: Style.space(8); anchors.centerIn: parent }
+                Text { text: "󰏘"; color: tcStudioMouse.containsMouse ? Commons.Color.accent : root.fgCol; font.pixelSize: Style.space(8); anchors.centerIn: parent }
                 MouseArea {
                   id: tcStudioMouse
                   anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -3170,8 +3171,8 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: commentMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
-            border.width: 1; border.color: commentMouse.containsMouse ? Util.alpha(Color.accent, 0.6) : "transparent"
+            color: commentMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            border.width: 1; border.color: commentMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.6) : "transparent"
             Text { text: "💬"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
             MouseArea { id: commentMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.toggleComment() } }
             PanelToolTip { visible: commentMouse.containsMouse; text: "Toggle Line Comment (//, <!-- -->, #)" }
@@ -3183,8 +3184,8 @@ Rectangle {
           // Callouts (GitHub Alert Style)
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: noteMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
-            border.width: 1; border.color: noteMouse.containsMouse ? Util.alpha(Color.accent, 0.6) : "transparent"
+            color: noteMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            border.width: 1; border.color: noteMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.6) : "transparent"
             Text { text: "💡"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
             MouseArea { id: noteMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.insertBlock("> [!NOTE]\n> Note details here.\n") } }
             PanelToolTip { visible: noteMouse.containsMouse; text: "Callout Note (> [!NOTE])" }
@@ -3234,7 +3235,7 @@ Rectangle {
           // Case Conversions (Clean Typographic Glyphs)
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: upMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: upMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: upMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "AA"; color: root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: upMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("upper") } }
@@ -3242,7 +3243,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: lowMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: lowMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: lowMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "aa"; color: root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: lowMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("lower") } }
@@ -3250,7 +3251,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: tcMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: tcMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: tcMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "Aa"; color: root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: tcMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("title") } }
@@ -3258,7 +3259,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: sentMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: sentMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: sentMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "s."; color: root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: sentMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("sentence") } }
@@ -3266,7 +3267,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: ccMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: ccMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: ccMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "aB"; color: root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: ccMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("camel") } }
@@ -3274,7 +3275,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(24); height: parent.height; radius: Style.space(3)
-            color: kcMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: kcMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: kcMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "a-b"; color: root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: kcMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("kebab") } }
@@ -3282,7 +3283,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(24); height: parent.height; radius: Style.space(3)
-            color: scMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: scMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: scMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "a_b"; color: root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: scMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("snake") } }
@@ -3295,7 +3296,7 @@ Rectangle {
           // Clean & Format (Icons with Tooltips)
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: jpMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: jpMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: jpMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "✨"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
             MouseArea { id: jpMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("json_pretty") } }
@@ -3303,7 +3304,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: jmMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: jmMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: jmMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "📦"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
             MouseArea { id: jmMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("json_minify") } }
@@ -3311,7 +3312,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: trMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: trMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: trMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "✂️"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
             MouseArea { id: trMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("trim") } }
@@ -3319,7 +3320,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: rblMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: rblMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: rblMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "⊘"; color: root.fgCol; font.pixelSize: Style.space(8.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: rblMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("remove_empty_lines") } }
@@ -3327,7 +3328,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: jlMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: jlMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: jlMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "⇲"; color: root.fgCol; font.pixelSize: Style.space(9); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: jlMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("join_lines") } }
@@ -3335,7 +3336,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: smMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: smMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: smMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "📝"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
             MouseArea { id: smMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("strip_md") } }
@@ -3343,7 +3344,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(28); height: parent.height; radius: Style.space(3)
-            color: slugMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: slugMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: slugMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "slug"; color: root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: slugMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("slug") } }
@@ -3356,7 +3357,7 @@ Rectangle {
           // Encodings & Line Utilities
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: b64eMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: b64eMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: b64eMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "🔐"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
             MouseArea { id: b64eMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("base64_encode") } }
@@ -3364,7 +3365,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: b64dMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: b64dMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: b64dMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "🔓"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
             MouseArea { id: b64dMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("base64_decode") } }
@@ -3372,7 +3373,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: ueMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: ueMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: ueMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "🌐"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
             MouseArea { id: ueMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("url_encode") } }
@@ -3380,7 +3381,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: udMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: udMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: udMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "%"; color: root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(8.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: udMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("url_decode") } }
@@ -3388,7 +3389,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: htmlMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: htmlMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: htmlMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "&;"; color: root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: htmlMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("html_escape") } }
@@ -3396,7 +3397,7 @@ Rectangle {
           }
           Rectangle {
             width: Style.space(22); height: parent.height; radius: Style.space(3)
-            color: revMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+            color: revMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
             border.width: 1; border.color: revMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
             Text { text: "⇄"; color: root.fgCol; font.pixelSize: Style.space(9); font.bold: true; anchors.centerIn: parent }
             MouseArea { id: revMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("reverse_lines") } }
@@ -3421,7 +3422,7 @@ Rectangle {
             // Sort Ascending (A-Z)
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: saMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: saMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: saMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
               Text { text: "🔀"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
               MouseArea { id: saMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("sort_asc") } }
@@ -3430,7 +3431,7 @@ Rectangle {
             // Sort Descending (Z-A)
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: sdMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: sdMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: sdMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
               Text { text: "🔃"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
               MouseArea { id: sdMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("sort_desc") } }
@@ -3439,7 +3440,7 @@ Rectangle {
             // Dedup
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: ddMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: ddMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: ddMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
               Text { text: "🗑️"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
               MouseArea { id: ddMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("dedup") } }
@@ -3448,7 +3449,7 @@ Rectangle {
             // Shuffle Lines
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: shufMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: shufMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: shufMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
               Text { text: "🎲"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
               MouseArea { id: shufMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.applyTransform("shuffle_lines") } }
@@ -3466,14 +3467,14 @@ Rectangle {
                 height: parent.height
                 width: pillTxt.implicitWidth + Style.space(6)
                 radius: Style.space(3)
-                color: pillMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(Color.accent, 0.09)
+                color: pillMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(Commons.Color.accent, 0.09)
                 border.width: 1
-                border.color: pillMouse.containsMouse ? Color.accent : "transparent"
+                border.color: pillMouse.containsMouse ? Commons.Color.accent : "transparent"
 
                 Text {
                   id: pillTxt
                   text: parent.modelData
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.family: "monospace"
                   font.pixelSize: Style.space(7)
                   font.bold: true
@@ -3510,7 +3511,7 @@ Rectangle {
             // Duplicate Line or Selection
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: dupMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: dupMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: dupMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
               Text { text: "📄"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
               MouseArea { id: dupMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: function() { root.duplicateLineOrSelection() } }
@@ -3523,9 +3524,9 @@ Rectangle {
             // Quick Find Toggle
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: root.searchOpen ? Util.alpha(Color.accent, 0.3) : (fndMouse.containsMouse ? Util.alpha(root.fgCol, 0.12) : Util.alpha(root.fgCol, 0.05))
+              color: root.searchOpen ? Util.alpha(Commons.Color.accent, 0.3) : (fndMouse.containsMouse ? Util.alpha(root.fgCol, 0.12) : Util.alpha(root.fgCol, 0.05))
               border.width: 1
-              border.color: root.searchOpen ? Color.accent : (fndMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
+              border.color: root.searchOpen ? Commons.Color.accent : (fndMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
 
               Text { text: "🔍"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
 
@@ -3549,11 +3550,11 @@ Rectangle {
             // Soft Wrap Toggle
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: root.wrapEditorText ? Util.alpha(Color.accent, 0.3) : (wrapMouse.containsMouse ? Util.alpha(root.fgCol, 0.12) : Util.alpha(root.fgCol, 0.05))
+              color: root.wrapEditorText ? Util.alpha(Commons.Color.accent, 0.3) : (wrapMouse.containsMouse ? Util.alpha(root.fgCol, 0.12) : Util.alpha(root.fgCol, 0.05))
               border.width: 1
-              border.color: root.wrapEditorText ? Color.accent : (wrapMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
+              border.color: root.wrapEditorText ? Commons.Color.accent : (wrapMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
 
-              Text { text: "↩"; color: root.wrapEditorText ? Color.accent : root.fgCol; font.pixelSize: Style.space(8.5); font.bold: true; anchors.centerIn: parent }
+              Text { text: "↩"; color: root.wrapEditorText ? Commons.Color.accent : root.fgCol; font.pixelSize: Style.space(8.5); font.bold: true; anchors.centerIn: parent }
 
               MouseArea {
                 id: wrapMouse
@@ -3613,7 +3614,7 @@ Rectangle {
             // 1. Table Auto-Align / Beautify
             Rectangle {
               width: Style.space(24); height: parent.height; radius: Style.space(3)
-              color: tblFmtMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: tblFmtMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: tblFmtMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
               Text { text: "⊞✨"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
               MouseArea {
@@ -3626,9 +3627,9 @@ Rectangle {
             // 2. CSV ⇄ Markdown Table Converter
             Rectangle {
               width: Style.space(38); height: parent.height; radius: Style.space(3)
-              color: csvTblMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: csvTblMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: csvTblMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
-              Text { text: "CSV⇄⊞"; color: csvTblMouse.containsMouse ? Color.accent : root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
+              Text { text: "CSV⇄⊞"; color: csvTblMouse.containsMouse ? Commons.Color.accent : root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
               MouseArea {
                 id: csvTblMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                 onClicked: function() { root.convertCsvTable() }
@@ -3639,9 +3640,9 @@ Rectangle {
             // 3. Markdown Table to JSON Array
             Rectangle {
               width: Style.space(28); height: parent.height; radius: Style.space(3)
-              color: tblJsonMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: tblJsonMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: tblJsonMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
-              Text { text: "⊞→{}"; color: tblJsonMouse.containsMouse ? Color.accent : root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
+              Text { text: "⊞→{}"; color: tblJsonMouse.containsMouse ? Commons.Color.accent : root.fgCol; font.family: root.fontFamily; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
               MouseArea {
                 id: tblJsonMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                 onClicked: function() { root.convertTableToJson() }
@@ -3656,7 +3657,7 @@ Rectangle {
             // 4. JWT Token Decoder
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: jwtMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: jwtMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: jwtMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
               Text { text: "🎫"; font.pixelSize: Style.space(8); anchors.centerIn: parent }
               MouseArea {
@@ -3669,9 +3670,9 @@ Rectangle {
             // 5. Escape / Unescape String Literals
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: escMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: escMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: escMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
-              Text { text: "\\\""; color: escMouse.containsMouse ? Color.accent : root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(8); font.bold: true; anchors.centerIn: parent }
+              Text { text: "\\\""; color: escMouse.containsMouse ? Commons.Color.accent : root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(8); font.bold: true; anchors.centerIn: parent }
               MouseArea {
                 id: escMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                 onClicked: function() { root.toggleEscapeStringLiterals() }
@@ -3682,9 +3683,9 @@ Rectangle {
             // 6. Wrap Lines in Quotes & Commas
             Rectangle {
               width: Style.space(24); height: parent.height; radius: Style.space(3)
-              color: wrapQuotesMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: wrapQuotesMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: wrapQuotesMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
-              Text { text: "\"l\","; color: wrapQuotesMouse.containsMouse ? Color.accent : root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
+              Text { text: "\"l\","; color: wrapQuotesMouse.containsMouse ? Commons.Color.accent : root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
               MouseArea {
                 id: wrapQuotesMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                 onClicked: function() { root.wrapLinesInQuotes() }
@@ -3695,9 +3696,9 @@ Rectangle {
             // 7. Hex ⇄ ASCII Plain Text
             Rectangle {
               width: Style.space(22); height: parent.height; radius: Style.space(3)
-              color: hexMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: hexMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: hexMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
-              Text { text: "0x"; color: hexMouse.containsMouse ? Color.accent : root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
+              Text { text: "0x"; color: hexMouse.containsMouse ? Commons.Color.accent : root.fgCol; font.family: "monospace"; font.pixelSize: Style.space(7.5); font.bold: true; anchors.centerIn: parent }
               MouseArea {
                 id: hexMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                 onClicked: function() { root.convertHexText() }
@@ -3712,9 +3713,9 @@ Rectangle {
             // 8. Toggle All Checkboxes
             Rectangle {
               width: Style.space(28); height: parent.height; radius: Style.space(3)
-              color: chkAllMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: chkAllMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: chkAllMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
-              Text { text: "☑⇄☐"; color: chkAllMouse.containsMouse ? Color.accent : root.fgCol; font.pixelSize: Style.space(8); anchors.centerIn: parent }
+              Text { text: "☑⇄☐"; color: chkAllMouse.containsMouse ? Commons.Color.accent : root.fgCol; font.pixelSize: Style.space(8); anchors.centerIn: parent }
               MouseArea {
                 id: chkAllMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                 onClicked: function() { root.toggleCheckboxes() }
@@ -3725,9 +3726,9 @@ Rectangle {
             // 9. Sort Tasks by Completion Status
             Rectangle {
               width: Style.space(24); height: parent.height; radius: Style.space(3)
-              color: chkSortMouse.containsMouse ? Util.alpha(Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
+              color: chkSortMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(root.fgCol, 0.05)
               border.width: 1; border.color: chkSortMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent"
-              Text { text: "☑↕"; color: chkSortMouse.containsMouse ? Color.accent : root.fgCol; font.pixelSize: Style.space(8); anchors.centerIn: parent }
+              Text { text: "☑↕"; color: chkSortMouse.containsMouse ? Commons.Color.accent : root.fgCol; font.pixelSize: Style.space(8); anchors.centerIn: parent }
               MouseArea {
                 id: chkSortMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                 onClicked: function() { root.sortTasksByCompletion() }
@@ -3747,9 +3748,9 @@ Rectangle {
             Rectangle {
               id: boilerplateTriggerBtn
               width: Style.space(72); height: parent.height; radius: Style.space(3)
-              color: root.boilerplateMenuOpen ? Util.alpha(Color.accent, 0.3) : (tplTriggerMouse.containsMouse ? Util.alpha(Color.accent, 0.2) : Util.alpha(root.fgCol, 0.05))
+              color: root.boilerplateMenuOpen ? Util.alpha(Commons.Color.accent, 0.3) : (tplTriggerMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : Util.alpha(root.fgCol, 0.05))
               border.width: 1
-              border.color: root.boilerplateMenuOpen ? Color.accent : (tplTriggerMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
+              border.color: root.boilerplateMenuOpen ? Commons.Color.accent : (tplTriggerMouse.containsMouse ? Util.alpha(root.borderCol, 0.6) : "transparent")
 
               Row {
                 anchors.centerIn: parent
@@ -3757,7 +3758,7 @@ Rectangle {
                 Text { text: "⚡"; font.pixelSize: Style.space(7.5) }
                 Text {
                   text: "Templates ▾"
-                  color: root.boilerplateMenuOpen ? Color.accent : root.fgCol
+                  color: root.boilerplateMenuOpen ? Commons.Color.accent : root.fgCol
                   font.family: root.fontFamily
                   font.pixelSize: Style.space(7.5)
                   font.bold: true
@@ -3784,13 +3785,13 @@ Rectangle {
             // Copy as Rich HTML
             Rectangle {
               width: Style.space(34); height: parent.height; radius: Style.space(3)
-              color: copyHtmlMouse.containsMouse ? Util.alpha(Color.accent, 0.25) : Util.alpha(root.fgCol, 0.05)
+              color: copyHtmlMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.25) : Util.alpha(root.fgCol, 0.05)
               border.width: 1
-              border.color: copyHtmlMouse.containsMouse ? Util.alpha(Color.accent, 0.6) : "transparent"
+              border.color: copyHtmlMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.6) : "transparent"
 
               Text {
                 text: "HTML"
-                color: copyHtmlMouse.containsMouse ? Color.accent : root.fgCol
+                color: copyHtmlMouse.containsMouse ? Commons.Color.accent : root.fgCol
                 font.family: root.fontFamily
                 font.pixelSize: Style.space(7.5)
                 font.bold: true
@@ -3987,7 +3988,7 @@ Rectangle {
 
                 Text {
                   text: editorInput.selectionStart !== editorInput.selectionEnd ? ((editorInput.selectionEnd - editorInput.selectionStart) + " chars selected") : ""
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.family: "monospace"
                   font.pixelSize: Style.space(7.5)
                 }
@@ -4069,7 +4070,7 @@ Rectangle {
                     id: editorInput
                     anchors.fill: parent
                     color: root.fgCol
-                    selectionColor: Color.accent
+                    selectionColor: Commons.Color.accent
                     selectedTextColor: "#ffffff"
                     font.family: root.editorFontFamily
                     font.pixelSize: Style.space(root.editorFontSize)
@@ -4077,7 +4078,7 @@ Rectangle {
                     selectByMouse: true
                     cursorDelegate: Rectangle {
                       width: 2
-                      color: Color.accent
+                      color: Commons.Color.accent
                       visible: editorInput.cursorVisible && editorInput.activeFocus
                     }
 
@@ -4217,9 +4218,9 @@ Rectangle {
       id: footerContainer
       Layout.fillWidth: true
       Layout.preferredHeight: Style.space(58)
-      color: Util.alpha(Color.popups.background || Color.background, 0.98)
+      color: Util.alpha(Commons.Color.popups.background || Commons.Color.background, 0.98)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border, 0.4)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.4)
 
       ColumnLayout {
         anchors.fill: parent
@@ -4288,9 +4289,9 @@ Rectangle {
               height: Style.space(22)
               width: Math.min(parent.width - Style.space(10), fbRow.implicitWidth + Style.space(16))
               radius: Style.space(3)
-              color: Util.alpha(Color.accent, 0.2)
+              color: Util.alpha(Commons.Color.accent, 0.2)
               border.width: 1
-              border.color: Color.accent
+              border.color: Commons.Color.accent
 
               Row {
                 id: fbRow
@@ -4300,7 +4301,7 @@ Rectangle {
 
                 Text {
                   text: "✓"
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.pixelSize: Style.space(8.5)
                   font.bold: true
                   anchors.verticalCenter: parent.verticalCenter
@@ -4308,7 +4309,7 @@ Rectangle {
                 Text {
                   id: fbTxt
                   text: root.feedbackText
-                  color: Color.accent
+                  color: Commons.Color.accent
                   font.family: root.fontFamily
                   font.pixelSize: Style.space(8)
                   font.bold: true
@@ -4356,7 +4357,7 @@ Rectangle {
               width: saveTxt.implicitWidth + Style.space(18)
               height: Style.space(24)
               radius: Style.space(4)
-              color: saveMouse.containsMouse ? Qt.lighter(Color.accent, 1.1) : Color.accent
+              color: saveMouse.containsMouse ? Qt.lighter(Commons.Color.accent, 1.1) : Commons.Color.accent
 
               Row {
                 id: saveTxt
@@ -4455,7 +4456,7 @@ Rectangle {
               Text {
                 visible: editorInput.selectedText.length > 0
                 text: "(" + editorInput.selectedText.length + " sel)"
-                color: Color.accent
+                color: Commons.Color.accent
                 font.family: "monospace"
                 font.pixelSize: Style.space(7.5)
                 anchors.verticalCenter: parent.verticalCenter
@@ -4486,7 +4487,7 @@ Rectangle {
 
               Text {
                 text: (root.editorContentMode === "code" ? (root.codeLanguage || "code").toUpperCase() : root.editorContentMode.toUpperCase())
-                color: Color.accent
+                color: Commons.Color.accent
                 font.family: root.fontFamily
                 font.pixelSize: Style.space(7.5)
                 font.bold: true
@@ -4544,9 +4545,9 @@ Rectangle {
       width: Style.space(240)
       height: Style.space(300)
       radius: Style.space(6)
-      color: Util.alpha(Color.popups.background || Color.background || "#1e1e2e", 0.98)
+      color: Util.alpha(Commons.Color.popups.background || Commons.Color.background || "#1e1e2e", 0.98)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border || "#313244", 0.7)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border || "#313244", 0.7)
 
       x: {
         if (!root.fontPickerOpen || typeof fontPickerTriggerBtn === "undefined" || !fontPickerTriggerBtn) {
@@ -4591,12 +4592,12 @@ Rectangle {
             height: Style.space(16)
             width: fCountTxt.implicitWidth + Style.space(8)
             radius: Style.space(3)
-            color: Util.alpha(Color.accent, 0.15)
+            color: Util.alpha(Commons.Color.accent, 0.15)
             Layout.alignment: Qt.AlignVCenter
             Text {
               id: fCountTxt
               text: String(root.systemFontFamilies.length)
-              color: Color.accent
+              color: Commons.Color.accent
               font.pixelSize: Style.space(7.5)
               font.bold: true
               anchors.centerIn: parent
@@ -4625,7 +4626,7 @@ Rectangle {
           radius: Style.space(4)
           color: Util.alpha(root.fgCol, 0.06)
           border.width: 1
-          border.color: fontSearchInput.activeFocus ? Color.accent : Util.alpha(root.borderCol, 0.6)
+          border.color: fontSearchInput.activeFocus ? Commons.Color.accent : Util.alpha(root.borderCol, 0.6)
 
           Row {
             anchors.fill: parent
@@ -4642,7 +4643,7 @@ Rectangle {
               font.family: root.fontFamily
               font.pixelSize: Style.space(8.5)
               color: root.fgCol
-              selectionColor: Color.accent
+              selectionColor: Commons.Color.accent
               selectedTextColor: "#FFFFFF"
               text: root.fontSearchQuery
               onTextChanged: root.fontSearchQuery = text
@@ -4694,16 +4695,16 @@ Rectangle {
                 return (root.fontSearchQuery || "").toLowerCase() === chipRect.modelData.filter
               }
               width: chipTxt.implicitWidth + Style.space(8); height: Style.space(18); radius: Style.space(3)
-              color: isCurrent ? Color.accent : (chipMouse.containsMouse ? Util.alpha(Color.accent, 0.2) : Util.alpha(root.fgCol, 0.06))
+              color: isCurrent ? Commons.Color.accent : (chipMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : Util.alpha(root.fgCol, 0.06))
               border.width: 1
-              border.color: isCurrent ? Color.accent : Util.alpha(Color.accent, 0.2)
+              border.color: isCurrent ? Commons.Color.accent : Util.alpha(Commons.Color.accent, 0.2)
               Text {
                 id: chipTxt
                 text: chipRect.modelData.label
                 font.family: root.fontFamily
                 font.pixelSize: Style.space(7.5)
                 font.bold: true
-                color: chipRect.isCurrent ? "#FFFFFF" : Color.accent
+                color: chipRect.isCurrent ? "#FFFFFF" : Commons.Color.accent
                 anchors.centerIn: parent
               }
               MouseArea {
@@ -4749,7 +4750,7 @@ Rectangle {
             width: fontListView.width
             height: Style.space(24)
             radius: Style.space(3)
-            color: isSelected ? Util.alpha(Color.accent, 0.25) : (fItemMouse.containsMouse ? Util.alpha(root.fgCol, 0.08) : "transparent")
+            color: isSelected ? Util.alpha(Commons.Color.accent, 0.25) : (fItemMouse.containsMouse ? Util.alpha(root.fgCol, 0.08) : "transparent")
 
             Row {
               anchors.fill: parent
@@ -4761,7 +4762,7 @@ Rectangle {
                 text: fItemDelegate.modelData
                 font.family: fItemDelegate.modelData
                 font.pixelSize: Style.space(8.5)
-                color: fItemDelegate.isSelected ? Color.accent : root.fgCol
+                color: fItemDelegate.isSelected ? Commons.Color.accent : root.fgCol
                 anchors.verticalCenter: parent.verticalCenter
                 elide: Text.ElideRight
                 width: parent.width - (fItemDelegate.isSelected ? Style.space(20) : 0)
@@ -4770,7 +4771,7 @@ Rectangle {
               Text {
                 visible: fItemDelegate.isSelected
                 text: "✓"
-                color: Color.accent
+                color: Commons.Color.accent
                 font.bold: true
                 font.pixelSize: Style.space(8)
                 anchors.verticalCenter: parent.verticalCenter
@@ -4836,9 +4837,9 @@ Rectangle {
       width: Style.space(170)
       height: boilerplateCol.implicitHeight + Style.space(12)
       radius: Style.space(6)
-      color: Util.alpha(Color.popups.background || Color.background || "#1e1e2e", 0.98)
+      color: Util.alpha(Commons.Color.popups.background || Commons.Color.background || "#1e1e2e", 0.98)
       border.width: 1
-      border.color: Util.alpha(Color.popups.border || Color.border || "#313244", 0.7)
+      border.color: Util.alpha(Commons.Color.popups.border || Commons.Color.border || "#313244", 0.7)
 
       x: {
         if (!root.boilerplateMenuOpen || typeof boilerplateTriggerBtn === "undefined" || !boilerplateTriggerBtn) {
@@ -4885,9 +4886,9 @@ Rectangle {
             width: parent.width
             height: Style.space(24)
             radius: Style.space(4)
-            color: tplItemMouse.containsMouse ? Util.alpha(Color.accent, 0.2) : "transparent"
+            color: tplItemMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : "transparent"
             border.width: 1
-            border.color: tplItemMouse.containsMouse ? Util.alpha(Color.accent, 0.4) : "transparent"
+            border.color: tplItemMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.4) : "transparent"
 
             Row {
               anchors.fill: parent

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Rectangle {
@@ -25,9 +26,9 @@ Rectangle {
   height: Style.space(20)
   width: scrubRow.implicitWidth + Style.space(4)
   radius: 0
-  color: Util.alpha(Color.popups.text || Color.text, 0.05)
+  color: Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.05)
   border.width: 1
-  border.color: isScrubbing ? Color.accent : (scrubMidMouse.containsMouse ? Util.alpha(Color.accent, 0.4) : Util.alpha(Color.popups.border || Color.border, 0.3))
+  border.color: isScrubbing ? Commons.Color.accent : (scrubMidMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.4) : Util.alpha(Commons.Color.popups.border || Commons.Color.border, 0.3))
 
   Row {
     id: scrubRow
@@ -38,8 +39,8 @@ Rectangle {
     // Step Down [-]
     Rectangle {
       width: Style.space(18); height: Style.space(20); radius: 0
-      color: decM.containsMouse ? Util.alpha(Color.accent, 0.2) : "transparent"
-      Text { text: "−"; font.pixelSize: Style.space(8); font.bold: true; color: Color.popups.text || Color.text; anchors.centerIn: parent }
+      color: decM.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : "transparent"
+      Text { text: "−"; font.pixelSize: Style.space(8); font.bold: true; color: Commons.Color.popups.text || Commons.Color.text; anchors.centerIn: parent }
       MouseArea {
         id: decM
         anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -58,7 +59,7 @@ Rectangle {
       id: midBadge
       height: Style.space(20)
       width: Math.max(Style.space(44), valLabel.implicitWidth + Style.space(10))
-      color: scrubRoot.isScrubbing ? Util.alpha(Color.accent, 0.18) : (scrubMidMouse.containsMouse ? Util.alpha(Color.popups.text || Color.text, 0.08) : "transparent")
+      color: scrubRoot.isScrubbing ? Util.alpha(Commons.Color.accent, 0.18) : (scrubMidMouse.containsMouse ? Util.alpha(Commons.Color.popups.text || Commons.Color.text, 0.08) : "transparent")
 
       Text {
         id: valLabel
@@ -71,7 +72,7 @@ Rectangle {
         font.family: Style.font.menuFamily
         font.pixelSize: Style.space(7.2)
         font.bold: true
-        color: scrubRoot.isScrubbing ? Color.accent : (Color.popups.text || Color.text)
+        color: scrubRoot.isScrubbing ? Commons.Color.accent : (Commons.Color.popups.text || Commons.Color.text)
       }
 
       TextInput {
@@ -84,7 +85,7 @@ Rectangle {
         font.family: Style.font.menuFamily
         font.pixelSize: Style.space(7.2)
         font.bold: true
-        color: Color.accent
+        color: Commons.Color.accent
         selectByMouse: true
         onAccepted: {
           var num = parseFloat(text)
@@ -144,8 +145,8 @@ Rectangle {
     // Step Up [+]
     Rectangle {
       width: Style.space(18); height: Style.space(20); radius: 0
-      color: incM.containsMouse ? Util.alpha(Color.accent, 0.2) : "transparent"
-      Text { text: "+"; font.pixelSize: Style.space(8); font.bold: true; color: Color.popups.text || Color.text; anchors.centerIn: parent }
+      color: incM.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : "transparent"
+      Text { text: "+"; font.pixelSize: Style.space(8); font.bold: true; color: Commons.Color.popups.text || Commons.Color.text; anchors.centerIn: parent }
       MouseArea {
         id: incM
         anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -116,7 +117,7 @@ BarWidget {
     text: "󰅍"
     tooltipText: root.incognito ? "ReClip (Incognito: Paused)" : "ReClip Clipboard & Snippets"
     active: root.opened || root.incognito
-    activeColor: root.incognito ? Color.urgent : Color.accent
+    activeColor: root.incognito ? Commons.Color.urgent : Commons.Color.accent
 
     onPressed: function(b) {
       if (b === Qt.RightButton) {
@@ -131,7 +132,7 @@ BarWidget {
       width: Style.space(6)
       height: Style.space(6)
       radius: Style.space(3)
-      color: Color.urgent
+      color: Commons.Color.urgent
       anchors.top: parent.top
       anchors.right: parent.right
       anchors.margins: Style.space(3)

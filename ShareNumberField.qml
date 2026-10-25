@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // ShareNumberField - one numeric Wi-Fi share server override.
@@ -28,7 +29,7 @@ Column {
 
     // Theme, resolved from the same singletons the rest of the plugin uses, so
     // these fields follow the active theme without a caller passing colours in.
-    property color fg: Color.popups.text || Color.text || "#cdd6f4"
+    property color fg: Commons.Color.popups.text || Commons.Color.text || "#cdd6f4"
     property string fontFamily: Style.fontFamily
     signal commit(var newValue)
 
@@ -78,9 +79,9 @@ Column {
         // stock, since the value itself is the same number either way.
         background: Rectangle {
             radius: Style.space(6)
-            color: editable.activeFocus ? Util.alpha(Color.accent, 0.08) : Util.alpha(control.fg, 0.04)
+            color: editable.activeFocus ? Util.alpha(Commons.Color.accent, 0.08) : Util.alpha(control.fg, 0.04)
             border.width: 1
-            border.color: editable.activeFocus ? Util.alpha(Color.accent, 0.5) : Util.alpha(control.fg, 0.1)
+            border.color: editable.activeFocus ? Util.alpha(Commons.Color.accent, 0.5) : Util.alpha(control.fg, 0.1)
         }
 
         onEditingFinished: {
