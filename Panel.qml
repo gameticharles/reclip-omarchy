@@ -23,6 +23,11 @@ Panel {
 
   property var anchorItem: null
   property var hostWidget: null
+  property bool managedByService: false
+  property bool historyLoaded: false
+  property bool settingsLoaded: false
+  property var pendingCapturedEntries: []
+  property double lastSelfSaveAt: 0
   readonly property var barIdentity: hostWidget || root
 
   property string omarchyPath: Quickshell.env("OMARCHY_PATH") || "/usr/share/omarchy"
@@ -542,8 +547,19 @@ Panel {
     incognitoCheckProc.running = true
   }
 
+  function flushPendingCaptures() {
+    if (!root.historyLoaded || !root.settingsLoaded) return
+    if (!root.pendingCapturedEntries || root.pendingCapturedEntries.length === 0) return
+    var queued = root.pendingCapturedEntries.slice()
+    root.pendingCapturedEntries = []
+    for (var i = 0; i < queued.length; i++) {
+      root.addClipboardEntry(queued[i])
+    }
+  }
+
   function loadHistory(raw) {
     root.history = ClipboardHistory.parseHistory(raw)
+    root.historyLoaded = true
     var pMap = Object.assign({}, root.imagePalettes)
     for (var i = 0; i < root.history.length; i++) {
       var it = root.history[i]
@@ -556,10 +572,13 @@ Panel {
     if (root.colorPalette.length > 0 && root.activeColorHex === "#3B82F6") {
       root.selectColor(root.colorPalette[0].hex)
     }
+    root.flushPendingCaptures()
     if (root.opened) root.rebuildDisplay()
   }
 
   function saveHistory() {
+    if (!root.historyLoaded || !root.settingsLoaded) return
+    root.lastSelfSaveAt = Date.now()
     historyFile.setText(JSON.stringify(root.history.slice(0, root.historyLimit), null, 2) + "\n")
     root.colorPalette = ClipboardHistory.extractColors(root.history)
   }
@@ -568,6 +587,12 @@ Panel {
     if (root.incognito) return
     var normalized = ClipboardHistory.normalizeEntry(entry)
     if (!normalized) return
+    if (!root.historyLoaded || !root.settingsLoaded) {
+      var queued = root.pendingCapturedEntries.slice(-19)
+      queued.push(normalized)
+      root.pendingCapturedEntries = queued
+      return
+    }
 
     if (normalized.type === "image" && normalized.path && Array.isArray(normalized.colors) && normalized.colors.length > 0) {
       var pMapEntry = Object.assign({}, root.imagePalettes)
@@ -1047,6 +1072,8 @@ Panel {
       root.settingsQrPinRecordTtl = root.loadNum(s.qrPinRecordTtl)
       if (Array.isArray(s.appBlacklist)) root.settingsAppBlacklist = s.appBlacklist
     } catch(e) {}
+    root.settingsLoaded = true
+    root.flushPendingCaptures()
   }
 
   function saveSettings() {
@@ -1291,6 +1318,8 @@ Panel {
           revisionCount: r.revisionCount || 0,
           urlDomain: r.urlDomain || "",
           tags: Array.isArray(r.tags) ? r.tags.join(",") : (r.tags || ""),
+          isQr: !!r.isQr,
+          qrText: r.qrText || "",
           historyIndex: r.index,
           snippetIndex: -1,
           title: "",
@@ -1327,6 +1356,8 @@ Panel {
           revisionCount: 0,
           urlDomain: "",
           tags: s.tags || "",
+          isQr: false,
+          qrText: "",
           historyIndex: -1,
           snippetIndex: s.index,
           title: s.title,
@@ -1373,6 +1404,8 @@ Panel {
             revisionCount: Array.isArray(qEntry.revisions) ? qEntry.revisions.length : 0,
             urlDomain: ClipboardHistory.extractDomain(qTxt),
             tags: Array.isArray(qEntry.tags) ? qEntry.tags.join(",") : (qEntry.tags || ""),
+            isQr: qEntry.type === "image" && (!!qEntry.isQr || (typeof qEntry.qrText === "string" && qEntry.qrText.length > 0)),
+            qrText: qEntry.type === "image" ? String(qEntry.qrText || "") : "",
             historyIndex: qIdx,
             snippetIndex: -1,
             title: "Step " + (q + 1),
@@ -1538,8 +1571,8 @@ Panel {
     atomicWrites: true
     printErrors: false
     onLoaded: root.loadHistory(text())
-    onLoadFailed: root.loadHistory("[]")
-    onFileChanged: reload()
+    onLoadFailed: if (!root.historyLoaded) root.loadHistory("[]")
+    onFileChanged: if (Date.now() - root.lastSelfSaveAt > 1200) reload()
   }
 
   FileView {
@@ -1627,9 +1660,12 @@ Panel {
     command: ["mkdir", "-p", root.stateDir]
     onExited: {
       root.checkIncognitoFile()
-      wlInit.running = true
-      currentProc.running = true
-      syncKeybindingsProc.running = true
+      var hasSvc = root.managedByService || (!!root.bar && !!root.bar.shell && typeof root.bar.shell.serviceFor === "function")
+      if (!hasSvc) {
+        wlInit.running = true
+        currentProc.running = true
+        syncKeybindingsProc.running = true
+      }
     }
   }
 
@@ -3031,7 +3067,7 @@ Panel {
                 }
                 MouseArea {
                   anchors.fill: parent; cursorShape: Qt.PointingHandCursor
-                  onClicked: root.flushQueue()
+                  onClicked: root.playPasteQueue()
                 }
               }
 
@@ -4873,6 +4909,8 @@ Panel {
             required property bool isFavorite
             required property string urlDomain
             required property string tags
+            required property bool isQr
+            required property string qrText
             required property int historyIndex
             required property int snippetIndex
             required property string title
@@ -5099,7 +5137,7 @@ Panel {
 
                 // Quick Share Data / QR Code Generator (for text / link / file clips)
                 Rectangle {
-                  visible: (cardItem.entryType === "text" || cardItem.entryType === "file") && (cardItem.fullText !== "" || cardItem.filePath !== "")
+                  visible: (cardItem.entryType === "text" || cardItem.entryType === "file") && (cardItem.fullText !== "" || cardItem.path !== "")
                   width: Style.space(28); height: Style.space(28); radius: Style.space(5)
                   color: qrMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.2) : Util.alpha(root.fg, 0.08)
                   border.width: 1; border.color: qrMouse.containsMouse ? Commons.Color.accent : Util.alpha(root.fg, 0.1)
@@ -5113,7 +5151,7 @@ Panel {
                     id: qrMouse
                     anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                     onClicked: {
-                      var p = cardItem.filePath || cardItem.fullText
+                      var p = cardItem.path || cardItem.fullText
                       if (cardItem.entryType === "file" || (p.startsWith("/") && p.indexOf("\n") === -1)) {
                         qrCodeModal.openFileShare(p)
                       } else {
@@ -5410,6 +5448,7 @@ Panel {
                 // Title (for Snippets)
                 Text {
                   visible: cardItem.title !== ""
+                  textFormat: Text.PlainText
                   text: cardItem.title
                   color: cardItem.isSelected ? root.selFg : root.fg
                   font.family: root.fontFamily; font.pixelSize: Style.font.caption; font.bold: true
@@ -5418,6 +5457,7 @@ Panel {
                 // Time ago
                 Text {
                   visible: cardItem.timeAgo !== ""
+                  textFormat: Text.PlainText
                   text: cardItem.timeAgo
                   color: Util.alpha(root.fg, 0.45)
                   font.family: root.fontFamily; font.pixelSize: Style.space(9)
@@ -5429,6 +5469,7 @@ Panel {
               Text {
                 visible: cardItem.entryType !== "image"
                 width: parent.width
+                textFormat: Text.PlainText
                 text: cardItem.previewText
                 color: cardItem.isSelected ? root.selFg : Util.alpha(root.fg, 0.9)
                 font.family: cardItem.kind === "code" ? "monospace" : root.fontFamily
@@ -7266,7 +7307,7 @@ Panel {
       }
       onRequestColorPicker: function() {
         colorPickerModal.z = 120
-        colorPickerModal.open(imageEditorModal.currentColor, root.clipboardItems)
+        colorPickerModal.open(imageEditorModal.currentColor, root.history)
       }
     }
 

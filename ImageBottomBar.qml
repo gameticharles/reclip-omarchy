@@ -103,7 +103,8 @@ Rectangle {
               visible: root.actionFeedback !== ""
               anchors.centerIn: parent
               height: Style.space(22)
-              width: Math.min(parent.width - Style.space(10), fbRow.implicitWidth + Style.space(16))
+              readonly property real maxW: Math.max(0, parent.width - Style.space(10))
+              width: Math.min(maxW, fbCheck.implicitWidth + fbTxt.implicitWidth + Style.space(20))
               radius: Style.space(3)
               color: Util.alpha(Commons.Color.accent, 0.2)
               border.width: 1
@@ -113,9 +114,9 @@ Rectangle {
                 id: fbRow
                 anchors.centerIn: parent
                 spacing: Style.space(4)
-                width: Math.min(parent.width - Style.space(8), implicitWidth)
 
                 Text {
+                  id: fbCheck
                   text: "✓"
                   color: Commons.Color.accent
                   font.pixelSize: Style.space(8.5)
@@ -130,7 +131,7 @@ Rectangle {
                   font.pixelSize: Style.space(8)
                   font.bold: true
                   elide: Text.ElideRight
-                  width: Math.min(implicitWidth, fbPill.width - Style.space(24))
+                  width: Math.min(implicitWidth, Math.max(0, fbPill.maxW - fbCheck.implicitWidth - Style.space(20)))
                   anchors.verticalCenter: parent.verticalCenter
                 }
               }

@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
@@ -9,12 +8,33 @@ BarWidget {
   id: root
   moduleName: "reclip"
 
+  readonly property bool hasSharedServiceHost: !!bar && !!bar.shell && typeof bar.shell.serviceFor === "function"
+  readonly property var svc: hasSharedServiceHost ? bar.shell.serviceFor("reclip") : null
+  property var registeredSvc: null
+
+  readonly property string screenName: {
+    var win = root.QsWindow.window
+    return win && win.screen ? String(win.screen.name || "") : ""
+  }
+
+  readonly property var panelItem: panelLoader.item
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
   readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false
   readonly property int historyCount: panelLoader.item ? panelLoader.item.historyCount : 0
   readonly property bool incognito: panelLoader.item ? panelLoader.item.incognito === true : false
 
+  function syncServiceRegistration() {
+    if (registeredSvc === svc) return
+    if (registeredSvc && typeof registeredSvc.unregisterWidget === "function")
+      registeredSvc.unregisterWidget(root)
+    registeredSvc = svc
+    if (registeredSvc && typeof registeredSvc.registerWidget === "function")
+      registeredSvc.registerWidget(root)
+    injectPanel()
+  }
+
   function open(payload) {
+    if (svc && typeof svc.closeOtherWidgets === "function") svc.closeOtherWidgets(root)
     if (panelLoader.item) panelLoader.item.open(payload)
   }
 
@@ -23,7 +43,11 @@ BarWidget {
   }
 
   function toggle() {
-    if (panelLoader.item) panelLoader.item.toggle()
+    if (root.opened) {
+      root.close(true)
+    } else {
+      root.open()
+    }
   }
 
   function closeForPopoutSwitch() {
@@ -33,6 +57,7 @@ BarWidget {
   function injectPanel() {
     var target = panelLoader.item
     if (!target) return
+    if ("managedByService" in target) target.managedByService = !!root.svc
     if ("bar" in target) target.bar = root.bar
     if ("settings" in target) target.settings = root.settings
     if ("anchorItem" in target) target.anchorItem = button
@@ -42,71 +67,27 @@ BarWidget {
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
+  onSvcChanged: syncServiceRegistration()
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
 
+  Component.onCompleted: syncServiceRegistration()
+  Component.onDestruction: {
+    if (registeredSvc && typeof registeredSvc.unregisterWidget === "function")
+      registeredSvc.unregisterWidget(root)
+    registeredSvc = null
+  }
+
   Loader {
     id: panelLoader
-    active: true
+    active: !!root.bar
     source: Qt.resolvedUrl("Panel.qml")
     visible: false
     onLoaded: {
       root.injectPanel()
+      if (root.svc && typeof root.svc.notifyWidgetReady === "function")
+        root.svc.notifyWidgetReady()
       Qt.callLater(root.injectPanel)
-    }
-  }
-
-  IpcHandler {
-    target: "reclip"
-
-    function open(payloadJson: string) {
-      var p = {}
-      try { if (payloadJson) p = JSON.parse(payloadJson) } catch (e) {}
-      root.open(p)
-    }
-    function close() { root.close(true) }
-    function show(payloadJson: string) { open(payloadJson) }
-    function hide() { root.close(true) }
-    function toggle() { root.toggle() }
-    function colorStudio(subTabStr: string) {
-      var sTab = 0
-      if (subTabStr) {
-        var n = parseInt(subTabStr)
-        if (!isNaN(n)) sTab = n
-      }
-      root.open({ tab: 3, subTab: sTab })
-    }
-    function qr(tabStr: string, subTabStr: string) {
-      var t = 0
-      if (tabStr) {
-        var n = parseInt(tabStr)
-        if (!isNaN(n)) t = n
-      }
-      var s = 0
-      if (subTabStr) {
-        var sn = parseInt(subTabStr)
-        if (!isNaN(sn)) s = sn
-      }
-      root.open({ qrOpen: true, qrTab: t, logoSubTab: s })
-    }
-    function qrCode(tabStr: string, subTabStr: string) { qr(tabStr, subTabStr) }
-    function fileShare(path: string) {
-      root.open({ qrOpen: true, fileShareOpen: true, filePath: path || "" })
-    }
-    function image(path: string) {
-      root.open({ annotatePath: path || "" })
-    }
-    function editImage(path: string) { image(path) }
-    function incognito() {
-      if (panelLoader.item) panelLoader.item.toggleIncognito()
-    }
-    function settings(sectionStr: string) {
-      var s = 0
-      if (sectionStr !== undefined && sectionStr !== "") {
-        var n = parseInt(sectionStr)
-        if (!isNaN(n)) s = n
-      }
-      root.open({ settingsOpen: true, settingsSection: s })
     }
   }
 
@@ -121,7 +102,8 @@ BarWidget {
 
     onPressed: function(b) {
       if (b === Qt.RightButton) {
-        if (panelLoader.item) panelLoader.item.toggleIncognito()
+        if (root.svc && typeof root.svc.toggleIncognitoAll === "function") root.svc.toggleIncognitoAll()
+        else if (panelLoader.item) panelLoader.item.toggleIncognito()
       } else {
         root.toggle()
       }
